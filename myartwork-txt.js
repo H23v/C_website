@@ -61,7 +61,7 @@ window.MYARTWORK = [
     posizione: 5,
     section: ["html"],
     group: "artistic work",
-    page: "work/cloudyland.html",
+    url: "https://h23v.github.io/CloudsLand/",
     external: true
   },
   {
