@@ -248,7 +248,7 @@ export function mountPaper(root, src) {
   const width = 400, height = 400, imageFit = 'contain';
   const foldCount = 6, foldSharpness = .6, wrinkleDepth = .55;
   const paperColor = '#f4f0e8', roughness = .92, paperTexture = .08;
-  const lightIntensity = 1.8, lightAngle = -35, shadow = true, shadowOpacity = .16;
+  const lightIntensity = 1.8, lightAngle = -35, shadow = false, shadowOpacity = .16;
   const rotation = 0, seed = 7, detail = 64;
   const options = {
     releaseBehavior: 'restore', crumpleAmount: .85, crumpleDuration: .55,
@@ -259,13 +259,14 @@ export function mountPaper(root, src) {
   hit.disabled = true;
   hit.dataset.held = 'false';
   hit.setAttribute('aria-pressed', 'false');
+  const displayHeight = height => Math.min(360, height * .65);
   const initialRect = root.getBoundingClientRect();
   const initialWidth = Math.max(1, finite(width, 320));
   const initialHeight = Math.max(1, finite(height, 400));
   const initialScale = Math.min(
     1,
     Math.max(1, initialRect.width - 48) / initialWidth,
-    Math.max(1, initialRect.height - 48) / initialHeight
+    Math.max(1, displayHeight(initialRect.height) - 48) / initialHeight
   );
   root.style.setProperty('--pc-image-width', `${initialWidth * initialScale}px`);
   root.style.setProperty('--pc-image-height', `${initialHeight * initialScale}px`);
@@ -373,7 +374,9 @@ export function mountPaper(root, src) {
         `
         #include <map_fragment>
         #ifdef USE_MAP
-          if (vMapUv.x < 0.0 || vMapUv.x > 1.0 || vMapUv.y < 0.0 || vMapUv.y > 1.0) discard;
+          // Clip the gray frame baked into the transparent source art.
+          vec2 letterEdge = abs(vMapUv - vec2(0.49925, 0.5045)) - vec2(0.41075, 0.4155);
+          if (length(max(letterEdge, vec2(0.0))) + min(max(letterEdge.x, letterEdge.y), 0.0) > 0.015) discard;
           ${material === backMaterial && !backSrc ? 'diffuseColor.rgb = diffuse;' : ''}
         #endif
       `
@@ -399,7 +402,9 @@ export function mountPaper(root, src) {
       `
       #include <map_fragment>
       #ifdef USE_MAP
-        if (vMapUv.x < 0.0 || vMapUv.x > 1.0 || vMapUv.y < 0.0 || vMapUv.y > 1.0) discard;
+        // Clip the gray frame baked into the transparent source art.
+          vec2 letterEdge = abs(vMapUv - vec2(0.49925, 0.5045)) - vec2(0.41075, 0.4155);
+          if (length(max(letterEdge, vec2(0.0))) + min(max(letterEdge.x, letterEdge.y), 0.0) > 0.015) discard;
       #endif
     `
     );
@@ -579,6 +584,9 @@ export function mountPaper(root, src) {
     pointer.set((x / viewportWidth) * 2 - 1, 1 - (y / viewportHeight) * 2);
     raycaster.setFromCamera(pointer, camera);
   }
+  const visibleBounds = new THREE.Box3();
+  const dragRotationMatrix = new THREE.Matrix4();
+
   function render(time) {
     frame = 0;
     if (disposed || !ready || contextLost || !inView || document.hidden) return;
@@ -603,8 +611,14 @@ export function mountPaper(root, src) {
       plane.constant = -anchor.z;
       setPointer(pointerX, pointerY);
       if (raycaster.ray.intersectPlane(plane, world)) {
-        posX.value = posX.target = world.x - anchor.x;
-        posY.value = posY.target = world.y - anchor.y;
+        dragRotationMatrix.makeRotationFromEuler(sheet.rotation).scale(sheet.scale);
+        visibleBounds.copy(geometry.boundingBox).applyMatrix4(dragRotationMatrix);
+        const horizontalLimit = viewportWidth / 2 - 8;
+        const verticalLimit = viewportHeight / 2 - 8;
+        posX.value = posX.target = clamp(world.x - anchor.x,
+          -horizontalLimit - visibleBounds.min.x, horizontalLimit - visibleBounds.max.x);
+        posY.value = posY.target = clamp(world.y - anchor.y,
+          -verticalLimit - visibleBounds.min.y, verticalLimit - visibleBounds.max.y);
         posX.velocity = posY.velocity = 0;
       }
     }
@@ -638,7 +652,7 @@ export function mountPaper(root, src) {
     viewportHeight = Math.max(1, rect.height);
     scale =
       paperWidth *
-      Math.min(1, Math.max(1, viewportWidth - 48) / paperWidth, Math.max(1, viewportHeight - 48) / paperHeight);
+      Math.min(1, Math.max(1, viewportWidth - 48) / paperWidth, Math.max(1, displayHeight(viewportHeight) - 48) / paperHeight);
     sheet.scale.setScalar(scale);
     camera.aspect = viewportWidth / viewportHeight;
     camera.position.z = viewportHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
