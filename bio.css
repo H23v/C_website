@@ -424,5 +424,7 @@ section p + p { margin-top: 1em; }
 
 @media (min-width: 641px) {
   .bio-layout .bio-column,
-  .work-layout .bio-column { margin-block-start: 55px; }
+  .work-layout .bio-column { margin-block-end: calc(-1 * min(55px, 4vh)); }
+
+  .bio-layout .bio-column { max-height: calc(40rem + min(55px, 4vh)); }
 }

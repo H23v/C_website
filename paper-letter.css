@@ -1,0 +1,77 @@
+.letter-card {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 4;
+  pointer-events: none;
+  width: min(96vw, 660px);
+  transform: translate(-50%, -50%);
+}
+
+.paper-crumple {
+  position: relative;
+  width: 100%;
+  height: min(360px, 65svh);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.paper-crumple-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  filter: drop-shadow(0 6px 10px #00000029);
+}
+
+.paper-crumple[data-status="ready"] canvas { visibility: visible; }
+
+.paper-crumple-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pc-image-width, 75%);
+  height: var(--pc-image-height, 85%);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px #00000029);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.paper-crumple-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.paper-crumple-hit[data-held='true'] { cursor: grabbing; }
+
+.paper-crumple-focus {
+  position: absolute;
+  bottom: 10px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+
+.paper-crumple-hit:focus-visible + .paper-crumple-focus { opacity: .55; }
+
+.letter-note {
+  padding: .5em .9em;
+  background: #fcfcfc;
+  border: 1px solid #dedede;
+  pointer-events: auto;
+}
