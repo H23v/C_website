@@ -69,7 +69,7 @@
 
 .work-section > .ascii-stem { margin: 0 auto .8em; font-size: 10px; }
 .work-section > h2 { margin: 0 0 1.3em; }
-.work-section .work-column { padding: 1px 3px; max-height: none; }
+.work-section .work-column { padding: 8px 10px 10px; max-height: none; }
 
 .work-card {
   position: relative;
@@ -201,26 +201,25 @@
   to { opacity: 1; filter: blur(0); }
 }
 
-.work-card a .work-preview { transition: box-shadow 1.15s ease-out; }
-
-.work-card a .work-caption { transition: color 1.15s ease-out, text-shadow 1.15s ease-out; }
+.work-card .work-preview { transition: box-shadow 1.15s ease-out; }
 
 @media (hover: hover) {
-  .work-card a:hover .work-preview {
-    box-shadow: 0 0 12px 3px #ffffffd9;
+  .work-card:hover .work-preview {
+    box-shadow: 0 0 12px 3px #ffffffdf;
     transition-duration: .2s;
   }
 
-  .work-card a:hover .work-caption {
-    color: #fff;
-    text-shadow: 0 0 3px #5b5059, 0 0 6px #5b5059;
-    transition-duration: .2s;
-  }
+  .work-card:hover .work-caption { opacity: .7; }
+}
 
-  .work-card a:active .work-caption { color: #c740b8; }
+.work-caption { transition: color .25s ease, opacity 1.15s ease-out; }
+.work-card:hover .work-caption { transition-duration: .25s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-card.work-filter-reveal { animation: work-card-focus .55s ease-out both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-card a .work-preview,
-  .work-card a .work-caption { transition: none; }
+  .work-card .work-preview,
+  .work-card .work-caption { transition: none; }
 }

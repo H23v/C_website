@@ -13,7 +13,7 @@
   --eink-surface:
     url("./assets/eink-noise.png") 0 0 / 128px 128px repeat,
     linear-gradient(180deg, #ffd3ff48, #ffd3ff00 38%) center / cover no-repeat,
-    linear-gradient(#ffffff99, #ffffff99) center / cover no-repeat,
+    linear-gradient(#ffffff70, #ffffff70) center / cover no-repeat,
     var(--display-image) center / cover no-repeat;
   --fade-in-duration: 560ms;
   --refresh-easing: steps(16, end);

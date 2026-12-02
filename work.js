@@ -3,6 +3,7 @@ const filterButtons = [...workFilters.querySelectorAll('button[data-filter]')];
 const workColumns = [...document.querySelectorAll('.work-column')];
 const workStatus = document.querySelector('.work-status');
 const updateColumnFades = [];
+const workReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 for (const column of workColumns) {
   function updateFade() {
@@ -26,17 +27,28 @@ workFilters.addEventListener('click', event => {
   }
 
   let total = 0;
+  const visibleCards = [];
   for (const column of workColumns) {
     let count = 0;
     for (const card of column.querySelectorAll('.work-card')) {
       card.hidden = filter === 'all'
         ? card.hasAttribute('data-filter-only')
         : !card.dataset.media.split(' ').includes(filter);
-      if (!card.hidden) count++;
+      card.classList.remove('work-filter-reveal');
+      if (!card.hidden) {
+        count++;
+        visibleCards.push(card);
+      }
     }
     column.closest('.work-section').classList.toggle('is-empty', count === 0);
     column.scrollTop = 0;
     total += count;
+  }
+
+  if (!workReducedMotion.matches && visibleCards.length) {
+    // Commit the class removal so the blur restarts even on cards shared by both filters.
+    void visibleCards[0].offsetWidth;
+    visibleCards.forEach(card => card.classList.add('work-filter-reveal'));
   }
 
   workStatus.textContent = total ? '' : 'Nessuna opera per questo filtro.';
@@ -59,7 +71,6 @@ for (const image of document.querySelectorAll('.work-preview img')) {
 }
 
 const mobileWork = matchMedia('(max-width: 640px)');
-const workReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if ('IntersectionObserver' in window) {
   const unseenCards = new Set(document.querySelectorAll('.work-card'));

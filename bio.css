@@ -421,3 +421,8 @@ section p + p { margin-top: 1em; }
 }
 
 .bio-page .bio-title-art { width: min(9.7em, 100%); }
+
+@media (min-width: 641px) {
+  .bio-layout .bio-column,
+  .work-layout .bio-column { margin-block-start: 55px; }
+}
