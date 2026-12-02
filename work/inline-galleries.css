@@ -19,7 +19,7 @@
   width: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 .project-pack-track figure {
@@ -62,3 +62,24 @@
 }
 
 .project-pack-controls button:hover { color: #cf36bf; }
+
+.project-pack-track::-webkit-scrollbar { display: none; }
+
+@media (min-width: 641px) {
+  .work-pointless__section .work-pointless__content-width:has(> .project-packs) {
+    width: 94%;
+    max-width: 920px;
+  }
+
+  .project-packs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 48px);
+    margin: 2rem 0 3rem;
+  }
+
+  .project-packs .project-pack {
+    min-width: 0;
+    margin: 0;
+  }
+}

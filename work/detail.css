@@ -4,7 +4,7 @@
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   padding: .3em .55em;
-  color: #cf36bf;
+  color: #ff00ff;
   font: 17px/1.2 "Times New Roman", serif;
   text-decoration: none;
 }
@@ -26,4 +26,34 @@
 @keyframes work-return-wave {
   0%, 38%, 100% { transform: translateY(0); }
   18% { transform: translateY(-2px); }
+}
+
+body.work-detail-page {
+  background: transparent !important;
+}
+
+body.exon-detail-page::before { content: none; }
+
+.exon-detail-page .work-page.work-exon,
+.exon-detail-page .work-exon__title,
+.exon-detail-page .work-exon__meta,
+.exon-detail-page .work-exon__intro-text .work-exon__text,
+.exon-detail-page .exon-gallery-caption,
+.exon-detail-page .exon-visual-credit,
+.exon-detail-page .exon-gallery-caption button {
+  color: #434343;
+  text-shadow: none;
+}
+
+.exon-detail-page .exon-mobile-credits .exon-credit-list,
+.exon-detail-page .exon-mobile-credits .exon-credit-row span {
+  color: #514654;
+  text-shadow: none;
+}
+
+.exon-detail-page .exon-credits-open,
+.exon-detail-page .exon-mobile-nav button,
+.exon-detail-page .exon-mobile-credits h2 {
+  color: #9c308e;
+  text-shadow: none;
 }

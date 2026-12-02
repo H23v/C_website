@@ -200,3 +200,27 @@
   from { opacity: .18; filter: blur(5px); }
   to { opacity: 1; filter: blur(0); }
 }
+
+.work-card a .work-preview { transition: box-shadow 1.15s ease-out; }
+
+.work-card a .work-caption { transition: color 1.15s ease-out, text-shadow 1.15s ease-out; }
+
+@media (hover: hover) {
+  .work-card a:hover .work-preview {
+    box-shadow: 0 0 12px 3px #ffffffd9;
+    transition-duration: .2s;
+  }
+
+  .work-card a:hover .work-caption {
+    color: #fff;
+    text-shadow: 0 0 3px #5b5059, 0 0 6px #5b5059;
+    transition-duration: .2s;
+  }
+
+  .work-card a:active .work-caption { color: #c740b8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card a .work-preview,
+  .work-card a .work-caption { transition: none; }
+}

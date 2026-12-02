@@ -152,3 +152,29 @@ body { isolation: isolate; }
 @media (prefers-reduced-motion: reduce) {
   .eink-symbol { display: none; }
 }
+
+/* Apply the site palette to visible vertical scrollbars. */
+:root, body, dialog {
+  scrollbar-color: #ffd3ff transparent;
+}
+
+@supports selector(::-webkit-scrollbar-thumb) {
+  :root, body, dialog {
+    scrollbar-color: auto;
+  }
+
+  ::-webkit-scrollbar-thumb:vertical,
+  ::-webkit-scrollbar-thumb:vertical:hover {
+    background: linear-gradient(to bottom, transparent, #ffd3ff 18%, #ffd3ff 82%, transparent);
+    border: 0;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-track:vertical {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar:vertical {
+    width: 8px;
+  }
+}
