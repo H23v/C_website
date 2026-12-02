@@ -650,7 +650,6 @@
 }
 
 </style>
-  <link rel="stylesheet" href="./detail.css">
 
 <style>
 /* EXON v6 — final responsive refinements */
@@ -682,6 +681,13 @@
 
 <style>
 /* EXON v8 — fixed scenery and full-screen credits */
+.detail-back {position:fixed;z-index:1100;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.3em .55em;color:#ff00ff;font:17px/1.2 "Times New Roman",serif;text-decoration:none;}
+.detail-back:hover {text-decoration:underline;}
+.detail-back > span {display:inline-block;}
+@media (prefers-reduced-motion:no-preference) {
+ .detail-back > span {animation:work-return-wave 3.6s ease-in-out infinite;animation-delay:calc(var(--letter) * 90ms);}
+}
+@keyframes work-return-wave {0%,38%,100% {transform:translateY(0);} 18% {transform:translateY(-2px);}}
 html {background:#06191c;}
 body {background:#06191c !important; isolation:isolate;}
 body::before {
@@ -713,8 +719,6 @@ body::before {
  .work-exon .work-exon__side-actions .work-exon__action-link {text-shadow:0 0 4px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.55),0 1px 3px #000;}
 }
 </style>
-  <link rel="stylesheet" href="../e-ink.css">
-  <script src="../background-symbols.js" defer></script>
   <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
   <link rel="shortcut icon" href="../favicon/favicon.ico" />
@@ -724,7 +728,6 @@ body::before {
 </head>
 
 <body class="work-detail-page exon-detail-page">
-  <div class="eink-background" aria-hidden="true"></div>
   <a class="detail-back" href="../work.html" aria-label="(Work)"><span aria-hidden="true" style="--letter:0">(</span><span aria-hidden="true" style="--letter:1">W</span><span aria-hidden="true" style="--letter:2">o</span><span aria-hidden="true" style="--letter:3">r</span><span aria-hidden="true" style="--letter:4">k</span><span aria-hidden="true" style="--letter:5">)</span></a>
     <div class="work-page work-exon">
 <figure class="exon-desktop-gallery" aria-label="EXON visual materials"><div class="exon-gallery-stage"><img id="exonGalleryImage" src="content/exon-p2.jpg" alt="Communication visuals#1"><button type="button" class="exon-gallery-zone prev" aria-label="Previous image" data-gallery="-1"></button><button type="button" class="exon-gallery-zone next" aria-label="Next image" data-gallery="1"></button></div><figcaption class="exon-gallery-caption"><span id="exonGalleryLabel" aria-live="polite">*Communication visuals#1</span></figcaption><div class="exon-visual-credit">Visual realizzate da Chiara Bertasini</div></figure>
