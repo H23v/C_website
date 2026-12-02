@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaira_Bertasini</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <script type="module" src="./assets/model-viewer.min.js"></script>
+  <script src="./main.js" defer></script>
+  <link rel="stylesheet" href="./e-ink.css">
+  <script src="./page-fade.js" defer></script>
+  <script src="./background-symbols.js" defer></script>
+</head>
+<body>
+  <div class="eink-background" aria-hidden="true"></div>
+  <div class="page-fade" aria-hidden="true"></div>
+  <header class="identity">
+    <h1>Chiara Bertasini</h1>
+    <span class="identity-artist">Multimedia Artist</span>
+    <span class="identity-designer">Interdisciplinary Designer</span>
+    <span class="year">AA. 2000</span>
+    <a class="instagram" href="https://www.instagram.com/chiara_bertasini/">@chiara_bertasini</a>
+    <div class="identity-contact">
+      <a class="email" href="mailto:chiarabertasini@hotmail.it">chiarabertasini@hotmail.it</a>
+      <span class="website">©_WebSite</span>
+    </div>
+  </header>
+
+  <main>
+    <model-viewer src="./assets/e-girl.glb"
+      alt="Due pesci con gambe umane accanto a un televisore"
+      camera-controls disable-zoom disable-tap disable-pan
+      touch-action="none" interaction-prompt="none"
+      autoplay field-of-view="27deg" camera-orbit="235deg 78deg auto" exposure="0.75"
+      shadow-intensity="0.85" shadow-softness="0.45"
+      loading="eager">
+      <span slot="progress-bar" hidden></span>
+    </model-viewer>
+  </main>
+
+  <footer class="home-footer">
+    <div class="menu">
+      <div id="index-card" class="index-card" hidden lang="it">sito personale</div>
+      <button id="index-toggle" type="button" aria-expanded="false" aria-controls="index-card">(Index)</button>
+    </div>
+    <nav class="site-nav" aria-label="Sezioni"><a href="./bio.html">Info</a><span aria-hidden="true"> | </span><a href="./work.html">work</a><span aria-hidden="true"> | </span><a href="./portfolio.html">portfolio</a></nav>
+  </footer>
+</body>
+</html>

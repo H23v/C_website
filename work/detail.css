@@ -1,0 +1,29 @@
+.detail-back {
+  position: fixed;
+  z-index: 1100;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  padding: .3em .55em;
+  color: #cf36bf;
+  font: 17px/1.2 "Times New Roman", serif;
+  text-decoration: none;
+}
+
+.detail-back:hover { text-decoration: underline; }
+
+
+.detail-back > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-back > span {
+    animation: work-return-wave 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--letter) * 90ms);
+  }
+}
+
+@keyframes work-return-wave {
+  0%, 38%, 100% { transform: translateY(0); }
+  18% { transform: translateY(-2px); }
+}
