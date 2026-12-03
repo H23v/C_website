@@ -13,11 +13,11 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
   folder.append(back);
 
   const cards = caricatureImages.map(({ src, alt }, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
+    const card = document.createElement('a');
     card.className = `caricature-folder__card caricature-folder__card--${index + 1}`;
-    card.setAttribute('aria-label', `Apri ${alt.toLowerCase()}`);
-    card.disabled = true;
+    card.href = './freelence.html';
+    card.setAttribute('aria-label', `Vai alla pagina Freelance dalla ${alt.toLowerCase()}`);
+    card.tabIndex = -1;
 
     const image = document.createElement('img');
     image.src = src;
@@ -37,27 +37,12 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
   toggle.innerHTML = '<span class="caricature-folder__shine" aria-hidden="true"></span>';
   folder.append(toggle);
 
-  const dialog = document.createElement('dialog');
-  dialog.className = 'caricature-folder__lightbox';
-  dialog.setAttribute('aria-label', 'Caricatura ingrandita');
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'caricature-folder__close';
-  close.textContent = 'Chiudi ×';
-  const fullImage = document.createElement('img');
-  dialog.append(close, fullImage);
-  document.body.append(dialog);
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-
   function setOpen(open) {
     folder.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Chiudi la cartella delle caricature' : 'Apri la cartella delle caricature');
     cards.forEach(card => {
-      card.disabled = !open;
+      card.tabIndex = open ? 0 : -1;
       if (!open) {
         card.style.removeProperty('--drag-x');
         card.style.removeProperty('--drag-y');
@@ -73,7 +58,7 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
     }
   });
 
-  cards.forEach((card, index) => {
+  cards.forEach(card => {
     let drag = null;
     let suppressClick = false;
 
@@ -116,9 +101,6 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
         suppressClick = false;
         return;
       }
-      fullImage.src = caricatureImages[index].src;
-      fullImage.alt = caricatureImages[index].alt;
-      dialog.showModal();
     });
   });
 

@@ -5,16 +5,11 @@
 }
 
 :root {
-  --display-gray: #f1f1f1;
-  --display-light: #f5f5f5;
+  --display-gray: #ffffff;
+  --display-light: #ffffff;
   --display-ink: #30312f;
   --display-muted: #51534f;
-  --display-image: url("./assets/eink-background.webp");
-  --eink-surface:
-    url("./assets/eink-noise.png") 0 0 / 128px 128px repeat,
-    linear-gradient(180deg, #ffd3ff48, #ffd3ff00 38%) center / cover no-repeat,
-    linear-gradient(#ffffff70, #ffffff70) center / cover no-repeat,
-    var(--display-image) center / cover no-repeat;
+  --eink-surface: linear-gradient(145deg, #ffffff 0%, #fff9ff 48%, #ffe8ff 100%);
   --fade-in-duration: 560ms;
   --refresh-easing: steps(16, end);
   background-color: var(--display-gray);
@@ -87,7 +82,7 @@ body { isolation: isolate; }
   background-color: var(--display-gray);
 }
 
-/* The large viewport keeps the image size steady as mobile browser controls move. */
+/* Keep the ambient color field steady as mobile browser controls move. */
 .eink-background {
   height: 100vh;
   height: 100lvh;
@@ -98,35 +93,40 @@ body { isolation: isolate; }
 .eink-background::after {
   content: "";
   position: absolute;
-  bottom: -34vmax;
-  width: 35vmax;
+  width: 62vmax;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #767279;
-  filter: blur(7vmax);
-  opacity: 0;
+  filter: blur(clamp(55px, 8vmax, 150px));
+  will-change: transform;
 }
 
 .eink-background::before {
-  left: 12%;
-  --drift: 12vw;
+  top: -34vmax;
+  left: -18vmax;
+  background: radial-gradient(circle, #ff00ffb0 0%, #ffd3ffb0 40%, transparent 72%);
+  opacity: .48;
 }
 
 .eink-background::after {
-  right: 6%;
-  --drift: -9vw;
+  right: -25vmax;
+  bottom: -34vmax;
+  background: radial-gradient(circle, #ffd3ff 5%, #ff00ff8c 46%, transparent 72%);
+  opacity: .42;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .eink-background::before { animation: eink-drift 32s -8s linear infinite; }
-  .eink-background::after { animation: eink-drift 42s -24s linear infinite; }
+  .eink-background::before { animation: ambient-pink 22s ease-in-out infinite alternate; }
+  .eink-background::after { animation: ambient-magenta 28s ease-in-out -9s infinite alternate; }
 }
 
-@keyframes eink-drift {
-  0% { opacity: 0; transform: translate(0, 0); }
-  30% { opacity: .15; }
-  60% { opacity: .105; }
-  100% { opacity: 0; transform: translate(var(--drift), -123lvh); }
+@keyframes ambient-pink {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(38vw, 36vh, 0) scale(1.25); }
+}
+
+@keyframes ambient-magenta {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-38vw, -31vh, 0) scale(1.18); }
 }
 
 .eink-symbol {
