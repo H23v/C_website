@@ -1,0 +1,139 @@
+[data-caricature-folder][hidden] { display: none !important; }
+
+.caricature-folder {
+  --folder-width: 224px;
+  position: relative;
+  width: min(100%, 560px);
+  height: 345px;
+  margin-inline: auto;
+  perspective: 700px;
+  isolation: isolate;
+}
+
+.caricature-folder__back,
+.caricature-folder__front {
+  position: absolute;
+  left: 50%;
+  width: var(--folder-width);
+  border: 1px solid rgba(255, 255, 255, .64);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .6), rgba(250, 103, 255, .38) 46%, rgba(245, 139, 255, .6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 12px 30px rgba(90, 38, 95, .18);
+  -webkit-backdrop-filter: blur(7px) saturate(1.8);
+  backdrop-filter: blur(7px) saturate(1.8);
+}
+
+.caricature-folder__back {
+  z-index: 1;
+  bottom: 28px;
+  height: 176px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+}
+
+.caricature-folder__back::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% - 1px);
+  width: 72px;
+  height: 19px;
+  border: 1px solid rgba(255, 255, 255, .64);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: rgba(250, 103, 255, .42);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.caricature-folder__card {
+  position: absolute;
+  left: 50%;
+  bottom: 67px;
+  z-index: 2;
+  width: 116px;
+  height: 152px;
+  padding: 5px;
+  border: 0;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(36, 20, 39, .24);
+  opacity: 1;
+  transform: translate(calc(-50% + var(--drag-x, 0px)), var(--drag-y, 0px)) rotate(var(--rest-angle));
+  transition: transform .75s cubic-bezier(.2, 1.15, .3, 1), bottom .75s cubic-bezier(.2, 1.15, .3, 1), box-shadow .25s ease;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.caricature-folder__card:disabled { pointer-events: none; }
+.caricature-folder__card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.caricature-folder__card--1 { --rest-angle: -7deg; --spread-x: -126px; --spread-y: -18px; --spread-angle: -14deg; }
+.caricature-folder__card--2 { --rest-angle: 3deg; --spread-x: 0px; --spread-y: -62px; --spread-angle: 0deg; }
+.caricature-folder__card--3 { --rest-angle: 8deg; --spread-x: 126px; --spread-y: -18px; --spread-angle: 14deg; }
+
+.caricature-folder__front {
+  z-index: 3;
+  bottom: 28px;
+  height: 143px;
+  padding: 0;
+  transform: translateX(-50%) rotateX(0);
+  transform-origin: center top;
+  border-radius: 8px 8px 12px 12px;
+  cursor: pointer;
+  transition: transform .8s cubic-bezier(.2, 1.1, .3, 1), box-shadow .3s ease;
+}
+
+.caricature-folder__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .6), transparent 46%, rgba(255, 255, 255, .2));
+  pointer-events: none;
+}
+
+.caricature-folder.is-open .caricature-folder__card {
+  z-index: 4;
+  bottom: 135px;
+  transform: translate(calc(-50% + var(--spread-x) + var(--drag-x, 0px)), calc(var(--spread-y) + var(--drag-y, 0px))) rotate(var(--spread-angle));
+}
+
+.caricature-folder.is-open .caricature-folder__card.is-dragging { z-index: 6; transition: none; cursor: grabbing; }
+
+.caricature-folder.is-open .caricature-folder__front {
+  transform: translateX(-50%) rotateX(-64deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 4px 14px rgba(90, 38, 95, .14);
+}
+
+.caricature-folder__card:hover:not(:disabled) { box-shadow: 0 10px 25px rgba(36, 20, 39, .3); }
+.caricature-folder__card:focus-visible,
+.caricature-folder__front:focus-visible,
+.caricature-folder__close:focus-visible { outline: 2px solid #c324c9; outline-offset: 4px; }
+
+.caricature-folder__lightbox {
+  width: min(94vw, 900px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 46px 16px 16px;
+  border: 1px solid #f8d1fa;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 20px 70px rgba(30, 10, 35, .3);
+}
+
+.caricature-folder__lightbox::backdrop { background: rgba(25, 16, 29, .75); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.caricature-folder__lightbox img { display: block; max-width: 100%; max-height: calc(92vh - 65px); margin: auto; object-fit: contain; }
+.caricature-folder__close { position: absolute; top: 11px; right: 14px; padding: 2px 6px; border: 0; background: transparent; color: #613165; font: 14px/1.2 Arial, sans-serif; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .caricature-folder { --folder-width: 200px; width: 100%; height: 310px; }
+  .caricature-folder__back { height: 158px; }
+  .caricature-folder__front { height: 128px; }
+  .caricature-folder__card { width: 96px; height: 130px; }
+  .caricature-folder__card--1 { --spread-x: -86px; }
+  .caricature-folder__card--3 { --spread-x: 86px; }
+  .caricature-folder.is-open .caricature-folder__card { bottom: 119px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caricature-folder__card,
+  .caricature-folder__front { transition: none; }
+}

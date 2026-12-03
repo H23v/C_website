@@ -181,6 +181,7 @@ section p + p { margin-top: 1em; }
 .freelence-branch { position: relative; }
 .freelence-branch .arrow-link { position: absolute; right: calc(100% + 9px); top: 0; }
 .freelence-content h2 { margin-bottom: 0; }
+.freelence-folder { display: none; }
 
 .arrow-link span {
   display: grid;
@@ -307,6 +308,7 @@ section p + p { margin-top: 1em; }
   }
 
   .freelence-content h2 { font-size: clamp(22px, 5vw, 28px); }
+  .freelence-folder { display: block; margin-top: 1.4rem; }
 
   .freelence-branch .arrow-link {
     inset: 0 auto auto 0;

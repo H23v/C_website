@@ -143,6 +143,15 @@
 
 .work-status:not(:empty) { text-align: center; }
 
+.work-index.is-freelance .work-section.is-empty { display: none; }
+.work-index.is-freelance .work-section:first-of-type { grid-column: 1 / -1; }
+.work-index.is-freelance .work-section:first-of-type .work-column { display: none; }
+.work-freelance-folder { width: 100%; margin-top: 1rem; }
+
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .work-freelance-folder.work-filter-reveal { animation: work-card-focus .7s ease-out both; }
+}
+
 @media (min-width: 641px) {
   .work-footer .site-nav { font-size: 12px; }
 
@@ -154,6 +163,7 @@
 }
 
 @media (max-width: 640px) {
+  .work-filter-freelance { display: none; }
   .work-filters {
     display: grid;
     grid-template-columns: repeat(5, max-content);

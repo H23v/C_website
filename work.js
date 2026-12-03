@@ -4,6 +4,7 @@ const workColumns = [...document.querySelectorAll('.work-column')];
 const workStatus = document.querySelector('.work-status');
 const updateColumnFades = [];
 const workReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const freelanceFolder = document.querySelector('.work-freelance-folder');
 
 for (const column of workColumns) {
   function updateFade() {
@@ -22,6 +23,10 @@ workFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button) return;
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
+  const isFreelance = filter === 'freelance';
+  document.body.classList.toggle('is-freelance', isFreelance);
+  freelanceFolder.hidden = !isFreelance;
+  freelanceFolder.classList.remove('work-filter-reveal');
   for (const control of filterButtons) {
     control.setAttribute('aria-pressed', String(control.dataset.filter === filter));
   }
@@ -40,7 +45,7 @@ workFilters.addEventListener('click', event => {
         visibleCards.push(card);
       }
     }
-    column.closest('.work-section').classList.toggle('is-empty', count === 0);
+    column.closest('.work-section').classList.toggle('is-empty', count === 0 && !(isFreelance && column.closest('.work-section').querySelector('#work-selected')));
     column.scrollTop = 0;
     total += count;
   }
@@ -51,7 +56,12 @@ workFilters.addEventListener('click', event => {
     visibleCards.forEach(card => card.classList.add('work-filter-reveal'));
   }
 
-  workStatus.textContent = total ? '' : 'Nessuna opera per questo filtro.';
+  if (isFreelance && !workReducedMotion.matches) {
+    void freelanceFolder.offsetWidth;
+    freelanceFolder.classList.add('work-filter-reveal');
+  }
+
+  workStatus.textContent = total || isFreelance ? '' : 'Nessuna opera per questo filtro.';
   updateColumnFades.forEach(update => update());
 });
 
@@ -71,6 +81,12 @@ for (const image of document.querySelectorAll('.work-preview img')) {
 }
 
 const mobileWork = matchMedia('(max-width: 640px)');
+
+mobileWork.addEventListener('change', event => {
+  if (event.matches && document.body.classList.contains('is-freelance')) {
+    workFilters.querySelector('[data-filter="all"]').click();
+  }
+});
 
 if ('IntersectionObserver' in window) {
   const unseenCards = new Set(document.querySelectorAll('.work-card'));
