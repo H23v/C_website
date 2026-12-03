@@ -12,6 +12,16 @@ credit.replaceChildren(...Array.from(label, (character, index) => {
   return letter;
 }));
 
+const statementToggle = document.querySelector('.hack-statement-toggle');
+const statement = document.querySelector('#hack-statement');
+if (statementToggle && statement) {
+  statementToggle.addEventListener('click', () => {
+    const expanded = statement.hidden;
+    statement.hidden = !expanded;
+    statementToggle.setAttribute('aria-expanded', String(expanded));
+  });
+}
+
 for (const column of document.querySelectorAll('.bio-column')) {
   function updateFade() {
     column.classList.toggle('has-content-above', column.scrollTop > 1);

@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  color: #f5f5f5;
+  background: #041417 url("./content/exon-forest.webp") center / cover no-repeat fixed;
+  font-family: "Times New Roman", Times, serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; overflow-x: clip; }
+[hidden] { display: none !important; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.exon-back { position: absolute; top: 20px; left: 20px; z-index: 4; color: #f5f5f5; font-size: 15px; text-decoration: none; }
+.exon-back:hover { color: #88f7fa; }
+
+.visual-panel { padding: clamp(24px, 4vh, 42px) 0 24px; text-align: center; }
+.visual-panel h1 { margin: 0; font-size: clamp(19px, 2vw, 29px); font-weight: normal; }
+.visual-panel header p { margin: 3px 0 0; font-size: clamp(10px, .92vw, 13px); font-style: italic; }
+
+#exon-carousel {
+  width: min(670px, 100%);
+  height: 500px;
+  position: relative;
+  margin: 8px auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.exon-static-poster { display: block; width: min(300px, 90%); height: 420px; object-fit: cover; }
+.exon-description { width: min(470px, calc(100% - 34px)); margin: 0 auto; font-size: 10px; line-height: 1.35; }
+
+.exon-partners {
+  position: absolute;
+  right: clamp(20px, 6vw, 105px);
+  bottom: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.exon-play {
+  position: fixed;
+  top: 50%;
+  right: clamp(18px, 7vw, 120px);
+  transform: translateY(-50%);
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  transition: filter .35s ease;
+}
+.exon-play img { width: clamp(58px, 7vw, 105px); aspect-ratio: 1; object-fit: contain; }
+.exon-play:hover, .exon-play:focus-visible { filter: brightness(1.45) drop-shadow(0 0 12px #80f8ff); }
+.exon-partner-row { display: flex; align-items: center; gap: 10px; }
+.partner { display: block; flex: none; height: 32px; width: auto; object-fit: contain; }
+.partner-brera { height: 36px; }
+.partner-brera, .partner-roblox { mix-blend-mode: screen; }
+
+.map-panel, .credits-panel {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 46px 8vw 30px;
+}
+.map-panel img { width: min(900px, 100%); max-height: 75svh; object-fit: contain; }
+.exon-credit-list { width: min(540px, 100%); font-size: clamp(12px, 1.55vh, 16px); line-height: 1.28; }
+.exon-credit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.exon-credit-row span:first-child { text-align: right; }
+.exon-credit-row span:last-child { color: #b6e0e0; }
+
+#exon-navigation { position: fixed; left: 3vw; top: 50%; transform: translateY(-50%); z-index: 5; }
+.branched-menu {
+  --bm-w: 240px; --bm-ink: #f5f5f5; --bm-accent: #f5f5f5; --bm-line: #3f3f46;
+  --bm-font: 14px; --bm-row: 36px; --bm-indent: 40px; --bm-line-w: 1.5;
+  --bm-draw: 400ms; --bm-fold: 300ms; --bm-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --bm-muted: color-mix(in srgb, var(--bm-ink) 55%, transparent);
+  position: relative; display: flex; flex-direction: column; width: fit-content;
+  max-width: min(var(--bm-w), 100%); padding-left: 14px; color: var(--bm-ink); font-size: var(--bm-font); line-height: 1.2;
+}
+.branched-menu::before {
+  content: ""; position: absolute; top: 8px; bottom: 0; left: 0; width: 2px; border-radius: 1px;
+  background: linear-gradient(to bottom, var(--bm-line) 55%, transparent);
+}
+.branched-menu__marker { position: absolute; left: 0; width: 2px; height: 16px; border-radius: 1px; background: var(--bm-accent); opacity: 0; transition: opacity 150ms ease; }
+.branched-menu__marker[data-on] { opacity: 1; }
+.branched-menu__head, .branched-menu__item {
+  display: block; border: 0; background: none; color: var(--bm-muted);
+  font: inherit; text-align: left; cursor: pointer; transition: color 200ms ease;
+}
+.branched-menu__head { padding: 9px 0; font-size: calc(var(--bm-font) + 1px); font-weight: 500; }
+.branched-menu__item { height: var(--bm-row); padding: 0 0 0 var(--bm-indent); white-space: nowrap; }
+.branched-menu__section[data-open] .branched-menu__head,
+.branched-menu__item[data-active], .branched-menu button:hover { color: var(--bm-accent); }
+.branched-menu__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--bm-fold) var(--bm-ease-out); }
+.branched-menu__section[data-open] .branched-menu__body { grid-template-rows: 1fr; }
+.branched-menu__fold { min-height: 0; overflow: hidden; }
+.branched-menu__tree { position: relative; padding: 6px 0; }
+.branched-menu__lines { position: absolute; inset: 0 auto auto 0; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.branched-menu__section[data-open] .branched-menu__lines { opacity: 1; transition-delay: .1s; }
+.branched-menu__base, .branched-menu__reach { fill: none; stroke-width: var(--bm-line-w); stroke-linecap: round; }
+.branched-menu__base { stroke: var(--bm-line); }
+.branched-menu__reach { stroke: var(--bm-accent); transition: stroke-dashoffset var(--bm-draw) var(--bm-ease-out); }
+
+.depth-carousel {
+  position: relative; width: 100%; height: 100%; min-height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  perspective: var(--dc-perspective, 1400px); perspective-origin: 50% 50%;
+  touch-action: pan-y; outline: none; user-select: none; cursor: grab;
+}
+.depth-carousel:active { cursor: grabbing; }
+.depth-carousel:focus-visible { outline: 2px solid #ffffff80; outline-offset: 4px; border-radius: 12px; }
+.depth-carousel__stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.depth-carousel__card {
+  position: absolute; top: 50%; left: 50%; transform-origin: center; overflow: hidden;
+  background: #0b0d12; transform: translate(-50%, -50%); cursor: pointer;
+  box-shadow: 0 30px 60px -20px #000a, 0 8px 20px -10px #0008; will-change: transform, opacity, filter;
+}
+.depth-carousel__img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.depth-carousel__tint { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: multiply; }
+.depth-carousel__arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3000;
+  width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #ffffff2e;
+  border-radius: 999px; background: #12141a8c; backdrop-filter: blur(8px); color: #fff;
+  cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+}
+.depth-carousel__arrow:hover { background: #1c1f28d9; border-color: #fff6; }
+.depth-carousel__arrow:active { transform: translateY(-50%) scale(.94); }
+.depth-carousel__arrow--prev { left: 16px; }
+.depth-carousel__arrow--next { right: 16px; }
+.depth-carousel__dots {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3000;
+  display: flex; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #0e101666; backdrop-filter: blur(6px);
+}
+.depth-carousel__dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #ffffff52; cursor: pointer; transition: width .25s, background .25s; }
+.depth-carousel__dot.is-active { width: 20px; background: #fff; }
+
+@media (max-width: 1000px), (max-height: 660px) {
+  .exon-partners { position: static; width: max-content; margin: 25px 20px 0 auto; }
+}
+@media (max-width: 640px) {
+  #exon-navigation { position: absolute; top: 12px; left: 12px; transform: none; }
+  .exon-back { left: auto; right: 20px; }
+  .exon-play { right: 8px; font-size: 9px; }
+  .exon-play img { width: 40px; }
+  .exon-partner-row { gap: 7px; }
+  .partner { height: 26px; }
+  .partner-brera { height: 30px; }
+  .branched-menu { background: #041417df; padding-right: 10px; border-radius: 6px; }
+  .visual-panel { padding-top: 161px; }
+  .map-panel, .credits-panel { padding-top: 158px; }
+  #exon-carousel { overflow: clip; }
+  .depth-carousel__arrow--prev { left: 8px; }
+  .depth-carousel__arrow--next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel__card { will-change: auto; }
+  .depth-carousel__arrow, .depth-carousel__dot,
+  .branched-menu__body, .branched-menu__reach, .exon-play { transition: none; }
+}

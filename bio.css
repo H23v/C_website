@@ -70,7 +70,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
   column-gap: var(--gutter);
   background: transparent;
   color: #434343;
-  font-family: Roboto, Arial, sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
   font-size: 10px;
   line-height: 1.12;
 }
@@ -143,6 +143,18 @@ section p + p { margin-top: 1em; }
   left: -2em;
   content: "⁀➷";
 }
+.hack-statement-toggle {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: inherit;
+  cursor: pointer;
+}
+.hack-statement-toggle:hover { color: #fb7efb; }
+.hack-statement-toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+#hack-statement[hidden] { display: none; }
 .hack-stem { margin-bottom: 1em; text-align: center; }
 .hack-credit {
   margin-bottom: 1.4em;
@@ -232,7 +244,7 @@ section p + p { margin-top: 1em; }
 }
 
 .has-content-above { --fade-start: 1.2em; }
-.has-content-below { --fade-end: 1.8em; }
+.has-content-below { --fade-end: 1.1em; }
 
 .hack-credit span {
   display: inline-block;
@@ -355,6 +367,15 @@ section p + p { margin-top: 1em; }
 .hack-experience { display: block; }
 .hack-experience + .hack-experience { margin-block-start: .3em; }
 .hack-year { color: #b7b7b7; }
+.cv-subtitle { margin-block: .9em .35em; color: #434343; }
+.cv-line { color: #434343; line-height: 1.3; }
+.cv-addition { color: #969696; font-style: italic; }
+.cv-line--link { text-decoration: none; transition: color 2s ease-out; }
+.cv-line--link:hover,
+.cv-line--link:focus-visible { color: #ff8dff; text-decoration: none; transition-duration: .54s; }
+.cv-line--link:hover .hack-year,
+.cv-line--link:focus-visible .hack-year { color: inherit; }
+.hack .cv-section-heading { margin-block: 1.8em .8em; }
 
 .research h4 mark {
   color: #999999;
@@ -426,7 +447,7 @@ section p + p { margin-top: 1em; }
 
 @media (min-width: 641px) {
   .bio-layout .bio-column,
-  .work-layout .bio-column { margin-block-end: calc(-1 * min(55px, 4vh)); }
+  .work-layout .bio-column { margin-block-end: calc(-1 * min(65px, 5vh)); }
 
-  .bio-layout .bio-column { max-height: calc(40rem + min(55px, 4vh)); }
+  .bio-layout .bio-column { max-height: calc(40rem + min(65px, 5vh)); }
 }

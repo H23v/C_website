@@ -1,0 +1,19 @@
+/* Shared page scrollbar for project details. */
+html:root {
+  scrollbar-color: #8d8d8d transparent;
+  scrollbar-width: thin;
+}
+
+@supports selector(::-webkit-scrollbar-thumb) {
+  html:root { scrollbar-color: auto; }
+
+  html:root::-webkit-scrollbar:vertical { width: 9px; }
+  html:root::-webkit-scrollbar-track:vertical { background: transparent; }
+  html:root::-webkit-scrollbar-thumb:vertical {
+    border-radius: 999px;
+    background: linear-gradient(to bottom, transparent, #858585 18%, #858585 82%, transparent);
+  }
+  html:root::-webkit-scrollbar-thumb:vertical:hover {
+    background: linear-gradient(to bottom, transparent, #686868 18%, #686868 82%, transparent);
+  }
+}

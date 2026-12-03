@@ -129,6 +129,38 @@ body { isolation: isolate; }
   to { transform: translate3d(-38vw, -31vh, 0) scale(1.18); }
 }
 
+/* In Info and Work, keep the moving color mostly along the frame. */
+.bio-page .eink-background::before,
+.work-index .eink-background::before {
+  width: 55vmax;
+  top: -22vmax;
+  left: -37vmax;
+}
+
+.bio-page .eink-background::after,
+.work-index .eink-background::after {
+  width: 55vmax;
+  right: -39vmax;
+  bottom: -26vmax;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bio-page .eink-background::before,
+  .work-index .eink-background::before { animation-name: ambient-pink-edge; }
+  .bio-page .eink-background::after,
+  .work-index .eink-background::after { animation-name: ambient-magenta-edge; }
+}
+
+@keyframes ambient-pink-edge {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vw, 14vh, 0) scale(1.12); }
+}
+
+@keyframes ambient-magenta-edge {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6vw, -14vh, 0) scale(1.1); }
+}
+
 .eink-symbol {
   position: absolute;
   color: #655b66;
