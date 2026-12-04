@@ -38,37 +38,39 @@ for (const column of document.querySelectorAll('.bio-column')) {
 const mobileInfo = matchMedia('(max-width: 640px)');
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
 const infoBoard = document.querySelector('.bio-layout');
-const infoTabs = [...document.querySelectorAll('.bio-mobile-tabs [data-info-panel]')];
+const infoLine = document.querySelector('.bio-mobile-line');
 let activeInfoPanel = 1;
 
-function updateInfoTabs(index) {
-  activeInfoPanel = index;
-  infoTabs.forEach((tab, tabIndex) => {
-    if (tabIndex === index) tab.setAttribute('aria-current', 'true');
-    else tab.removeAttribute('aria-current');
-  });
+function updateInfoLine() {
+  if (!infoBoard.clientWidth) return;
+  const progress = Math.max(0, Math.min(1, infoBoard.scrollLeft / (infoBoard.clientWidth * 2)));
+  infoLine.style.setProperty('--info-position', `${16.6667 + progress * 66.6666}%`);
+  activeInfoPanel = Math.max(0, Math.min(2, Math.round(progress * 2)));
 }
 
 function showInfoPanel(index, animate = true) {
   if (!mobileInfo.matches) return;
-  updateInfoTabs(index);
+  activeInfoPanel = Math.max(0, Math.min(2, index));
   if (!animate) infoBoard.style.scrollBehavior = 'auto';
   infoBoard.scrollTo({
-    left: index * infoBoard.clientWidth,
+    left: activeInfoPanel * infoBoard.clientWidth,
     behavior: animate && motionAllowed.matches ? 'smooth' : 'auto',
   });
+  if (!animate) updateInfoLine();
   if (!animate) requestAnimationFrame(() => infoBoard.style.removeProperty('scroll-behavior'));
 }
 
-infoTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => showInfoPanel(index));
-});
-
 infoBoard.addEventListener('scroll', () => {
-  if (!mobileInfo.matches || !infoBoard.clientWidth) return;
-  const index = Math.max(0, Math.min(2, Math.round(infoBoard.scrollLeft / infoBoard.clientWidth)));
-  if (index !== activeInfoPanel) updateInfoTabs(index);
+  if (mobileInfo.matches) updateInfoLine();
 }, { passive: true });
+
+infoBoard.addEventListener('keydown', event => {
+  if (!mobileInfo.matches || event.target !== infoBoard) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showInfoPanel(activeInfoPanel + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
 
 if (mobileInfo.matches) showInfoPanel(1, false);
 mobileInfo.addEventListener('change', event => {

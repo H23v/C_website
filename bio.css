@@ -103,7 +103,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
   line-height: 1;
 }
 
-.bio-mobile-tabs { display: none; }
+.bio-mobile-line { display: none; }
 
 h2 {
   margin: 0 0 1.15em;
@@ -241,6 +241,8 @@ section p + p { margin-top: 1em; }
   scrollbar-width: none;
   mask-image: linear-gradient(to bottom, transparent, black var(--fade-start),
     black calc(100% - var(--fade-end)), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--fade-start),
+    black calc(100% - var(--fade-end)), transparent);
 }
 
 .bio-page .bio-column > p:not(.cv-subtitle):not(.research-item) { line-height: 1.4; }
@@ -269,16 +271,14 @@ section p + p { margin-top: 1em; }
   .bio-page { height: 100svh; overflow: hidden; padding: 18px 5% 12px; }
   .bio-heading h1 { font-size: clamp(21px, 6.55vw, 35px); }
   .bio-heading p { margin-top: -3px; font-size: clamp(14px, 4.35vw, 23px); }
-  .bio-mobile-tabs { display: flex; flex: none; justify-content: space-between; gap: 8px; width: 100%; margin-top: 15px; border-bottom: 1px solid #d7cbd4; }
-  .bio-mobile-tabs button { flex: 1; min-width: 0; padding: 8px 2px 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #777; font: 400 clamp(10px, 2.7vw, 12px)/1.2 Arial, sans-serif; cursor: pointer; }
-  .bio-mobile-tabs button[aria-current="true"] { border-bottom-color: #e472d2; color: #b835a6; font-weight: 700; }
-  .bio-mobile-tabs button:focus-visible { outline: 1px solid #b835a6; outline-offset: 2px; }
+  .bio-mobile-line { display: block; position: relative; flex: none; height: 17px; margin: 14px 5px 0; border-bottom: 1px solid #717171; }
+  .bio-mobile-line__cursor { position: absolute; bottom: 0; left: var(--info-position, 50%); width: 1px; height: 12px; background: #b835a6; transform: translateX(-50%); }
   .bio-layout {
     display: flex;
     flex: 1 1 auto;
     width: 100%;
     min-height: 0;
-    margin-top: 14px;
+    margin-top: 10px;
     padding: 0;
     overflow-x: auto;
     overflow-y: hidden;
@@ -311,8 +311,10 @@ section p + p { margin-top: 1em; }
     overscroll-behavior-x: auto;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
-    mask-image: none;
   }
+
+  .bio-layout .bio-column.has-content-above { --fade-start: 1.8em; }
+  .bio-layout .bio-column.has-content-below { --fade-end: 1.8em; }
 
   .bio-layout h2 {
     margin-bottom: .65em;
