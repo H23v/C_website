@@ -79,6 +79,9 @@ function ServiceCard({ service, index }) {
 
   return h('article', {
     className: `service${index === 1 ? ' service--middle' : ''}`,
+    onPointerEnter: event => {
+      if (event.pointerType === 'mouse') setRevealed(true);
+    },
     onPointerDownCapture,
     onPointerUpCapture,
     onPointerCancelCapture: () => { firstTouch.current = null; },
