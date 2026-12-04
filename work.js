@@ -129,12 +129,6 @@ for (const image of document.querySelectorAll('.work-preview img')) {
 
 const mobileWork = matchMedia('(max-width: 640px)');
 
-mobileWork.addEventListener('change', event => {
-  if (event.matches && document.body.classList.contains('is-freelance')) {
-    workFilters.querySelector('[data-filter="all"]').click();
-  }
-});
-
 if ('IntersectionObserver' in window) {
   const unseenCards = new Set(document.querySelectorAll('.work-card'));
   const workRevealObserver = new IntersectionObserver(entries => {

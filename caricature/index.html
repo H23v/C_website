@@ -3,26 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>©hiara_caricature</title>
+  <script>if (matchMedia('(max-width: 680px)').matches && scrollY < 2) document.documentElement.classList.add('wait-first-scroll');</script>
+  <meta name="description" content="Caricature personalizzate, vettoriali o disegnate a mano da Chiara Bertasini.">
+  <title>Caricature | Chiara Bertasini</title>
   <link rel="icon" type="image/png" sizes="96x96" href="../favicon/favicon-96x96.png">
-  <link rel="stylesheet" href="./CircularCarousel.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "react": "https://esm.sh/react@19.1.1",
-        "react-dom/client": "https://esm.sh/react-dom@19.1.1/client?external=react"
-      }
-    }
-  </script>
-  <script type="module" src="./caricature.js"></script>
+  <link rel="stylesheet" href="./caricature.bundle.css">
+  <link rel="stylesheet" href="./caricature.css">
+  <script type="module" src="./caricature.bundle.js"></script>
+  <script src="./reveal.js" defer></script>
 </head>
 <body>
+  <div id="caricature-particles" class="particle-layer" aria-hidden="true"></div>
+  <header class="page-header">
+    <a class="back-link" href="../bio.html">About Me</a>
+    <span><a class="home-link" href="../index.html">chiarabertasini.it</a> / <em>Freelance</em></span>
+  </header>
   <main>
-    <h1>©hiara_caricature</h1>
-    <div id="caricature-carousel">
-      <noscript>Attiva JavaScript per vedere il carosello.</noscript>
-    </div>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" class="intro__logo"><img src="./logo-caricature.png" alt="Caricature" width="2138" height="632"></h1>
+      <p class="intro__rotating" aria-label="Ritratti personalizzati, caricature digitali, caricature handmade, caricature del tuo cucciolo e file pronti per la stampa">
+        <span aria-hidden="true">Ritratti personalizzati</span>
+        <span aria-hidden="true">Caricature Digitali</span>
+        <span aria-hidden="true">Caricature handmade</span>
+        <span aria-hidden="true">Caricature del tuo cucciolo!</span>
+        <span aria-hidden="true">File pronti per la stampa</span>
+      </p>
+      <p class="intro__lead">Un regalo originale, un sorriso, un ricordo per sempre.</p>
+      <div id="caricature-gallery" class="gallery" aria-label="Esempi di caricature">
+        <div class="gallery__fallback">
+          <img src="../work/content/caricatura9.jpg" alt="Esempio di caricatura 9">
+          <img src="../work/content/caricatura8.png" alt="Esempio di caricatura 8">
+          <img src="../work/content/mignatura3.png" alt="Miniatura di caricatura 3">
+          <img src="../work/content/mignatura2.png" alt="Miniatura di caricatura 2">
+          <img src="../work/content/mignatura1.png" alt="Miniatura di caricatura 1">
+        </div>
+      </div>
+      <div class="intro__caption" data-reveal>
+        <span class="caption-index">01 / Il mio lavoro</span>
+        <p>Realizzo caricature personalizzate, disegnate a mano o in formato vettoriale, curando espressioni, abbigliamento, accessori e dettagli che raccontano la personalità di ogni soggetto. Ogni illustrazione è progettata su misura, seguendo le richieste e le preferenze del cliente.<br>Tempi di consegna rapidi, con possibilità di usufruire di un servizio prioritario.</p>
+      </div>
+    </section>
+    <section class="services" aria-labelledby="services-title">
+      <div class="section-heading" data-reveal>
+        <span class="caption-index">02 / Scegli la tua caricatura</span>
+        <h2 id="services-title">Come la immagini?</h2>
+        <p>Gira le card per scoprire cosa include ogni servizio e i relativi tempi di realizzazione.</p>
+      </div>
+      <div id="caricature-services" class="services__grid" data-reveal>
+        <details class="service-fallback"><summary><img src="../work/content/caricatura1-decomposta.png" alt=""><span>Caricatura vettoriale singola</span></summary><div><p>Persona in versione cartoon, vestiario preferenziale, tre oggetti specifici, alta definizione per la stampa, dimensioni personalizzate, a colori o in bianco e nero.</p><p>Tempo: 3 giorni lavorativi<br>Prioritario: 2 giorni lavorativi</p></div></details>
+        <details class="service-fallback"><summary><img src="../work/content/caricatura2-decomposta.png" alt=""><span>Caricatura vettoriale di coppia o più soggetti</span></summary><div><p>Una o più persone in versione cartoon, vestiario preferenziale, più di tre oggetti specifici, alta definizione per la stampa, dimensioni personalizzate, a colori o in bianco e nero.</p><p>Tempo: 5 giorni lavorativi<br>Prioritario: 3 giorni lavorativi</p></div></details>
+        <details class="service-fallback"><summary><img src="../work/content/caricatura3.png" alt=""><span>Caricatura disegnata a mano</span></summary><div><p>Una o più persone in versione cartoon, vestiario preferenziale, tre o quattro oggetti specifici, foglio A3, a linea o con sfumature, in bianco e nero.</p><p>Tempo: 2 giorni lavorativi<br>Prioritario: 1 giorno lavorativo</p></div></details>
+      </div>
+    </section>
   </main>
-  <footer><a href="../freelence.html">(Freelance)</a></footer>
+  <footer class="contact" id="contatti">
+    <span class="caption-index" data-reveal>03 / Contatti</span>
+    <h2 data-reveal>Facciamola insieme.</h2>
+    <p data-reveal>Per prenotare la tua caricatura o chiedere ulteriori informazioni, contattami.</p>
+    <div class="contact__actions" data-reveal>
+      <a class="contact__button contact__button--whatsapp" id="whatsapp-link" href="#contatti" aria-label="Contattami su WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="contact__button" href="https://www.instagram.com/chiara_bertasini/" target="_blank" rel="noopener noreferrer">Scrivimi su Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="contact__back" href="../bio.html">← Torna a Info</a>
+  </footer>
 </body>
 </html>

@@ -28,11 +28,16 @@
     <p>Net Art_Multimedia Artist</p>
   </header>
 
-  <main class="bio-layout">
-    <div class="ascii-line" aria-hidden="true"></div>
-    <a class="freelence-link arrow-link" href="./freelence.html" aria-label="Freelence work"><span aria-hidden="true">▶</span></a>
+  <nav class="bio-mobile-tabs" aria-label="Colonne Info">
+    <button type="button" data-info-panel="0" aria-controls="info-information">Information</button>
+    <button type="button" data-info-panel="1" aria-controls="info-cv" aria-current="true">CV</button>
+    <button type="button" data-info-panel="2" aria-controls="info-research">Artistic Research</button>
+  </nav>
 
-    <section class="interest">
+  <main class="bio-layout" tabindex="0" aria-label="Information, CV e Artistic Research: scorri or usa i pulsanti per cambiare colonna">
+    <div class="ascii-line" aria-hidden="true"></div>
+
+    <section class="interest" id="info-information">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2>(Information)</h2>
       <div class="bio-column" tabindex="0" role="region" aria-label="Information">
@@ -49,7 +54,7 @@
       </div>
     </section>
 
-    <section class="hack">
+    <section class="hack" id="info-cv">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2>(Cv)</h2>
       <div class="bio-column" tabindex="0" role="region" aria-label="Cv">
@@ -104,7 +109,7 @@
       </div>
     </section>
 
-    <section class="research">
+    <section class="research" id="info-research">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2>(Artistic Research)</h2>
       <div class="bio-column" tabindex="0" role="region" aria-label="Artistic Research">

@@ -37,6 +37,50 @@ for (const column of document.querySelectorAll('.bio-column')) {
 
 const mobileInfo = matchMedia('(max-width: 640px)');
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+const infoBoard = document.querySelector('.bio-layout');
+const infoTabs = [...document.querySelectorAll('.bio-mobile-tabs [data-info-panel]')];
+let activeInfoPanel = 1;
+
+function updateInfoTabs(index) {
+  activeInfoPanel = index;
+  infoTabs.forEach((tab, tabIndex) => {
+    if (tabIndex === index) tab.setAttribute('aria-current', 'true');
+    else tab.removeAttribute('aria-current');
+  });
+}
+
+function showInfoPanel(index, animate = true) {
+  if (!mobileInfo.matches) return;
+  updateInfoTabs(index);
+  if (!animate) infoBoard.style.scrollBehavior = 'auto';
+  infoBoard.scrollTo({
+    left: index * infoBoard.clientWidth,
+    behavior: animate && motionAllowed.matches ? 'smooth' : 'auto',
+  });
+  if (!animate) requestAnimationFrame(() => infoBoard.style.removeProperty('scroll-behavior'));
+}
+
+infoTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showInfoPanel(index));
+});
+
+infoBoard.addEventListener('scroll', () => {
+  if (!mobileInfo.matches || !infoBoard.clientWidth) return;
+  const index = Math.max(0, Math.min(2, Math.round(infoBoard.scrollLeft / infoBoard.clientWidth)));
+  if (index !== activeInfoPanel) updateInfoTabs(index);
+}, { passive: true });
+
+if (mobileInfo.matches) showInfoPanel(1, false);
+mobileInfo.addEventListener('change', event => {
+  if (event.matches) showInfoPanel(activeInfoPanel, false);
+});
+
+let infoResizeFrame = 0;
+window.addEventListener('resize', () => {
+  if (!mobileInfo.matches) return;
+  cancelAnimationFrame(infoResizeFrame);
+  infoResizeFrame = requestAnimationFrame(() => showInfoPanel(activeInfoPanel, false));
+});
 
 if ('IntersectionObserver' in window) {
   const blocks = document.querySelectorAll('.bio-layout section > h2, .bio-column > *');

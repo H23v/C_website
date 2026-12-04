@@ -15,8 +15,8 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
   const cards = caricatureImages.map(({ src, alt }, index) => {
     const card = document.createElement('a');
     card.className = `caricature-folder__card caricature-folder__card--${index + 1}`;
-    card.href = './freelence.html';
-    card.setAttribute('aria-label', `Vai alla pagina Freelance dalla ${alt.toLowerCase()}`);
+    card.href = './caricature/';
+    card.setAttribute('aria-label', `Vai alla pagina Caricature dalla ${alt.toLowerCase()}`);
     card.tabIndex = -1;
 
     const image = document.createElement('img');
