@@ -271,8 +271,9 @@ section p + p { margin-top: 1em; }
   .bio-page { height: 100svh; overflow: hidden; padding: 18px 5% 12px; }
   .bio-heading h1 { font-size: clamp(21px, 6.55vw, 35px); }
   .bio-heading p { margin-top: -3px; font-size: clamp(14px, 4.35vw, 23px); }
-  .bio-mobile-line { display: block; position: relative; flex: none; height: 17px; margin: 14px 5px 0; border-bottom: 1px solid #717171; }
-  .bio-mobile-line__cursor { position: absolute; bottom: 0; left: var(--info-position, 50%); width: 1px; height: 12px; background: #b835a6; transform: translateX(-50%); }
+  .bio-mobile-line { display: block; position: relative; flex: none; height: 17px; margin-top: 14px; color: #717171; }
+  .bio-mobile-line::before { content: ''; position: absolute; bottom: 0; left: var(--info-line-start, 0%); right: var(--info-line-end, 0%); height: 1px; background: currentColor; }
+  .bio-mobile-line__cursor { position: absolute; bottom: 0; left: 50%; width: 1px; height: 12px; background: currentColor; }
   .bio-layout {
     display: flex;
     flex: 1 1 auto;

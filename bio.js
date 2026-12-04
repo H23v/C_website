@@ -43,9 +43,10 @@ let activeInfoPanel = 1;
 
 function updateInfoLine() {
   if (!infoBoard.clientWidth) return;
-  const progress = Math.max(0, Math.min(1, infoBoard.scrollLeft / (infoBoard.clientWidth * 2)));
-  infoLine.style.setProperty('--info-position', `${16.6667 + progress * 66.6666}%`);
-  activeInfoPanel = Math.max(0, Math.min(2, Math.round(progress * 2)));
+  const position = Math.max(0, Math.min(2, infoBoard.scrollLeft / infoBoard.clientWidth));
+  infoLine.style.setProperty('--info-line-start', `${Math.max(0, 1 - position) * 50}%`);
+  infoLine.style.setProperty('--info-line-end', `${Math.max(0, position - 1) * 50}%`);
+  activeInfoPanel = Math.round(position);
 }
 
 function showInfoPanel(index, animate = true) {

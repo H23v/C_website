@@ -68,9 +68,9 @@ main { max-width: 1160px; margin: auto; }
 .gallery__fallback img:nth-child(odd) { transform: rotate(-7deg); }
 .gallery__fallback img:nth-child(even) { transform: rotate(7deg); }
 .intro__caption { position: relative; isolation: isolate; max-width: 790px; margin: 56px auto 0; padding: 42px 28px 20px; text-align: center; }
-.intro__caption::before, .intro__caption::after { content: ''; position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; pointer-events: none; animation: caption-orbit 14s ease-in-out infinite alternate; }
-.intro__caption::before { top: -76px; left: -18%; width: min(55vw, 430px); background: #d9ffe2; }
-.intro__caption::after { right: -16%; bottom: -92px; width: min(43vw, 340px); background: #f5d9ef; animation-delay: -7s; }
+.intro__caption::before, .intro__caption::after { content: ''; position: absolute; z-index: -1; pointer-events: none; animation: caption-orbit 14s ease-in-out infinite alternate; }
+.intro__caption::before { top: -46px; left: 20%; width: min(56vw, 430px); aspect-ratio: 1.55; border-radius: 72% 28% 36% 64% / 28% 68% 32% 72%; background: #d9ffe2; }
+.intro__caption::after { right: 22%; bottom: -70px; width: min(48vw, 365px); aspect-ratio: 1.4; border-radius: 24% 76% 71% 29% / 67% 30% 70% 33%; background: #f5d9ef; animation-delay: -7s; }
 @keyframes caption-orbit { from { transform: translate(-12px, 8px) scale(.96); } to { transform: translate(18px, -12px) scale(1.05); } }
 .caption-index { color: #9b317f; font-family: Unbounded, sans-serif; font-size: .76rem; font-weight: 500; letter-spacing: -.03em; text-transform: uppercase; }
 .intro__caption .caption-index { display: block; margin-bottom: 16px; }
@@ -133,8 +133,8 @@ html.reveal-ready .services__grid.is-visible > :nth-child(3) { animation-delay: 
   .gallery { height: 300px; margin-top: 16px; }
   .gallery .bounce-cards { transform: scale(.6); }
   .intro__caption { margin-top: 36px; padding: 32px 8px 18px; }
-  .intro__caption::before { top: -28px; left: -22%; width: 76vw; }
-  .intro__caption::after { right: -25%; bottom: -40px; width: 61vw; }
+  .intro__caption::before { top: -28px; left: 7%; width: 76vw; }
+  .intro__caption::after { right: 8%; bottom: -40px; width: 61vw; }
   .intro__caption p { font-size: .91rem; line-height: 1.65; }
   .services { padding: 56px 20px 120px; }
   .section-heading h2, .contact h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
