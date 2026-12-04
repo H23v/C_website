@@ -3,6 +3,7 @@ const filterButtons = [...workFilters.querySelectorAll('button[data-filter]')];
 const workColumns = [...document.querySelectorAll('.work-column')];
 const workStatus = document.querySelector('.work-status');
 const updateColumnFades = [];
+const resetColumnScroll = [];
 const workReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const freelanceFolder = document.querySelector('.work-freelance-folder');
 
@@ -17,6 +18,51 @@ for (const column of workColumns) {
   const observer = new ResizeObserver(updateFade);
   observer.observe(column);
   updateColumnFades.push(updateFade);
+
+  let scrollTarget = column.scrollTop;
+  let scrollFrame = 0;
+
+  function animateWheelScroll() {
+    const distance = scrollTarget - column.scrollTop;
+    if (Math.abs(distance) < .5) {
+      column.scrollTop = scrollTarget;
+      scrollFrame = 0;
+      return;
+    }
+    column.scrollTop += distance * .18;
+    scrollFrame = requestAnimationFrame(animateWheelScroll);
+  }
+
+  column.addEventListener('wheel', event => {
+    if (workReducedMotion.matches || event.ctrlKey || event.shiftKey || window.innerWidth <= 640) return;
+    const delta = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? event.deltaY * 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? event.deltaY * column.clientHeight
+        : event.deltaY;
+    // Fine-grained touchpad input already scrolls smoothly in the browser.
+    if (Math.abs(delta) < 50) {
+      if (scrollFrame) {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+        scrollTarget = column.scrollTop;
+      }
+      return;
+    }
+
+    const maxScroll = column.scrollHeight - column.clientHeight;
+    const nextTarget = Math.max(0, Math.min(maxScroll, (scrollFrame ? scrollTarget : column.scrollTop) + Math.max(-180, Math.min(180, delta))));
+    if (nextTarget === (scrollFrame ? scrollTarget : column.scrollTop)) return;
+    event.preventDefault();
+    scrollTarget = nextTarget;
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(animateWheelScroll);
+  }, { passive: false });
+
+  resetColumnScroll.push(() => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    scrollTarget = column.scrollTop;
+  });
 }
 
 workFilters.addEventListener('click', event => {
@@ -47,6 +93,7 @@ workFilters.addEventListener('click', event => {
     }
     column.closest('.work-section').classList.toggle('is-empty', count === 0 && !(isFreelance && column.closest('.work-section').querySelector('#work-selected')));
     column.scrollTop = 0;
+    resetColumnScroll[workColumns.indexOf(column)]();
     total += count;
   }
 

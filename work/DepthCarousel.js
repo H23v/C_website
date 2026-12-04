@@ -73,6 +73,7 @@ const DepthCarousel = ({
     ease,
     loop,
     cardWidth,
+    cardHeight,
     autoplayDelay
   };
 
@@ -177,10 +178,10 @@ const DepthCarousel = ({
     const root = rootRef.current;
     if (!root) return;
     const ro = new ResizeObserver(entries => {
-      const w = entries[0].contentRect.width;
+      const { width, height } = entries[0].contentRect;
       const cfg = cfgRef.current;
       const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 120;
-      scaleRef.current = clamp(w / needed, 0.4, 1);
+      scaleRef.current = Math.min(1, width / needed, height / cfg.cardHeight);
       layout(posRef.current);
     });
     ro.observe(root);
@@ -371,7 +372,7 @@ const DepthCarousel = ({
       'aria-hidden': active !== i,
       onClick: () => onCardClick(i)
     }, h('img', { className: 'depth-carousel__img', src: item.image, alt: item.alt || '', draggable: false }),
-    h('span', { className: 'depth-carousel__tint', ref: element => { overlayRefs.current[i] = element; }, style: { background: tint } }))
+    h('span', { className: 'depth-carousel__tint', ref: element => { overlayRefs.current[i] = element; }, style: { backgroundColor: tint, maskImage: `url("${item.image}")`, WebkitMaskImage: `url("${item.image}")` } }))
   )),
   showControls && count > 1 && arrow('prev', 'Previous slide', 'M15 5l-7 7 7 7'),
   showControls && count > 1 && arrow('next', 'Next slide', 'M9 5l7 7-7 7'),
@@ -382,7 +383,7 @@ const DepthCarousel = ({
       'aria-label': `Go to slide ${i + 1}`,
       className: `depth-carousel__dot${active === i ? ' is-active' : ''}`,
       onClick: () => setFocus(i, true)
-    }))
+    }, String(i + 1).padStart(2, '0')))
   ));
 };
 

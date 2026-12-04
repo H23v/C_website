@@ -1,521 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="it">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>love_internet_story | /*Chiara_Bertasini</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D ART | /*Chiara_Bertasini</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Roboto:wght@400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: transparent;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #4e4d4d;
-    }
-
-    body {
-      overflow-x: hidden;
-    }
-
-    body.viewer-open {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    .work-page {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 5rem 2.5rem 5rem;
-      color: #4e4d4d;
-    }
-
-    .work-page * {
-      box-sizing: border-box;
-    }
-
-    .work-pointless__content-width {
-      width: 80%;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .work-pointless__hero {
-      margin-bottom: 2.6rem;
-    }
-
-    .work-pointless__year {
-      margin: 0 0 0.35rem 0;
-      font-size: 1rem;
-      padding-top: 1rem;
-      line-height: 1;
-      font-weight: 400;
-      font-family: "Crimson Text", serif;
-      color: #666666;
-      text-align: left;
-    }
-
-    .work-pointless__title {
-      text-align: center;
-      margin: 0 0 0.45rem 0;
-      font-size: 36px;
-      line-height: 0.95;
-      font-weight: 300;
-      font-family: "Crimson Text", serif;
-      color: #4E4D4D;
-    }
-
-    .work-pointless__meta {
-      text-align: center;
-      margin: 0 0 1.5rem 0;
-      font-size: 16px;
-      font-family: "Crimson Text", serif;
-      color: #666666;
-      font-style: italic;
-    }
-
-    .work-pointless__section {
-      margin-top: 2.6rem;
-    }
-
-    .work-pointless__text {
-      margin-top: 2rem;
-      font-size: 10px;
-      line-height: 1.2;
-      color: #3E3E3E;
-      font-family: "Roboto", Arial, Helvetica, sans-serif;
-      text-align: center;
-    }
-
-    .work-pointless__hero-link {
-      display: block;
-      width: fit-content;
-      margin: 0 auto 0.8rem auto;
-      font-family: "Crimson Text", serif;
-      font-size: 0.92rem;
-      line-height: 1.15;
-      color: #FF56FF;
-      text-decoration: none;
-      cursor: pointer;
-      padding: 0;
-      text-align: center;
-    }
-
-    .work-pointless__hero-link:hover {
-      color: #FF56FF;
-      opacity: 0.8;
-    }
-
-    .work-pointless__quad-strip {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .work-pointless__quad-strip::before,
-    .work-pointless__quad-strip::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 42px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .work-pointless__quad-strip::before {
-      left: 0;
-      background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.72) 38%, rgba(255, 255, 255, 0) 100%);
-    }
-
-    .work-pointless__quad-strip::after {
-      right: 0;
-      background: linear-gradient(to left, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.72) 38%, rgba(255, 255, 255, 0) 100%);
-    }
-
-    .work-pointless__quad-grid {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 118px;
-      gap: 0.9rem;
-      width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      padding: 0.1rem 0;
-    }
-
-    .work-pointless__quad-grid::-webkit-scrollbar {
-      display: none;
-    }
-
-    .work-pointless__quad-card {
-      aspect-ratio: 1 / 1;
-      border-radius: 0.35rem;
-      overflow: hidden;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
-      background: transparent;
-      transition: box-shadow 0.28s ease;
-      cursor: pointer;
-    }
-
-    .work-pointless__quad-card:hover {
-      box-shadow: 0 8px 16px rgba(255, 255, 255, 0.75);
-    }
-
-    .work-pointless__quad-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .work-pointless__viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgb(209, 209, 209);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .work-pointless__viewer.is-active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .work-pointless__viewer-shell {
-      width: 100%;
-      max-width: 980px;
-      height: 100vh;
-      margin: 0 auto;
-      padding: 1.5rem 2.5rem 2rem;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .work-pointless__viewer-track {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 100%;
-      gap: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      scroll-snap-type: x mandatory;
-    }
-
-    .work-pointless__viewer-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .work-pointless__viewer-slide {
-      width: 100%;
-      min-width: 0;
-      scroll-snap-align: start;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .work-pointless__viewer-inner {
-      width: 80%;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .work-pointless__viewer-header {
-      position: relative;
-      min-height: 6.2rem;
-      flex: 0 0 auto;
-    }
-
-    .work-pointless__viewer-slide .work-pointless__meta,
-    .work-pointless__viewer-slide .work-pointless__year,
-    .work-pointless__viewer-slide .work-pointless__title {
-      position: absolute;
-      left: 0;
-      text-align: left;
-      margin: 0;
-    }
-
-    .work-pointless__viewer-slide .work-pointless__meta {
-      top: 3rem;
-    }
-
-    .work-pointless__viewer-slide .work-pointless__year {
-      top: 4rem;
-      left: -2.5rem;
-    }
-
-    .work-pointless__viewer-slide .work-pointless__title {
-      top: 2rem;
-    }
-
-    .work-pointless__viewer-toolbar {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 0.65rem;
-      margin-bottom: 0.45rem;
-      flex: 0 0 auto;
-    }
-
-    .work-pointless__back-button {
-      border: 0;
-      background: transparent;
-      color: #4E4D4D;
-      font-family: "Crimson Text", serif;
-      font-size: 0.92rem;
-      text-decoration: underline;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .work-pointless__back-button:hover {
-      opacity: 0.7;
-    }
-
-    .work-pointless__viewer-counter {
-      font-family: "Crimson Text", serif;
-      font-size: 0.88rem;
-      color: #666666;
-    }
-
-    .work-pointless__viewer-media {
-      width: 100%;
-      aspect-ratio: 6 / 4;
-      border-radius: 0.35rem;
-      overflow: hidden;
-      background: #f2f2f2;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
-      flex: 0 0 auto;
-    }
-
-    .work-pointless__viewer-media img,
-    .work-pointless__viewer-media video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      background: #000;
-    }
-
-    .work-pointless__viewer-text {
-      margin-top: 0.45rem;
-      font-size: 10px;
-      line-height: 1.2;
-      color: #3E3E3E;
-      font-family: "Roboto", Arial, Helvetica, sans-serif;
-      text-align: left;
-      flex: 0 0 auto;
-    }
-
-    [data-fade] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-      will-change: opacity, transform;
-    }
-
-    .is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .work-pointless__viewer-carousel {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      width: 100%;
-    }
-
-    .work-pointless__nav {
-      border: 0;
-      background: transparent;
-      color: #4E4D4D;
-      font-family: "Crimson Text", serif;
-      font-size: 2rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 0.25rem;
-      flex: 0 0 auto;
-    }
-
-    .work-pointless__nav:hover {
-      opacity: 0.65;
-    }
-
-    @media (max-width: 860px) {
-      .work-pointless__content-width {
-        width: 86%;
-      }
-
-      .work-pointless__viewer-inner {
-        width: 86%;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .work-page {
-        padding: 2rem 1.2rem 3rem;
-      }
-
-      .work-pointless__title {
-        padding-top: 2rem;
-      }
-
-      .work-pointless__content-width {
-        width: 100%;
-      }
-
-      .work-pointless__quad-grid {
-        grid-auto-columns: 100px;
-      }
-
-      .work-pointless__viewer-shell {
-        padding: 2rem 1.2rem 1.4rem;
-      }
-
-      .work-pointless__viewer-inner {
-        width: 100%;
-      }
-
-      .work-pointless__viewer-header {
-        min-height: 7.1rem;
-      }
-
-      .work-pointless__viewer-slide .work-pointless__meta {
-        top: 0;
-      }
-
-      .work-pointless__viewer-slide .work-pointless__year {
-        top: 1.05rem;
-      }
-
-      .work-pointless__viewer-slide .work-pointless__title {
-        top: 2rem;
-        max-width: 84%;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./detail.css">
-  <link rel="stylesheet" href="./inline-galleries.css">
-  <script src="./inline-galleries.js" defer></script>
   <link rel="stylesheet" href="../e-ink.css">
+  <link rel="stylesheet" href="./art-feed.css">
   <script src="../background-symbols.js" defer></script>
-  <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
-  <link rel="shortcut icon" href="../favicon/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="©hiara" />
-  <link rel="manifest" href="../favicon/site.webmanifest" />
+  <script src="./art-feed.js" defer></script>
+  <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="shortcut icon" href="../favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="©hiara">
+  <link rel="manifest" href="../favicon/site.webmanifest">
 </head>
-
-<body class="work-detail-page">
+<body class="work-detail-page art-page">
   <div class="eink-background" aria-hidden="true"></div>
-  <a class="detail-back" href="../work.html" aria-label="(Work)"><span aria-hidden="true" style="--letter:0">(</span><span aria-hidden="true" style="--letter:1">W</span><span aria-hidden="true" style="--letter:2">o</span><span aria-hidden="true" style="--letter:3">r</span><span aria-hidden="true" style="--letter:4">k</span><span aria-hidden="true" style="--letter:5">)</span></a>
-  <div class="work-page work-pointless" id="workPointless">
-    <section class="work-pointless__hero">
-      <div class="work-pointless__content-width">
-        <p class="work-pointless__year">202n</p>
-        <h1 class="work-pointless__title">love_internet_story</h1>
-        <p class="work-pointless__meta">3D image · animation · love internet story</p>
-      </div>
-    </section>
+  <a class="detail-back" href="../work.html" aria-label="Torna a Work"><span aria-hidden="true" style="--letter:0">(</span><span aria-hidden="true" style="--letter:1">W</span><span aria-hidden="true" style="--letter:2">o</span><span aria-hidden="true" style="--letter:3">r</span><span aria-hidden="true" style="--letter:4">k</span><span aria-hidden="true" style="--letter:5">)</span></a>
 
-    <section class="work-pointless__section">
-      <div class="work-pointless__content-width">
-        <div class="project-packs">
-          <section class="project-pack" aria-labelledby="pack-0-0">
-            <h2 id="pack-0-0">Tiger Fish (coming soon)</h2>
-            <p class="project-pack-year">2026</p>
-            <div class="project-pack-track" tabindex="0" aria-label="Galleria Tiger Fish (coming soon)">
-                <figure><img src="opere/dirty-image-2.jpg" alt="love_internet_story 2" loading="lazy" decoding="async"></figure>
-                <figure><img src="opere/fish-b.jpg" alt="Fish variation" loading="lazy" decoding="async"></figure>
-            </div>
-            <div class="project-pack-controls" hidden>
-              <button type="button" data-step="-1" aria-label="Immagine precedente">‹</button>
-              <span class="project-pack-count" aria-live="polite">1 / 2</span>
-              <button type="button" data-step="1" aria-label="Immagine successiva">›</button>
-            </div>
-          </section>
-          <section class="project-pack" aria-labelledby="pack-0-1">
-            <h2 id="pack-0-1">Rainy day</h2>
-            <p class="project-pack-year">2025</p>
-            <div class="project-pack-track" tabindex="0" aria-label="Galleria Rainy day">
-                <figure><img src="opere/dirty-image-1.jpg" alt="love_internet_story 1" loading="lazy" decoding="async"></figure>
-                <figure><img src="opere/pigeon-b.jpg" alt="Pigeon variation" loading="lazy" decoding="async"></figure>
-            </div>
-            <div class="project-pack-controls" hidden>
-              <button type="button" data-step="-1" aria-label="Immagine precedente">‹</button>
-              <span class="project-pack-count" aria-live="polite">1 / 2</span>
-              <button type="button" data-step="1" aria-label="Immagine successiva">›</button>
-            </div>
-          </section>
-          <section class="project-pack" aria-labelledby="pack-0-2">
-            <h2 id="pack-0-2">Platonic (coming soon)</h2>
-            <p class="project-pack-year">2026</p>
-            <div class="project-pack-track" tabindex="0" aria-label="Galleria Platonic (coming soon)">
-                <figure><img src="opere/dirty-image-4.jpg" alt="love_internet_story 4" loading="lazy" decoding="async"></figure>
-                <figure><img src="opere/platonic-b.jpg" alt="Platonic variation B" loading="lazy" decoding="async"></figure>
-                <figure><img src="opere/platonic-c.jpg" alt="Platonic variation C" loading="lazy" decoding="async"></figure>
-            </div>
-            <div class="project-pack-controls" hidden>
-              <button type="button" data-step="-1" aria-label="Immagine precedente">‹</button>
-              <span class="project-pack-count" aria-live="polite">1 / 3</span>
-              <button type="button" data-step="1" aria-label="Immagine successiva">›</button>
-            </div>
-          </section>
-          <section class="project-pack" aria-labelledby="pack-0-3">
-            <h2 id="pack-0-3">D60n3 (coming soon)</h2>
-            <p class="project-pack-year">2026</p>
-            <div class="project-pack-track" tabindex="0" aria-label="Galleria D60n3 (coming soon)">
-                <figure><img src="opere/dirty-image-3.jpg" alt="love_internet_story 3" loading="lazy" decoding="async"></figure>
-                <figure><img src="opere/drone-b.jpg" alt="Drone variation" loading="lazy" decoding="async"></figure>
-            </div>
-            <div class="project-pack-controls" hidden>
-              <button type="button" data-step="-1" aria-label="Immagine precedente">‹</button>
-              <span class="project-pack-count" aria-live="polite">1 / 2</span>
-              <button type="button" data-step="1" aria-label="Immagine successiva">›</button>
-            </div>
-          </section>
-        </div>
+  <main class="art-layout">
+    <header class="art-heading">
+      <p class="art-heading__year">202n</p>
+      <h1>3D ART</h1>
+      <p class="art-heading__meta">3D image · animation · love internet story</p>
+    </header>
 
-        <div class="work-pointless__intro-text">
-          <p class="work-pointless__text">Immagini sporche, pensate e ricostruite sotto forma di brevi corti di animazione 3D — attualmente in sviluppo.<br>
-            Software: Blender, Mixamo, LumaGenie</p>
-        </div>
+    <section class="art-feed" aria-label="Opere 3D">
+      <div class="art-feed__grid">
+        <figure class="art-tile">
+          <button type="button" class="art-tile__button" data-gallery="tiger-fish" data-title="Tiger Fish (coming soon)" data-year="2026" aria-label="Apri la galleria Tiger Fish, 2 immagini">
+            <img src="./opere/dirty-image-2.jpg" alt="Tiger Fish" loading="eager" decoding="async">
+          </button>
+          <figcaption>Tiger Fish (coming soon) <span>2026</span></figcaption>
+        </figure>
+        <figure class="art-tile">
+          <button type="button" class="art-tile__button" data-gallery="rainy-day" data-title="Rainy day" data-year="2025" aria-label="Apri la galleria Rainy day, 2 immagini">
+            <img src="./opere/dirty-image-1.jpg" alt="Rainy day" loading="eager" decoding="async">
+          </button>
+          <figcaption>Rainy day <span>2025</span></figcaption>
+        </figure>
+        <figure class="art-tile">
+          <button type="button" class="art-tile__button" data-gallery="platonic" data-title="Platonic (coming soon)" data-year="2026" aria-label="Apri la galleria Platonic, 3 immagini">
+            <img src="./opere/dirty-image-4.jpg" alt="Platonic" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Platonic (coming soon) <span>2026</span></figcaption>
+        </figure>
+        <figure class="art-tile">
+          <button type="button" class="art-tile__button" data-gallery="d60n3" data-title="D60n3 (coming soon)" data-year="2026" aria-label="Apri la galleria D60n3, 2 immagini">
+            <img src="./opere/dirty-image-3.jpg" alt="D60n3" loading="lazy" decoding="async">
+          </button>
+          <figcaption>D60n3 (coming soon) <span>2026</span></figcaption>
+        </figure>
       </div>
+      <p class="art-description">Immagini sporche, pensate e ricostruite sotto forma di brevi corti di animazione 3D — attualmente in sviluppo.<br>Software: Blender, Mixamo, LumaGenie</p>
+      <div class="gradual-blur" aria-hidden="true"></div>
     </section>
-  </div>
+  </main>
+
+  <dialog class="art-lightbox" aria-labelledby="art-lightbox-title">
+    <div class="art-lightbox__shell">
+      <header class="art-lightbox__header">
+        <div><h2 class="art-lightbox__title" id="art-lightbox-title"></h2><p class="art-lightbox__year"></p></div>
+        <button type="button" class="art-lightbox__close" aria-label="Chiudi galleria">×</button>
+      </header>
+      <div class="art-lightbox__stage"><img class="art-lightbox__image" alt=""></div>
+      <div class="art-lightbox__controls">
+        <button type="button" class="art-lightbox__previous" aria-label="Immagine precedente">‹</button>
+        <span class="art-lightbox__counter" aria-live="polite"></span>
+        <button type="button" class="art-lightbox__next" aria-label="Immagine successiva">›</button>
+      </div>
+      <div class="art-lightbox__thumbs" aria-label="Immagini della galleria"></div>
+    </div>
+  </dialog>
 </body>
 </html>

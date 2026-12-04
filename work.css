@@ -71,6 +71,11 @@
 .work-section > h2 { margin: 0 0 1.3em; }
 .work-section .work-column { padding: 8px 10px 10px; max-height: none; }
 
+@media (min-width: 641px) {
+  .work-layout .work-column { margin-block-end: calc(-1 * min(80px, 6vh)); }
+  .work-column.has-content-below { --fade-end: .7em; }
+}
+
 .work-card {
   position: relative;
   padding-left: 1.55rem;
@@ -159,6 +164,7 @@
   .work-index {
     height: 100vh;
     height: 100svh;
+    padding-bottom: .5%;
     overflow: hidden;
   }
 }
