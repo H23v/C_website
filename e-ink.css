@@ -22,7 +22,6 @@
   color: var(--display-ink);
 }
 
-.identity,
 .bio-heading p,
 .bio-layout h2,
 .bio-layout h3,
@@ -30,6 +29,8 @@
 .site-nav {
   color: var(--display-muted);
 }
+
+.identity { color: #777; }
 
 .identity h1,
 header.bio-heading h1,
@@ -67,8 +68,11 @@ header.bio-heading h1,
 }
 
 .identity h1 {
-  font-family: "Great Vibes", "Times New Roman", cursive;
-  color: #ff00ff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #454545;
 }
 
 body { isolation: isolate; }
