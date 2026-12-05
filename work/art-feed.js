@@ -77,8 +77,14 @@ function showImage(index) {
   lightboxVideo.hidden = !isVideo(file);
   lightboxImage.hidden = isVideo(file);
   if (isVideo(file)) {
+    const isLoopingAnimation = file === 'girlyfish.mp4';
+    lightboxVideo.controls = !isLoopingAnimation;
+    lightboxVideo.muted = isLoopingAnimation;
+    lightboxVideo.loop = isLoopingAnimation;
+    lightboxVideo.autoplay = isLoopingAnimation;
     lightboxVideo.src = imageUrl(file);
     lightboxVideo.load();
+    if (isLoopingAnimation) lightboxVideo.play().catch(() => {});
   } else {
     lightboxImage.src = imageUrl(file);
     lightboxImage.alt = `${lightboxTitle.textContent}, immagine ${currentIndex + 1} di ${currentGallery.length}`;
@@ -111,6 +117,7 @@ artFeed.addEventListener('click', event => {
   showImage(0);
   document.body.classList.add('viewer-open');
   lightbox.showModal();
+  if (currentGallery[0] === 'girlyfish.mp4') lightboxVideo.play().catch(() => {});
 });
 
 lightbox.querySelector('.art-lightbox__previous').addEventListener('click', () => showImage(currentIndex - 1));
