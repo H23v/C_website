@@ -1,5 +1,5 @@
 const caricatureImages = [1, 2, 3].map(number => ({
-  src: `./work/content/caricatura${number}.png`,
+  src: `./work/content/mignatura${number}.png`,
   alt: `Caricatura ${number}`,
 }));
 
