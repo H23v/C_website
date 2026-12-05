@@ -71,10 +71,10 @@ model-viewer {
   gap: 7px;
   min-height: 34px;
   padding: 6px 9px;
-  border: 1px solid #8e838e;
-  border-radius: 2px;
-  background: #fffaffeb;
-  box-shadow: 1px 2px 0 #c8b7c8aa;
+  border: 0;
+  border-radius: 4px;
+  background: #fffaff99;
+  box-shadow: 0 2px 8px #c8b7c83d;
   color: #4c4650;
   font: italic 14px/1 "Times New Roman", Times, serif;
   white-space: nowrap;
@@ -85,14 +85,13 @@ model-viewer {
 .model-hotspot__point {
   width: 7px;
   height: 7px;
-  border: 1px solid currentColor;
   border-radius: 50%;
   background: #f0adf0;
   box-shadow: 0 0 0 3px #f0adf044;
 }
 
 .model-hotspot:hover,
-.model-hotspot:focus-visible { background: #ffe9fb; color: #a42a93; text-decoration: none; }
+.model-hotspot:focus-visible { background: #ffe9fbcc; color: #a42a93; text-decoration: none; }
 .model-hotspot:focus-visible { outline: 2px solid #a42a93; outline-offset: 3px; }
 
 .menu {
