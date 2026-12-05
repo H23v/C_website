@@ -11,7 +11,7 @@ function setContactOpen(open) {
 }
 
 function updateModelFraming() {
-  bouquetViewer.setAttribute('camera-orbit', mobileHome.matches ? '235deg 78deg 110%' : '235deg 78deg 95%');
+  bouquetViewer.setAttribute('camera-orbit', mobileHome.matches ? '235deg 78deg 103%' : '235deg 78deg 95%');
   if (!mobileHome.matches) setContactOpen(false);
 }
 
