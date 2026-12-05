@@ -34,7 +34,9 @@ document.fonts.ready.then(updateGradualBlur);
 updateGradualBlur();
 
 const galleryGroups = {
-  'tiger-fish': ['dirty-image-2.jpg', 'fish-b.jpg'],
+  'tiger-fish': ['dirty-image-2.jpg', 'fish-b.jpg', 'tiger3.png', 'tiger4.mp4'],
+  girlyfish: ['girlyfish.mp4', 'drone1.png', 'drone2.png', 'drone3.png'],
+  catmoney: ['catmoney.mp4'],
   'rainy-day': ['dirty-image-1.jpg', 'pigeon-b.jpg'],
   platonic: ['dirty-image-4.jpg', 'platonic-b.jpg', 'platonic-c.jpg'],
   d60n3: ['dirty-image-3.jpg', 'drone-b.jpg'],
@@ -44,6 +46,12 @@ const galleryGroups = {
 
 const lightbox = document.querySelector('.art-lightbox');
 const lightboxImage = lightbox.querySelector('.art-lightbox__image');
+const lightboxVideo = document.createElement('video');
+lightboxVideo.className = 'art-lightbox__video';
+lightboxVideo.controls = true;
+lightboxVideo.playsInline = true;
+lightboxVideo.preload = 'metadata';
+lightboxImage.after(lightboxVideo);
 const lightboxTitle = lightbox.querySelector('.art-lightbox__title');
 const lightboxYear = lightbox.querySelector('.art-lightbox__year');
 const lightboxCounter = lightbox.querySelector('.art-lightbox__counter');
@@ -55,10 +63,26 @@ function imageUrl(file) {
   return new URL(`./opere/${file}`, document.baseURI).href;
 }
 
+function isVideo(file) {
+  return /\.mp4$/i.test(file);
+}
+
 function showImage(index) {
   currentIndex = (index + currentGallery.length) % currentGallery.length;
-  lightboxImage.src = imageUrl(currentGallery[currentIndex]);
-  lightboxImage.alt = `${lightboxTitle.textContent}, immagine ${currentIndex + 1} di ${currentGallery.length}`;
+  const file = currentGallery[currentIndex];
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute('src');
+  lightboxVideo.load();
+  lightboxImage.removeAttribute('src');
+  lightboxVideo.hidden = !isVideo(file);
+  lightboxImage.hidden = isVideo(file);
+  if (isVideo(file)) {
+    lightboxVideo.src = imageUrl(file);
+    lightboxVideo.load();
+  } else {
+    lightboxImage.src = imageUrl(file);
+    lightboxImage.alt = `${lightboxTitle.textContent}, immagine ${currentIndex + 1} di ${currentGallery.length}`;
+  }
   lightboxCounter.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
   lightboxThumbs.querySelectorAll('button').forEach((button, buttonIndex) => {
     button.setAttribute('aria-current', String(buttonIndex === currentIndex));
@@ -71,14 +95,14 @@ artFeed.addEventListener('click', event => {
   currentGallery = galleryGroups[tile.dataset.gallery] || [];
   if (!currentGallery.length) return;
   lightboxTitle.textContent = tile.dataset.title;
-  lightboxYear.textContent = tile.dataset.year;
+  lightboxYear.textContent = tile.dataset.year || '';
   lightboxThumbs.replaceChildren(...currentGallery.map((file, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.index = String(index);
-    button.setAttribute('aria-label', `Mostra immagine ${index + 1} di ${currentGallery.length}`);
+    button.setAttribute('aria-label', `Mostra ${isVideo(file) ? 'video' : 'immagine'} ${index + 1} di ${currentGallery.length}`);
     const image = document.createElement('img');
-    image.src = imageUrl(file);
+    image.src = imageUrl(isVideo(file) ? file.replace(/\.mp4$/i, '-poster.jpg') : file);
     image.alt = '';
     image.loading = 'lazy';
     button.append(image);
@@ -106,6 +130,9 @@ lightbox.querySelector('.art-lightbox__stage').addEventListener('click', event =
 lightbox.addEventListener('close', () => {
   document.body.classList.remove('viewer-open');
   lightboxImage.removeAttribute('src');
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute('src');
+  lightboxVideo.load();
   lightboxThumbs.replaceChildren();
   currentGallery = [];
 });
