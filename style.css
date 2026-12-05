@@ -95,8 +95,6 @@ model-viewer {
 .model-hotspot:focus-visible { outline: 2px solid #a42a93; outline-offset: 3px; }
 .model-hotspot--contact { display: none; cursor: pointer; }
 
-.contact-card { display: none; }
-
 .menu {
   position: absolute;
   z-index: 1;
@@ -134,27 +132,7 @@ model-viewer {
 @media (max-width: 640px) {
   .model-hotspot { gap: 5px; min-height: 36px; padding: 5px 8px; font-size: 12px; }
   .model-hotspot--contact { display: inline-flex; }
-  .contact-card:not([hidden]) {
-    position: fixed;
-    z-index: 3;
-    top: max(12px, env(safe-area-inset-top));
-    left: 50%;
-    display: grid;
-    gap: 10px;
-    width: min(90vw, 350px);
-    padding: 22px 24px;
-    transform: translateX(-50%);
-    border: 1px solid #ddcddd;
-    border-radius: 6px;
-    background: #fffafff2;
-    box-shadow: 0 12px 35px #61466129;
-    color: #4c4650;
-    font: 14px/1.35 "Times New Roman", Times, serif;
-    text-align: center;
-  }
-  .contact-card h2 { margin: 0 0 3px; font-size: 18px; font-weight: normal; }
-  .contact-card a { overflow-wrap: anywhere; }
-  .contact-card__close { position: absolute; top: 5px; right: 7px; padding: 3px 6px; border: 0; background: transparent; color: inherit; font: 20px/1 "Times New Roman", Times, serif; cursor: pointer; }
+  .identity:not(.is-visible) { display: none; }
   .identity {
     top: 2.6%;
     inset-inline: 0;

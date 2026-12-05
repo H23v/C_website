@@ -3,29 +3,24 @@ const card = document.querySelector('#index-card');
 const bouquetViewer = document.querySelector('model-viewer');
 const mobileHome = matchMedia('(max-width: 640px)');
 const contactTrigger = document.querySelector('.model-hotspot--contact');
-const contactCard = document.querySelector('#contact-card');
-const contactClose = contactCard.querySelector('.contact-card__close');
+const identity = document.querySelector('#home-identity');
 
 function setContactOpen(open) {
-  contactCard.hidden = !open;
+  identity.classList.toggle('is-visible', open);
   contactTrigger.setAttribute('aria-expanded', String(open));
-  if (open) contactClose.focus();
 }
 
 function updateModelFraming() {
-  bouquetViewer.setAttribute('camera-orbit', mobileHome.matches ? '235deg 78deg 120%' : '235deg 78deg 95%');
+  bouquetViewer.setAttribute('camera-orbit', mobileHome.matches ? '235deg 78deg 110%' : '235deg 78deg 95%');
   if (!mobileHome.matches) setContactOpen(false);
 }
 
+setContactOpen(false);
 updateModelFraming();
 mobileHome.addEventListener('change', updateModelFraming);
 contactTrigger.addEventListener('click', event => {
   event.stopPropagation();
-  setContactOpen(contactCard.hidden);
-});
-contactClose.addEventListener('click', () => {
-  setContactOpen(false);
-  contactTrigger.focus();
+  setContactOpen(!identity.classList.contains('is-visible'));
 });
 
 function setCardOpen(open) {
@@ -39,7 +34,7 @@ document.addEventListener('click', (event) => {
   if (!card.hidden && !card.contains(event.target) && !toggle.contains(event.target)) {
     setCardOpen(false);
   }
-  if (!contactCard.hidden && !contactCard.contains(event.target) && !contactTrigger.contains(event.target)) {
+  if (identity.classList.contains('is-visible') && !identity.contains(event.target) && !contactTrigger.contains(event.target)) {
     setContactOpen(false);
   }
 });
@@ -49,7 +44,7 @@ document.addEventListener('keydown', (event) => {
     setCardOpen(false);
     toggle.focus();
   }
-  if (event.key === 'Escape' && !contactCard.hidden) {
+  if (event.key === 'Escape' && identity.classList.contains('is-visible')) {
     setContactOpen(false);
     contactTrigger.focus();
   }
