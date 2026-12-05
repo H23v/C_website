@@ -21,47 +21,47 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const tvViewer = document.querySelector('model-viewer');
+const bouquetViewer = document.querySelector('model-viewer');
 
-tvViewer.addEventListener('load', async () => {
-  const materials = tvViewer.model.materials;
+bouquetViewer.addEventListener('load', async () => {
+  const materials = bouquetViewer.model.materials;
+  const textureChanges = [
+    { names: ['PESCE-Def', 'PESCE-Def.001'], path: './assets/pesce-pastello.png' },
+    { names: ['Material'], path: './assets/Flower_Bake_01_Disegno2.png' },
+    { names: ['Flower_Bake_02_DIFF'], path: './assets/Flower_Bake_02_Disegno2.png' },
+  ];
 
-  const texturePaths = {
-    'TV-scocca': './assets/tv-pastello.png',
-    'TV-schermo': './assets/tv-pastello.png',
-    'PESCE-Def': './assets/pesce-pastello.png',
-  };
+  const changes = (await Promise.all(textureChanges.map(async ({ names, path }) => {
+    const slots = names.map(name => {
+      const material = materials.find(item => item.name === name);
+      const baseColor = material?.pbrMetallicRoughness.baseColorTexture;
+      return { name, baseColor, originalTexture: baseColor?.texture };
+    });
 
-  const slots = Object.entries(texturePaths).map(([name, path]) => {
-    const material = materials.find(material => material.name === name);
-    const baseColor = material?.pbrMetallicRoughness.baseColorTexture;
-    return { name, path, baseColor, originalTexture: baseColor?.texture };
-  });
+    if (slots.some(slot => !slot.originalTexture)) {
+      console.warn('Materiale o texture originale mancante:', names);
+      return null;
+    }
 
-  const missing = slots.filter(slot => !slot.originalTexture);
-  if (missing.length) {
-    console.warn('Materiale o texture originale mancante:', missing.map(slot => slot.name));
-    return;
-  }
+    try {
+      const nextTexture = await bouquetViewer.createTexture(path);
+      return { slots, nextTexture };
+    } catch (error) {
+      console.error(`Impossibile caricare la texture ${path}.`, error);
+      return null;
+    }
+  }))).filter(Boolean);
 
-  try {
-    const [tvPastel, fishPastel] = await Promise.all([
-      tvViewer.createTexture(texturePaths['TV-scocca']),
-      tvViewer.createTexture(texturePaths['PESCE-Def']),
-    ]);
+  if (!changes.length) return;
 
-    let showPastel = false;
-
-    setInterval(() => {
-      showPastel = !showPastel;
-
-      for (const { path, baseColor, originalTexture } of slots) {
-        const pastel = path === texturePaths['PESCE-Def'] ? fishPastel : tvPastel;
-        baseColor.setTexture(showPastel ? pastel : originalTexture);
+  let showSecondDrawing = false;
+  setInterval(() => {
+    showSecondDrawing = !showSecondDrawing;
+    for (const { slots, nextTexture } of changes) {
+      for (const { baseColor, originalTexture } of slots) {
+        baseColor.setTexture(showSecondDrawing ? nextTexture : originalTexture);
       }
-    }, 400);
-  } catch (error) {
-    console.error('Impossibile caricare le texture a pastello.', error);
-  }
+    }
+  }, 400);
 }, { once: true });
 

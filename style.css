@@ -65,6 +65,36 @@ model-viewer {
   --poster-color: transparent;
 }
 
+.model-hotspot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #8e838e;
+  border-radius: 2px;
+  background: #fffaffeb;
+  box-shadow: 1px 2px 0 #c8b7c8aa;
+  color: #4c4650;
+  font: italic 14px/1 "Times New Roman", Times, serif;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+.model-hotspot__point {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #f0adf0;
+  box-shadow: 0 0 0 3px #f0adf044;
+}
+
+.model-hotspot:hover,
+.model-hotspot:focus-visible { background: #ffe9fb; color: #a42a93; text-decoration: none; }
+.model-hotspot:focus-visible { outline: 2px solid #a42a93; outline-offset: 3px; }
+
 .menu {
   position: absolute;
   z-index: 1;
@@ -100,6 +130,7 @@ model-viewer {
 }
 
 @media (max-width: 640px) {
+  .model-hotspot { gap: 5px; min-height: 36px; padding: 5px 8px; font-size: 12px; }
   .identity {
     top: 2.6%;
     inset-inline: 0;
