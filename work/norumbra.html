@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nor/umbra by HACK | /*Chiara_Bertasini</title>
+    <title>Nor/umbra | Macchina Rotante by HACK | /*Chiara_Bertasini</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -787,16 +787,15 @@
     <section class="work-pointless__hero">
       <div class="work-pointless__content-width">
         <p class="work-pointless__year">2026</p>
-        <h1 class="work-pointless__title">Nor/umbra</h1>
-        <p class="work-pointless__meta">Opera Video · HACK</p>
+        <h1 class="work-pointless__title">Nor/umbra | Macchina Rotante</h1>
+        <p class="work-pointless__meta">Opera Video · Animazione 2D · HACK</p>
       </div>
     </section>
     <section class="work-pointless__section">
       <div class="work-pointless__content-width">
         <div class="work-pointless__media-column">
           <div class="work-pointless__hero-media">
-            <!-- Inserire il video in work/content/norumbra.mp4 o modificare questo percorso. -->
-            <video id="mainVideo" class="work-pointless__video-player" poster="./previews/norumbra.webp" preload="metadata" playsinline>
+            <video class="work-pointless__video-player" poster="./previews/norumbra.webp" preload="metadata" playsinline controls>
               <source src="./content/norumbra.mp4" type="video/mp4">
             </video>
           </div>
@@ -804,11 +803,5 @@
       </div>
     </section>
   </main>
-  <script>
-    const video = document.querySelector('#mainVideo');
-    const enableControls = () => { video.controls = true; };
-    if (video.readyState >= 1) enableControls();
-    else video.addEventListener('loadedmetadata', enableControls, { once: true });
-  </script>
 </body>
 </html>
