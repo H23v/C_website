@@ -64,10 +64,3 @@
 }
 
 .paper-crumple-hit:focus-visible + .paper-crumple-focus { opacity: .55; }
-
-.letter-note {
-  padding: .5em .9em;
-  background: #fcfcfc;
-  border: 1px solid #dedede;
-  pointer-events: auto;
-}
