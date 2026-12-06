@@ -7,7 +7,10 @@ const contactTrigger = document.querySelector('.model-hotspot--contact');
 const identity = document.querySelector('#home-identity');
 
 function markModelReady() {
-  modelLoading.classList.add('is-hidden');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bouquetViewer.classList.add('is-model-ready');
+    modelLoading.classList.add('is-hidden');
+  }));
 }
 
 bouquetViewer.addEventListener('load', markModelReady, { once: true });

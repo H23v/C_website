@@ -76,6 +76,7 @@ model-viewer {
 }
 
 .model-loading.is-hidden { opacity: 0; visibility: hidden; }
+model-viewer:not(.is-model-ready) .model-hotspot { visibility: hidden; }
 .model-loading__spinner {
   width: 30px;
   height: 30px;
