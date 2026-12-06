@@ -41,7 +41,8 @@ const galleryGroups = {
   platonic: ['dirty-image-4.jpg', 'platonic-b.jpg', 'platonic-c.jpg'],
   d60n3: ['dirty-image-3.jpg', 'drone-b.jpg'],
   'computer-bug': ['computer-bug.jpg', 'computer-bug2.jpg'],
-  gigante: ['vrdrawing-2.jpg', 'gigante-2.jpg', 'gigante-4.jpg', 'gigante-5.jpg', 'gigante-6.jpg', 'gigante-7.jpg']
+  gigante: ['vrdrawing-2.jpg', 'gigante-2.jpg', 'gigante-4.jpg', 'gigante-5.jpg', 'gigante-6.jpg', 'gigante-7.jpg'],
+  'vr-butterfly': ['vr-butterfly.gif']
 };
 
 const lightbox = document.querySelector('.art-lightbox');

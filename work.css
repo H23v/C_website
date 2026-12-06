@@ -125,15 +125,8 @@
 
 .work-preview.is-ready img { opacity: 1; }
 
-.work-preview--butterfly,
-.work-preview--butterfly:not(.is-ready) {
-  overflow: visible;
-  border-radius: 0;
-  background: transparent;
-  animation: none;
-}
-
-.work-preview--butterfly img { object-fit: contain; }
+.work-preview--vr-butterfly { aspect-ratio: 1; }
+.work-preview--vr-butterfly img { object-position: center 55%; }
 
 @keyframes work-shimmer {
   from { background-position: 100% 50%; }
