@@ -40,7 +40,7 @@ a { color: inherit; }
 .page-header em { font-style: italic; }
 .back-link { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 .home-link { color: inherit; text-decoration: none; }
-.back-link:hover, .home-link:hover, .contact__back:hover { color: #b12299; }
+.back-link:hover, .home-link:hover { color: #b12299; }
 main { max-width: 1160px; margin: auto; }
 .intro { padding: 20px 28px 100px; text-align: center; }
 .intro__logo { max-width: 650px; margin: 0 auto 8px; animation: logo-reveal 1.7s ease-out both; }
@@ -108,13 +108,13 @@ main { max-width: 1160px; margin: auto; }
 .contact::before { content: ''; position: absolute; left: -10%; width: 120%; top: -105px; height: 130px; pointer-events: none; background: #251e27; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 .contact .caption-index { display: inline-block; color: #f3addf; }
 .contact > p { max-width: 590px; margin: 0 auto; color: #e7dce5; line-height: 1.55; }
-.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 35px auto 74px; }
+.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 35px auto 28px; }
 .contact__button { display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; min-width: 235px; padding: 17px 20px; border: 1px solid #f5b5e5; border-radius: 999px; color: #fff7fd; text-decoration: none; transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
 .contact__button:hover { transform: translateY(-4px); background: #f5b5e5; color: #251e27; box-shadow: 0 14px 28px #0004; }
-.contact__button:focus-visible, .back-link:focus-visible, .home-link:focus-visible, .contact__back:focus-visible { outline: 2px solid #ee71d9; outline-offset: 4px; }
+.contact__button:focus-visible, .back-link:focus-visible, .home-link:focus-visible { outline: 2px solid #ee71d9; outline-offset: 4px; }
 .contact__button--whatsapp { background: #f5b5e5; color: #251e27; }
 .contact__button--whatsapp:hover { background: #fff7fd; }
-.contact__back { display: inline-block; color: #d0bdcc; font-size: .8rem; text-decoration: none; }
+.contact__button--site { min-width: 0; gap: 20px; padding: 11px 18px; border-color: #d0bdcc; font-size: .86rem; }
 html.reveal-ready [data-reveal] { opacity: 0; filter: blur(12px); transform: translateY(34px) scale(.96); transition: opacity .8s ease, filter .8s ease, transform .8s cubic-bezier(.18,.7,.25,1.15); }
 html.reveal-ready [data-reveal].is-visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
 html:not(.wait-first-scroll) .intro__caption { transition: opacity .8s ease, filter .8s ease, transform .8s ease, visibility .8s ease; }
@@ -143,7 +143,7 @@ html.reveal-ready .services__grid.is-visible > :nth-child(3) { animation-delay: 
   .service-fallback::after { display: block; padding: 8px 0 18px; color: #e1cadacc; content: 'Tocca la card per scoprire i dettagli'; font-size: .75rem; text-align: center; }
   .contact { padding: 70px 20px 30px; }
   .contact::before { top: -62px; height: 82px; }
-  .contact__actions { margin-bottom: 55px; }
+  .contact__actions { margin-bottom: 26px; }
 }
 @media (max-width: 460px) { .gallery { height: 260px; } .gallery .bounce-cards { transform: scale(.48); } }
 @media (max-width: 350px) { .page-header { font-size: .59rem; } .intro__rotating { font-size: .68rem; } .gallery { height: 230px; } .gallery .bounce-cards { transform: scale(.41); } }
