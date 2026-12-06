@@ -39,7 +39,7 @@ const galleryGroups = {
   catmoney: ['catmoney.mp4'],
   'rainy-day': ['dirty-image-1.jpg', 'pigeon-b.jpg'],
   platonic: ['dirty-image-4.jpg', 'platonic-b.jpg', 'platonic-c.jpg'],
-  d60n3: ['dr0n3.mp4', 'dirty-image-3.jpg', 'drone-b.jpg', 'drone1.png', 'drone2.png', 'drone3.png'],
+  dr0n3: ['dr0n3.mp4', 'dirty-image-3.jpg', 'drone-b.jpg', 'drone1.png', 'drone2.png', 'drone3.png'],
   'computer-bug': ['computer-bug.jpg', 'computer-bug2.jpg'],
   gigante: ['vrdrawing-2.jpg', 'gigante-2.jpg', 'gigante-4.jpg', 'gigante-5.jpg', 'gigante-6.jpg', 'gigante-7.jpg'],
   'vr-butterfly': ['vr-butterfly.gif']
