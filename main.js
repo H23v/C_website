@@ -1,9 +1,17 @@
 const toggle = document.querySelector('#index-toggle');
 const card = document.querySelector('#index-card');
 const bouquetViewer = document.querySelector('model-viewer');
+const modelLoading = document.querySelector('.model-loading');
 const mobileHome = matchMedia('(max-width: 640px)');
 const contactTrigger = document.querySelector('.model-hotspot--contact');
 const identity = document.querySelector('#home-identity');
+
+function markModelReady() {
+  modelLoading.classList.add('is-hidden');
+}
+
+bouquetViewer.addEventListener('load', markModelReady, { once: true });
+if (bouquetViewer.loaded) markModelReady();
 
 function setContactOpen(open) {
   identity.classList.toggle('is-visible', open);

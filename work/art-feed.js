@@ -35,11 +35,11 @@ updateGradualBlur();
 
 const galleryGroups = {
   'tiger-fish': ['dirty-image-2.jpg', 'fish-b.jpg', 'tiger3.png', 'tiger4.mp4'],
-  girlyfish: ['girlyfish.mp4', 'drone1.png', 'drone2.png', 'drone3.png'],
+  girlyfish: ['girlyfish.mp4'],
   catmoney: ['catmoney.mp4'],
   'rainy-day': ['dirty-image-1.jpg', 'pigeon-b.jpg'],
   platonic: ['dirty-image-4.jpg', 'platonic-b.jpg', 'platonic-c.jpg'],
-  d60n3: ['dirty-image-3.jpg', 'drone-b.jpg'],
+  d60n3: ['dr0n3.mp4', 'dirty-image-3.jpg', 'drone-b.jpg', 'drone1.png', 'drone2.png', 'drone3.png'],
   'computer-bug': ['computer-bug.jpg', 'computer-bug2.jpg'],
   gigante: ['vrdrawing-2.jpg', 'gigante-2.jpg', 'gigante-4.jpg', 'gigante-5.jpg', 'gigante-6.jpg', 'gigante-7.jpg'],
   'vr-butterfly': ['vr-butterfly.gif']
@@ -101,6 +101,7 @@ artFeed.addEventListener('click', event => {
   if (!tile) return;
   currentGallery = galleryGroups[tile.dataset.gallery] || [];
   if (!currentGallery.length) return;
+  lightbox.classList.toggle('art-lightbox--single', currentGallery.length === 1);
   lightboxTitle.textContent = tile.dataset.title;
   lightboxYear.textContent = tile.dataset.year || '';
   lightboxThumbs.replaceChildren(...currentGallery.map((file, index) => {
@@ -142,5 +143,6 @@ lightbox.addEventListener('close', () => {
   lightboxVideo.removeAttribute('src');
   lightboxVideo.load();
   lightboxThumbs.replaceChildren();
+  lightbox.classList.remove('art-lightbox--single');
   currentGallery = [];
 });

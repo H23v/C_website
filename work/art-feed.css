@@ -79,6 +79,7 @@
 .art-lightbox__stage [hidden] { display: none; }
 .art-lightbox__controls { display: flex; flex: none; align-items: center; justify-content: center; gap: 1.2rem; min-height: 2.5rem; font: 1rem "Crimson Text", Georgia, serif; }
 .art-lightbox__counter { min-width: 3.5rem; text-align: center; }
+.art-lightbox--single .art-lightbox__controls, .art-lightbox--single .art-lightbox__thumbs { display: none; }
 .art-lightbox__thumbs { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem; min-height: 58px; padding-top: .4rem; }
 .art-lightbox__thumbs button { width: 52px; height: 52px; padding: 0; border: 2px solid transparent; border-radius: 2px; background: #d3d3d1; cursor: pointer; }
 .art-lightbox__thumbs button[aria-current="true"] { border-color: #b94cab; }
