@@ -16,7 +16,6 @@
   color: var(--display-ink);
 }
 
-.identity h1,
 .bio-heading h1,
 #index-toggle {
   color: var(--display-ink);
@@ -31,6 +30,8 @@
 }
 
 .identity { color: #777; }
+.bio-page .bio-heading p,
+.work-index .bio-heading p { color: #888; }
 
 header.bio-heading h1,
 #index-toggle {
@@ -64,14 +65,6 @@ header.bio-heading h1,
 
 @media (prefers-reduced-motion: reduce) {
   .page-fade { animation: none; }
-}
-
-.identity h1 {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1.15em;
-  font-weight: 600;
-  letter-spacing: .04em;
-  color: #454545;
 }
 
 body { isolation: isolate; }

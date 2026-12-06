@@ -34,7 +34,15 @@ a:hover { text-decoration: underline; }
   grid-area: 1 / 2;
   margin: 0;
   font: inherit;
-  color: #555;
+  color: inherit;
+  font-style: italic;
+  animation: identity-wave 5s ease-in-out infinite;
+}
+
+@keyframes identity-wave {
+  0%, 100% { transform: translateY(0) skewX(0); }
+  25% { transform: translateY(-1px) skewX(-.5deg); }
+  75% { transform: translateY(1px) skewX(.5deg); }
 }
 
 .identity-artist { grid-area: 2 / 1; }
@@ -78,17 +86,29 @@ model-viewer {
 .model-loading.is-hidden { opacity: 0; visibility: hidden; }
 model-viewer:not(.is-model-ready) .model-hotspot { visibility: hidden; }
 .model-loading__spinner {
+  position: relative;
   width: 30px;
   height: 30px;
   border: 2px solid #dcb4d9;
   border-top-color: #9c4a93;
   border-radius: 50%;
+  box-shadow: 0 0 10px #d77cc555;
   animation: model-loading-spin .8s linear infinite;
+}
+.model-loading__spinner::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 3px solid transparent;
+  border-top-color: #c76db545;
+  border-right-color: #c76db522;
+  border-radius: 50%;
+  filter: blur(3px);
 }
 .model-loading__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes model-loading-spin { to { transform: rotate(360deg); } }
 
-@media (prefers-reduced-motion: reduce) { .model-loading__spinner { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .model-loading__spinner, .identity h1 { animation: none; } }
 
 .model-hotspot {
   display: inline-flex;
