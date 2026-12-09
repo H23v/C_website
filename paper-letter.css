@@ -32,7 +32,6 @@
   width: var(--pc-image-width, min(72vw, 58svh, 312px));
   height: var(--pc-image-height, min(72vw, 58svh, 312px));
   object-fit: contain;
-  clip-path: inset(6.6% 7.5% 7.5% 7.35% round 1.4%);
   transform: translate(-50%, -50%);
   pointer-events: auto;
   user-select: none;
@@ -64,3 +63,43 @@
 }
 
 .paper-crumple-hit:focus-visible + .paper-crumple-focus { opacity: .55; }
+
+.paper-letter-language {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pc-image-width, 312px);
+  height: var(--pc-image-height, 312px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.paper-letter-language button {
+  position: absolute;
+  top: 13%;
+  z-index: 1;
+  min-width: 24px;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 3px;
+  background: #f0f0f0;
+  color: #413642;
+  font: 600 clamp(10px, 1.15vw, 14px) Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.paper-letter-language button[data-letter-lang="it"] { right: 30%; }
+.paper-letter-language button[data-letter-lang="en"] { right: 21%; }
+.paper-letter-language button[aria-pressed="true"] { background: #ea8ed8; }
+.paper-letter-language button:hover { background: #eab9dd; }
+.paper-letter-language button:focus-visible { outline: 2px solid #a42a93; outline-offset: 2px; }
+
+.paper-letter-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

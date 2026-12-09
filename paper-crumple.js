@@ -245,7 +245,7 @@ export function mountPaper(root, src) {
   };
   const pathCache = { current: null };
   const backSrc = '';
-  const width = 400, height = 400, imageFit = 'contain';
+  const width = 500, height = 489, imageFit = 'contain';
   const foldCount = 6, foldSharpness = .6, wrinkleDepth = .55;
   const paperColor = '#f4f0e8', roughness = .92, paperTexture = .08;
   const lightIntensity = 1.8, lightAngle = -35, shadow = false, shadowOpacity = .16;
@@ -259,14 +259,14 @@ export function mountPaper(root, src) {
   hit.disabled = true;
   hit.dataset.held = 'false';
   hit.setAttribute('aria-pressed', 'false');
-  const displayHeight = height => Math.min(360, height * .65);
+  const displayHeight = height => Math.min(520, height * .75);
   const initialRect = root.getBoundingClientRect();
   const initialWidth = Math.max(1, finite(width, 320));
   const initialHeight = Math.max(1, finite(height, 400));
   const initialScale = Math.min(
     1,
-    Math.max(1, initialRect.width - 48) / initialWidth,
-    Math.max(1, displayHeight(initialRect.height) - 48) / initialHeight
+    Math.max(1, initialRect.width - 32) / initialWidth,
+    Math.max(1, displayHeight(initialRect.height) - 32) / initialHeight
   );
   root.style.setProperty('--pc-image-width', `${initialWidth * initialScale}px`);
   root.style.setProperty('--pc-image-height', `${initialHeight * initialScale}px`);
@@ -374,9 +374,6 @@ export function mountPaper(root, src) {
         `
         #include <map_fragment>
         #ifdef USE_MAP
-          // Clip the gray frame baked into the transparent source art.
-          vec2 letterEdge = abs(vMapUv - vec2(0.49925, 0.5045)) - vec2(0.41075, 0.4155);
-          if (length(max(letterEdge, vec2(0.0))) + min(max(letterEdge.x, letterEdge.y), 0.0) > 0.015) discard;
           ${material === backMaterial && !backSrc ? 'diffuseColor.rgb = diffuse;' : ''}
         #endif
       `
@@ -402,9 +399,6 @@ export function mountPaper(root, src) {
       `
       #include <map_fragment>
       #ifdef USE_MAP
-        // Clip the gray frame baked into the transparent source art.
-          vec2 letterEdge = abs(vMapUv - vec2(0.49925, 0.5045)) - vec2(0.41075, 0.4155);
-          if (length(max(letterEdge, vec2(0.0))) + min(max(letterEdge.x, letterEdge.y), 0.0) > 0.015) discard;
       #endif
     `
     );
@@ -652,7 +646,7 @@ export function mountPaper(root, src) {
     viewportHeight = Math.max(1, rect.height);
     scale =
       paperWidth *
-      Math.min(1, Math.max(1, viewportWidth - 48) / paperWidth, Math.max(1, displayHeight(viewportHeight) - 48) / paperHeight);
+      Math.min(1, Math.max(1, viewportWidth - 32) / paperWidth, Math.max(1, displayHeight(viewportHeight) - 32) / paperHeight);
     sheet.scale.setScalar(scale);
     camera.aspect = viewportWidth / viewportHeight;
     camera.position.z = viewportHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
