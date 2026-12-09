@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Random Landscape</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-sky="sereno">
+  <main class="scene" aria-label="Paesaggio ASCII generativo">
+    <section class="intro">
+      <h1 class="title">.‧｡Welcome to Cloudy Land°.‧</h1>
+      <p class="subtitle">Random landscape</p>
+    </section>
+
+    <div id="sky-layer" class="layer" aria-hidden="true"></div>
+    <div id="entity-layer" class="layer" aria-hidden="true"></div>
+
+    <aside id="debug-panel" class="debug-panel" aria-label="Debug">
+      <button id="debug-toggle" class="debug-toggle" type="button" aria-expanded="false" aria-controls="debug-body">
+        ⏳
+      </button>
+      <div id="debug-body" class="debug-body" hidden>
+        <pre id="debug-output">loading debug...</pre>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="scene.js"></script>
+</body>
+</html>
