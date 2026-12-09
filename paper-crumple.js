@@ -591,7 +591,8 @@ export function mountPaper(root, src) {
     const duration = held ? finite(opts.crumpleDuration, 0.55) : finite(opts.releaseDuration, 0.4);
     for (const s of springs)
       moving = advance(s, dt, s === amount || s === memory ? duration : 0.42, reduceMotion || keyboard) || moving;
-    root.dataset.folding = String(held || amount.value > 0.025);
+    const folding = String(held || amount.value > 0.025);
+    if (root.dataset.folding !== folding) root.dataset.folding = folding;
     peak = Math.max(peak, amount.value);
     deform();
     sheet.rotation.set(tiltX.value, tiltY.value, baseRotation);

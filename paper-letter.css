@@ -72,6 +72,7 @@
   height: var(--pc-image-height, min(72vw, 58svh, 312px));
   transform: translate(-50%, -50%);
   pointer-events: none;
+  container-type: inline-size;
 }
 
 .paper-crumple[data-folding="true"] .paper-letter-ui { visibility: hidden; }
@@ -100,11 +101,14 @@
   top: 23.2%;
   left: 7.5%;
   width: 85%;
-  height: 68%;
+  height: auto;
+  min-height: 1.45em;
+  max-height: 42%;
   overflow: auto;
   background: #f8f8f8;
   color: #303030;
-  font: clamp(10px, 2.3vw, 14px)/1.45 Arial, sans-serif;
+  font: 15px/1.45 Arial, sans-serif;
+  font-size: clamp(12px, 3.2cqw, 16px);
   white-space: pre-wrap;
   overflow-wrap: break-word;
   user-select: text;
@@ -112,4 +116,4 @@
   outline: none;
 }
 
-.paper-letter-text:focus-visible { outline: 1px dashed #b967a8; outline-offset: 3px; }
+.paper-letter-text:focus-visible { outline: none; }

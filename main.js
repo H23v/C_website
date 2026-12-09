@@ -61,45 +61,21 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-bouquetViewer.addEventListener('load', async () => {
-  const materials = bouquetViewer.model.materials;
-  const textureChanges = [
-    { names: ['PESCE-Def', 'PESCE-Def.001'], path: './assets/pesce-pastello.png' },
-    { names: ['Material'], path: './assets/Flower_Bake_01_Disegno2.png' },
-    { names: ['Flower_Bake_02_DIFF'], path: './assets/Flower_Bake_02_Disegno2.png' },
-  ];
-
-  const changes = (await Promise.all(textureChanges.map(async ({ names, path }) => {
-    const slots = names.map(name => {
-      const material = materials.find(item => item.name === name);
-      const baseColor = material?.pbrMetallicRoughness.baseColorTexture;
-      return { name, baseColor, originalTexture: baseColor?.texture };
-    });
-
-    if (slots.some(slot => !slot.originalTexture)) {
-      console.warn('Materiale o texture originale mancante:', names);
-      return null;
-    }
-
-    try {
-      const nextTexture = await bouquetViewer.createTexture(path);
-      return { slots, nextTexture };
-    } catch (error) {
-      console.error(`Impossibile caricare la texture ${path}.`, error);
-      return null;
-    }
-  }))).filter(Boolean);
-
-  if (!changes.length) return;
-
-  let showSecondDrawing = false;
-  setInterval(() => {
-    showSecondDrawing = !showSecondDrawing;
-    for (const { slots, nextTexture } of changes) {
-      for (const { baseColor, originalTexture } of slots) {
-        baseColor.setTexture(showSecondDrawing ? nextTexture : originalTexture);
-      }
-    }
-  }, 400);
+let modelAnimationsStarted = false;
+function startModelAnimations() {
+  if (modelAnimationsStarted || !bouquetViewer.loaded) return modelAnimationsStarted;
+  const animations = bouquetViewer.availableAnimations;
+  if (!animations?.length) return false;
+  modelAnimationsStarted = true;
+  bouquetViewer.animationName = animations[0];
+  bouquetViewer.play({ repetitions: Infinity });
+  for (const name of animations.slice(1)) bouquetViewer.appendAnimation(name);
+  return true;
+}
+const animationCheck = setInterval(() => {
+  if (startModelAnimations()) clearInterval(animationCheck);
+}, 250);
+bouquetViewer.addEventListener('load', () => {
+  if (startModelAnimations()) clearInterval(animationCheck);
 }, { once: true });
 
