@@ -245,7 +245,7 @@ export function mountPaper(root, src) {
   };
   const pathCache = { current: null };
   const backSrc = '';
-  const width = 500, height = 489, imageFit = 'contain';
+  const width = 500, height = 493, imageFit = 'contain';
   const foldCount = 6, foldSharpness = .6, wrinkleDepth = .55;
   const paperColor = '#f4f0e8', roughness = .92, paperTexture = .08;
   const lightIntensity = 1.8, lightAngle = -35, shadow = false, shadowOpacity = .16;
@@ -591,6 +591,7 @@ export function mountPaper(root, src) {
     const duration = held ? finite(opts.crumpleDuration, 0.55) : finite(opts.releaseDuration, 0.4);
     for (const s of springs)
       moving = advance(s, dt, s === amount || s === memory ? duration : 0.42, reduceMotion || keyboard) || moving;
+    root.dataset.folding = String(held || amount.value > 0.025);
     peak = Math.max(peak, amount.value);
     deform();
     sheet.rotation.set(tiltX.value, tiltY.value, baseRotation);
@@ -737,6 +738,7 @@ export function mountPaper(root, src) {
   }
   function start() {
     held = true;
+    root.dataset.folding = 'true';
     peak = amount.value;
     amount.target = clamp(finite(options.crumpleAmount, 0.85), 0, 1);
     hit.setAttribute('aria-pressed', 'true');
@@ -899,37 +901,43 @@ export function mountPaper(root, src) {
   resize();
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
-  function load(url) {
+  function prepareTexture(texture) {
+    textures.add(texture);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const image = texture.image;
+    const imageAspect = image.width / image.height;
+    const targetAspect = paperWidth / paperHeight;
+    let rx = 1,
+      ry = 1;
+    if (imageFit === 'cover') {
+      if (imageAspect > targetAspect) rx = targetAspect / imageAspect;
+      else ry = imageAspect / targetAspect;
+    } else {
+      if (imageAspect > targetAspect) ry = imageAspect / targetAspect;
+      else rx = targetAspect / imageAspect;
+    }
+    texture.repeat.set(rx, ry);
+    texture.offset.set((1 - rx) / 2, (1 - ry) / 2);
+    return texture;
+  }
+  function load(source) {
+    if (source instanceof HTMLCanvasElement) {
+      return Promise.resolve(prepareTexture(new THREE.CanvasTexture(source)));
+    }
     return new Promise((resolve, reject) => {
       loader.load(
-        url,
+        source,
         texture => {
           if (disposed) {
             texture.dispose();
             resolve(texture);
             return;
           }
-          textures.add(texture);
-          texture.colorSpace = THREE.SRGBColorSpace;
-          texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          const image = texture.image;
-          const imageAspect = image.width / image.height;
-          const targetAspect = paperWidth / paperHeight;
-          let rx = 1,
-            ry = 1;
-          if (imageFit === 'cover') {
-            if (imageAspect > targetAspect) rx = targetAspect / imageAspect;
-            else ry = imageAspect / targetAspect;
-          } else {
-            if (imageAspect > targetAspect) ry = imageAspect / targetAspect;
-            else rx = targetAspect / imageAspect;
-          }
-          texture.repeat.set(rx, ry);
-          texture.offset.set((1 - rx) / 2, (1 - ry) / 2);
-          resolve(texture);
+          resolve(prepareTexture(texture));
         },
         undefined,
-        () => reject(new Error(`Unable to load paper image: ${url}. Remote images must allow CORS.`))
+        () => reject(new Error(`Unable to load paper image: ${source}. Remote images must allow CORS.`))
       );
     });
   }
@@ -959,8 +967,9 @@ export function mountPaper(root, src) {
     setStatus('error');
     options.onError?.(new Error('PaperCrumple requires an image src.'));
   }
-  return () => {
+  const unmount = () => {
     disposed = true;
+    root.dataset.folding = 'false';
     cancelAnimationFrame(frame);
     if (pointerId !== null && hit.hasPointerCapture(pointerId)) hit.releasePointerCapture(pointerId);
     observer.disconnect();
@@ -989,4 +998,10 @@ export function mountPaper(root, src) {
     light.shadow.dispose();
     renderer.dispose();
   };
+  unmount.refreshTexture = () => {
+    if (disposed) return;
+    textures.forEach(texture => { texture.needsUpdate = true; });
+    wake();
+  };
+  return unmount;
 }

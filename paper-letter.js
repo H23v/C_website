@@ -1,26 +1,21 @@
 const card = document.querySelector('#index-card');
 const paper = card.querySelector('.paper-crumple');
 const fallback = paper.querySelector('.paper-crumple-fallback');
-const languageButtons = [...paper.querySelectorAll('[data-letter-lang]')];
-const accessibleText = paper.querySelector('.paper-letter-accessible');
+const editor = paper.querySelector('.paper-letter-text');
+const languageButton = paper.querySelector('.paper-letter-language');
 const notepad = new Image();
-notepad.src = './assets/notepad.png';
+notepad.src = './assets/notepad-inner.webp';
 
-const notices = {
-  it: [
-    'Io e il mio sito non raccogliamo alcun dato personale. Non distribuiamo cookie, nessun tracker o pubblicità mirata 🙂‍↕️.',
-    '© 2026 | Chiara Bertasini - Prendi pure ciò che ti serve, ma per favore, lasciami almeno il merito.'
-  ],
-  en: [
-    'My site and I do not collect any personal data. We do not use cookies, trackers, or targeted advertising 🙂‍↕️.',
-    '© 2026 | Chiara Bertasini - Feel free to take what you need, but please give me credit.'
-  ]
+const drafts = {
+  it: 'Io e il mio sito non raccogliamo alcun dato personale. Non distribuiamo cookie, nessun tracker o pubblicità mirata 🙂‍↕️.\n\n© 2026 | Chiara Bertasini - Prendi pure ciò che ti serve, ma per favore, lasciami almeno il merito.',
+  en: 'My site and I do not collect any personal data. We do not use cookies, trackers, or targeted advertising 🙂‍↕️.\n\n© 2026 | Chiara Bertasini - Feel free to take what you need, but please give me credit.'
 };
 
-const textures = new Map();
 let language = 'it';
 let opening = 0;
 let dispose;
+let textureCanvas;
+editor.textContent = drafts.it;
 
 function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
   let line = '';
@@ -41,26 +36,51 @@ function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
   return y;
 }
 
-async function letterTexture(lang) {
-  if (textures.has(lang)) return textures.get(lang);
-  await notepad.decode();
-  const canvas = document.createElement('canvas');
-  canvas.width = 1600;
-  canvas.height = Math.round(canvas.width * notepad.naturalHeight / notepad.naturalWidth);
-  const context = canvas.getContext('2d');
-  context.drawImage(notepad, 0, 0, canvas.width, canvas.height);
+function paintLetter() {
+  if (!textureCanvas) return;
+  const context = textureCanvas.getContext('2d');
+  const width = textureCanvas.width;
+  const height = textureCanvas.height;
+  context.clearRect(0, 0, width, height);
+  context.drawImage(notepad, 0, 0, width, height);
+
+  const label = language === 'it' ? 'GB' : 'IT';
+  const buttonX = width * .75;
+  const buttonY = height * .113;
+  const buttonWidth = width * .05;
+  const buttonHeight = height * .037;
+  context.fillStyle = '#f1d8e9';
+  context.fillRect(buttonX, buttonY, buttonWidth, buttonHeight);
+  context.fillStyle = '#413642';
+  context.font = '600 40px Arial, sans-serif';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, buttonX + buttonWidth / 2, buttonY + buttonHeight / 2);
+
   context.fillStyle = '#303030';
-  context.font = '58px Arial, sans-serif';
+  context.font = '44px Arial, sans-serif';
+  context.textAlign = 'left';
   context.textBaseline = 'top';
-  const x = canvas.width * .115;
-  const maxWidth = canvas.width * .77;
-  const lineHeight = 78;
-  let y = canvas.height * .285;
-  y = drawWrappedText(context, notices[lang][0], x, y, maxWidth, lineHeight);
-  drawWrappedText(context, notices[lang][1], x, y + lineHeight * .8, maxWidth, lineHeight);
-  const url = canvas.toDataURL('image/png');
-  textures.set(lang, url);
-  return url;
+  const x = width * .075;
+  const maxWidth = width * .85;
+  const lineHeight = 64;
+  let y = height * .232;
+  for (const line of drafts[language].split(/\r?\n/)) {
+    y = line ? drawWrappedText(context, line, x, y, maxWidth, lineHeight) : y + lineHeight;
+  }
+
+  fallback.src = textureCanvas.toDataURL('image/png');
+  dispose?.refreshTexture?.();
+}
+
+async function getTextureCanvas() {
+  if (textureCanvas) return textureCanvas;
+  await notepad.decode();
+  textureCanvas = document.createElement('canvas');
+  textureCanvas.width = 1600;
+  textureCanvas.height = Math.round(textureCanvas.width * notepad.naturalHeight / notepad.naturalWidth);
+  paintLetter();
+  return textureCanvas;
 }
 
 const paperModule = import('./paper-crumple.js').catch(() => null);
@@ -74,36 +94,43 @@ async function updateLetter() {
   if (card.hidden) return;
   fallback.hidden = false;
 
-  let source;
+  let canvas;
   try {
-    source = await letterTexture(language);
+    canvas = await getTextureCanvas();
   } catch {
     paper.dataset.status = 'error';
     return;
   }
   if (opening !== current) return;
-  fallback.src = source;
-
   const module = await paperModule;
   if (opening !== current || !module) return;
   try {
-    dispose = module.mountPaper(paper, source);
+    dispose = module.mountPaper(paper, canvas);
   } catch {
     paper.dataset.status = 'error';
     fallback.hidden = false;
   }
 }
 
-languageButtons.forEach(button => button.addEventListener('click', () => {
-  const next = button.dataset.letterLang;
-  if (next === language) return;
-  language = next;
-  card.lang = next;
-  accessibleText.querySelectorAll('p').forEach((paragraph, index) => {
-    paragraph.textContent = notices[next][index];
-  });
-  languageButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  updateLetter();
-}));
+let paintFrame = 0;
+function schedulePaint() {
+  cancelAnimationFrame(paintFrame);
+  paintFrame = requestAnimationFrame(paintLetter);
+}
+
+editor.addEventListener('input', () => {
+  drafts[language] = editor.innerText;
+  schedulePaint();
+});
+
+languageButton.addEventListener('click', () => {
+  drafts[language] = editor.innerText;
+  language = language === 'it' ? 'en' : 'it';
+  card.lang = language;
+  editor.textContent = drafts[language];
+  languageButton.textContent = language === 'it' ? 'GB' : 'IT';
+  languageButton.setAttribute('aria-label', language === 'it' ? 'Passa alla versione inglese' : 'Passa alla versione italiana');
+  schedulePaint();
+});
 
 new MutationObserver(updateLetter).observe(card, { attributes: true, attributeFilter: ['hidden'] });

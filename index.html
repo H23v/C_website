@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-title" content="©_WebSite" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="./paper-letter.css">
-  <link rel="preload" as="image" href="./assets/notepad.png">
+  <link rel="preload" as="image" href="./assets/notepad-inner.webp">
   <script type="module" src="./paper-letter.js"></script>
 </head>
 <body>
@@ -60,16 +60,12 @@
   <div id="index-card" class="letter-card" hidden lang="it">
     <div class="paper-crumple">
       <canvas class="paper-crumple-canvas" aria-hidden="true"></canvas>
-      <img class="paper-crumple-fallback" src="./assets/notepad.png" alt="Informazioni sulla privacy e sui crediti del sito">
+      <img class="paper-crumple-fallback" src="./assets/notepad-inner.webp" alt="Notepad rosa con informazioni sul sito">
       <button class="paper-crumple-hit" type="button" aria-label="Lettera. Tieni premuto per accartocciarla e trascinarla" aria-pressed="false" disabled hidden></button>
       <span class="paper-crumple-focus" aria-hidden="true"></span>
-      <div class="paper-letter-language" role="group" aria-label="Lingua della lettera">
-        <button type="button" data-letter-lang="it" aria-pressed="true">IT</button>
-        <button type="button" data-letter-lang="en" aria-pressed="false">GB</button>
-      </div>
-      <div class="paper-letter-accessible" aria-live="polite">
-        <p>Io e il mio sito non raccogliamo alcun dato personale. Non distribuiamo cookie, nessun tracker o pubblicità mirata 🙂‍↕️.</p>
-        <p>© 2026 | Chiara Bertasini - Prendi pure ciò che ti serve, ma per favore, lasciami almeno il merito.</p>
+      <div class="paper-letter-ui">
+        <button class="paper-letter-language" type="button" aria-label="Passa alla versione inglese">GB</button>
+        <div class="paper-letter-text" contenteditable="true" role="textbox" aria-label="Testo della lettera" aria-multiline="true" spellcheck="false"></div>
       </div>
     </div>
   </div>

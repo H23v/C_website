@@ -64,42 +64,52 @@
 
 .paper-crumple-hit:focus-visible + .paper-crumple-focus { opacity: .55; }
 
-.paper-letter-language {
+.paper-letter-ui {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--pc-image-width, 312px);
-  height: var(--pc-image-height, 312px);
+  width: var(--pc-image-width, min(72vw, 58svh, 312px));
+  height: var(--pc-image-height, min(72vw, 58svh, 312px));
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
-.paper-letter-language button {
+.paper-crumple[data-folding="true"] .paper-letter-ui { visibility: hidden; }
+
+.paper-letter-language {
   position: absolute;
-  top: 13%;
+  top: 11.3%;
+  right: 20%;
   z-index: 1;
-  min-width: 24px;
+  min-width: 25px;
   padding: 2px 3px;
   border: 0;
   border-radius: 3px;
-  background: #f0f0f0;
+  background: #f1d8e9;
   color: #413642;
-  font: 600 clamp(10px, 1.15vw, 14px) Arial, sans-serif;
+  font: 600 clamp(10px, 2.2vw, 13px) Arial, sans-serif;
   cursor: pointer;
   pointer-events: auto;
 }
 
-.paper-letter-language button[data-letter-lang="it"] { right: 30%; }
-.paper-letter-language button[data-letter-lang="en"] { right: 21%; }
-.paper-letter-language button[aria-pressed="true"] { background: #ea8ed8; }
-.paper-letter-language button:hover { background: #eab9dd; }
-.paper-letter-language button:focus-visible { outline: 2px solid #a42a93; outline-offset: 2px; }
+.paper-letter-language:hover { background: #eab9dd; }
+.paper-letter-language:focus-visible { outline: 2px solid #a42a93; outline-offset: 2px; }
 
-.paper-letter-accessible {
+.paper-letter-text {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  top: 23.2%;
+  left: 7.5%;
+  width: 85%;
+  height: 68%;
+  overflow: auto;
+  background: #f8f8f8;
+  color: #303030;
+  font: clamp(10px, 2.3vw, 14px)/1.45 Arial, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  user-select: text;
+  pointer-events: auto;
+  outline: none;
 }
+
+.paper-letter-text:focus-visible { outline: 1px dashed #b967a8; outline-offset: 3px; }
