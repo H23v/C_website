@@ -935,7 +935,19 @@ export function mountPaper(root, src) {
             resolve(texture);
             return;
           }
-          resolve(prepareTexture(texture));
+          // The source artwork has a thin gray frame baked into its outer pixels.
+          // Crop those pixels before the image becomes the foldable paper texture.
+          const image = texture.image;
+          const inset = Math.max(1, Math.round(Math.min(image.width, image.height) * 0.004));
+          const cropped = document.createElement('canvas');
+          cropped.width = image.width - inset * 2;
+          cropped.height = image.height - inset * 2;
+          cropped.getContext('2d').drawImage(
+            image, inset, inset, cropped.width, cropped.height,
+            0, 0, cropped.width, cropped.height
+          );
+          texture.dispose();
+          resolve(prepareTexture(new THREE.CanvasTexture(cropped)));
         },
         undefined,
         () => reject(new Error(`Unable to load paper image: ${source}. Remote images must allow CORS.`))

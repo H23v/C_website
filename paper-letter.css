@@ -32,6 +32,7 @@
   width: var(--pc-image-width, min(calc(100vw - 48px), 50svh, 440px));
   height: var(--pc-image-height, min(calc(100vw - 48px), 50svh, 440px));
   object-fit: contain;
+  clip-path: inset(2px round 8px);
   transform: translate(-50%, -50%);
   pointer-events: auto;
   user-select: none;
@@ -81,7 +82,7 @@
   inset: 0;
   z-index: -1;
   border-radius: 8px;
-  box-shadow: 0 7px 24px 8px rgba(68, 58, 72, .19);
+  box-shadow: 0 8px 26px 4px rgba(206, 117, 189, .12);
   pointer-events: none;
 }
 
