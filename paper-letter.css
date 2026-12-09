@@ -29,8 +29,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--pc-image-width, min(72vw, 58svh, 312px));
-  height: var(--pc-image-height, min(72vw, 58svh, 312px));
+  width: var(--pc-image-width, min(calc(100vw - 48px), 50svh, 440px));
+  height: var(--pc-image-height, min(calc(100vw - 48px), 50svh, 440px));
   object-fit: contain;
   transform: translate(-50%, -50%);
   pointer-events: auto;
@@ -68,11 +68,21 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--pc-image-width, min(72vw, 58svh, 312px));
-  height: var(--pc-image-height, min(72vw, 58svh, 312px));
+  width: var(--pc-image-width, min(calc(100vw - 48px), 50svh, 440px));
+  height: var(--pc-image-height, min(calc(100vw - 48px), 50svh, 440px));
   transform: translate(-50%, -50%);
   pointer-events: none;
   container-type: inline-size;
+}
+
+.paper-letter-ui::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  box-shadow: 0 7px 24px 8px rgba(68, 58, 72, .19);
+  pointer-events: none;
 }
 
 .paper-crumple[data-folding="true"] .paper-letter-ui { visibility: hidden; }
@@ -105,10 +115,10 @@
   min-height: 1.45em;
   max-height: 42%;
   overflow: auto;
-  background: #f8f8f8;
+  background: transparent;
   color: #303030;
   font: 15px/1.45 Arial, sans-serif;
-  font-size: clamp(12px, 3.2cqw, 16px);
+  font-size: clamp(12px, 3cqw, 14px);
   white-space: pre-wrap;
   overflow-wrap: break-word;
   user-select: text;
@@ -117,3 +127,16 @@
 }
 
 .paper-letter-text:focus-visible { outline: none; }
+
+.paper-letter-glyph {
+  animation: paper-letter-appear .55s ease-out both;
+}
+
+@keyframes paper-letter-appear {
+  from { opacity: 0; filter: blur(4px); text-shadow: 0 0 9px #df9ed5; }
+  to { opacity: 1; filter: blur(0); text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-letter-glyph { animation: none; }
+}
