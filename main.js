@@ -107,6 +107,19 @@ async function startFlowerTextureCycle() {
     pair.map(filename => bouquetViewer.createTexture(`./assets/flower-textures/${filename}`))
   )));
 
+  // The GLB maps these flower materials with TEXCOORD_1. Newly created
+  // model-viewer textures default to UV0, which misaligns the artwork.
+  const useFlowerUv = texture => {
+    const source = texture.source;
+    const nativeTexture = Object.getOwnPropertySymbols(Object.getPrototypeOf(source))
+      .map(symbol => source[symbol])
+      .find(value => value?.isTexture);
+    if (!nativeTexture) return false;
+    nativeTexture.channel = 1;
+    return true;
+  };
+  if (!frames.flat().every(useFlowerUv)) return;
+
   let current = 0;
   const showFrame = index => {
     const [firstTexture, secondTexture] = frames[index];
