@@ -135,6 +135,6 @@ async function startFlowerTextureCycle() {
   setInterval(() => {
     current = 1 - current;
     showFrame(current);
-  }, 3600);
+  }, 1800);
 }
 
