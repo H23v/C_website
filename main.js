@@ -62,20 +62,29 @@ document.addEventListener('keydown', (event) => {
 });
 
 let modelAnimationsStarted = false;
-function startModelAnimations() {
+async function startModelAnimations() {
   if (modelAnimationsStarted || !bouquetViewer.loaded) return modelAnimationsStarted;
   const animations = bouquetViewer.availableAnimations;
   if (!animations?.length) return false;
   modelAnimationsStarted = true;
   bouquetViewer.animationName = animations[0];
+  // Wait for model-viewer's property update: it restarts the primary clip and
+  // would otherwise stop the additional clips appended in the same tick.
+  await bouquetViewer.updateComplete;
   bouquetViewer.play({ repetitions: Infinity });
-  for (const name of animations.slice(1)) bouquetViewer.appendAnimation(name);
+  for (const name of animations.slice(1)) {
+    bouquetViewer.appendAnimation(name, { repetitions: Infinity });
+  }
   return true;
 }
 const animationCheck = setInterval(() => {
-  if (startModelAnimations()) clearInterval(animationCheck);
+  if (bouquetViewer.loaded) {
+    clearInterval(animationCheck);
+    void startModelAnimations();
+  }
 }, 250);
 bouquetViewer.addEventListener('load', () => {
-  if (startModelAnimations()) clearInterval(animationCheck);
+  clearInterval(animationCheck);
+  void startModelAnimations();
 }, { once: true });
 

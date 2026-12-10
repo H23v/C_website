@@ -405,7 +405,7 @@ section p + p { margin-top: 1em; }
 .cv-line--link:focus-visible .hack-year { color: inherit; }
 .hack .cv-section-heading { margin-block: 1.8em .8em; }
 
-.research-item { color: #434343; font-size: 1em; font-weight: bold; }
+.research-item { color: #434343; font-size: 1em; font-weight: normal; }
 
 /* Frame the lettering inside the source image's transparent margins. */
 .bio-title-art {
