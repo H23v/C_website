@@ -36,13 +36,19 @@ a:hover { text-decoration: underline; }
   font: inherit;
   color: inherit;
   font-style: italic;
-  animation: identity-wave 5s ease-in-out infinite;
+  white-space: nowrap;
 }
 
-@keyframes identity-wave {
-  0%, 100% { transform: translateY(0) skewX(0); }
-  25% { transform: translateY(-1px) skewX(-.5deg); }
-  75% { transform: translateY(1px) skewX(.5deg); }
+.identity h1 span span:not(.identity-space) {
+  display: inline-block;
+  animation: identity-letter-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes identity-letter-wave {
+  0%, 65%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-2px); }
+  42% { transform: translateY(1px); }
 }
 
 .identity-artist { grid-area: 2 / 1; }
@@ -90,6 +96,7 @@ model-viewer {
   height: 100%;
   background: transparent;
   --poster-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(244, 115, 214, .42)) drop-shadow(0 0 30px rgba(168, 155, 244, .22));
 }
 
 .model-loading {
@@ -127,7 +134,7 @@ model-viewer:not(.is-model-ready) .model-hotspot { visibility: hidden; }
 .model-loading__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes model-loading-spin { to { transform: rotate(360deg); } }
 
-@media (prefers-reduced-motion: reduce) { .model-loading__spinner, .identity h1, main::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .model-loading__spinner, .identity h1 span span, main::before { animation: none; } }
 
 .model-hotspot {
   display: inline-flex;

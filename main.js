@@ -81,10 +81,47 @@ const animationCheck = setInterval(() => {
   if (bouquetViewer.loaded) {
     clearInterval(animationCheck);
     void startModelAnimations();
+    void startFlowerTextureCycle();
   }
 }, 250);
 bouquetViewer.addEventListener('load', () => {
   clearInterval(animationCheck);
   void startModelAnimations();
+  void startFlowerTextureCycle();
 }, { once: true });
+
+let flowerCycleStarted = false;
+async function startFlowerTextureCycle() {
+  if (flowerCycleStarted || !bouquetViewer.loaded) return;
+  const materials = bouquetViewer.model?.materials ?? [];
+  const firstFlower = materials.filter(material => material.name === 'Material.002');
+  const secondFlower = materials.filter(material => material.name.startsWith('Flower_Bake_02_DIFF'));
+  if (!firstFlower.length || !secondFlower.length) return;
+  flowerCycleStarted = true;
+
+  const paths = [
+    ['Flower_Bake_01_Disegno2.png', 'Flower_Bake_02_Disegno2.png'],
+    ['Flower_Bake_01_Disegno3.png', 'Flower_Bake_02_Disegno3.png']
+  ];
+  const frames = await Promise.all(paths.map(pair => Promise.all(
+    pair.map(filename => bouquetViewer.createTexture(`./assets/flower-textures/${filename}`))
+  )));
+
+  let current = 0;
+  const showFrame = index => {
+    const [firstTexture, secondTexture] = frames[index];
+    for (const material of firstFlower) {
+      material.pbrMetallicRoughness.baseColorTexture.setTexture(firstTexture);
+    }
+    for (const material of secondFlower) {
+      material.pbrMetallicRoughness.baseColorTexture.setTexture(secondTexture);
+    }
+  };
+
+  showFrame(current);
+  setInterval(() => {
+    current = 1 - current;
+    showFrame(current);
+  }, 3600);
+}
 
