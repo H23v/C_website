@@ -125,15 +125,21 @@
 
 .work-preview.is-ready img { opacity: 1; }
 
-.work-preview.has-halftone img { opacity: 0; }
-
-.halftone-reveal-canvas {
-  position: absolute;
-  inset: 0;
+.work-preview.has-decay {
   z-index: 1;
+  overflow: visible;
+  background: transparent;
+}
+
+.work-preview.has-decay img { opacity: 0; }
+
+.decay-card__canvas {
+  position: absolute;
+  top: -12%;
+  left: -12%;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 124%;
+  height: 124%;
   pointer-events: none;
 }
 
