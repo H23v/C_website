@@ -125,23 +125,20 @@
 
 .work-preview.is-ready img { opacity: 1; }
 
-.work-preview.has-decay {
-  z-index: 1;
-  overflow: visible;
-  background: transparent;
-}
-
-.work-preview.has-decay img { opacity: 0; }
-
-.decay-card__canvas {
+.shape-blur__canvas {
   position: absolute;
-  top: -12%;
-  left: -12%;
+  inset: 0;
+  z-index: 1;
   display: block;
-  width: 124%;
-  height: 124%;
+  width: 100%;
+  height: 100%;
+  opacity: .22;
+  mix-blend-mode: screen;
   pointer-events: none;
+  transition: opacity .3s ease;
 }
+
+.work-preview:hover .shape-blur__canvas { opacity: .46; }
 
 .work-preview--butterfly,
 .work-preview--butterfly:not(.is-ready) {
