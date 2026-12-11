@@ -165,11 +165,11 @@ function mountDecay(root, src, initialPointer) {
     if (value) failed = true;
   };
   const settingsRef = { current: {
-    intensity: 0.5, sensitivity: 0.5, hoverDecay: 0.05, recovery: 0.6,
+    intensity: 0.55, sensitivity: 0.5, hoverDecay: 0.24, recovery: 0.6,
     frequency: 0.003 + 0.25 * 0.047, octaves: 5, seed: 4,
-    idle: 0.35, flow: 0, chroma: 0,
-    travel: Math.min(50, Math.max(12, root.clientWidth * 0.1)),
-    tilt: 10, scope: 'window', radius: 0, grayscale: false
+    idle: 0.28, flow: 0, chroma: 0,
+    travel: Math.min(7, root.clientWidth * 0.035),
+    tilt: 2.5, scope: 'card', radius: 0, grayscale: false
   } };
   const loadRef = { current: null };
   const wakeRef = { current: null };
@@ -297,7 +297,7 @@ function mountDecay(root, src, initialPointer) {
       last = now;
       state.time += dt;
 
-      const speed = Math.hypot(state.cursorX - state.lastX, state.cursorY - state.lastY) / dt;
+      const speed = state.hovered ? Math.hypot(state.cursorX - state.lastX, state.cursorY - state.lastY) / dt : 0;
       state.lastX = state.cursorX;
       state.lastY = state.cursorY;
 
@@ -314,8 +314,8 @@ function mountDecay(root, src, initialPointer) {
         ny = clamp((state.cursorY / Math.max(1, window.innerHeight)) * 2 - 1, -1, 1);
       }
       const follow = 1 - Math.exp(-dt / 0.16);
-      const targetX = reduce ? 0 : soften(nx * 120, s.travel);
-      const targetY = reduce ? 0 : soften(ny * 120, s.travel);
+      const targetX = reduce ? 0 : clamp(soften(nx * 120, s.travel), -s.travel, s.travel);
+      const targetY = reduce ? 0 : clamp(soften(ny * 120, s.travel), -s.travel, s.travel);
       const targetRotate = reduce ? 0 : nx * s.tilt;
       state.x += (targetX - state.x) * follow;
       state.y += (targetY - state.y) * follow;
@@ -335,8 +335,8 @@ function mountDecay(root, src, initialPointer) {
         (state.level > 0.002 && s.flow > 0 && !reduce) ||
         speed > 1;
       const animating = s.idle > 0 && !reduce;
-      tick = (tick + 1) % 2;
-      if (settling || !animating || tick === 0) draw();
+      tick = (tick + 1) % 4;
+      if (state.hovered || settling || !animating || tick === 0) draw();
       calm = settling ? 0 : calm + dt;
       if (state.visible && (calm < 0.25 || animating)) raf = requestAnimationFrame(frame);
     };
@@ -460,66 +460,60 @@ function mountDecay(root, src, initialPointer) {
 
 const previews = [...document.querySelectorAll('.work-preview:not(.work-preview--butterfly)')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const touchLayout = matchMedia('(hover: none)');
-let active = null;
-let removalTimer = 0;
+const mounted = new Map();
+const visible = new Set();
+const waitingForImage = new WeakSet();
 
-function clearActive() {
-  clearTimeout(removalTimer);
-  removalTimer = 0;
-  if (!active) return;
-  active.dispose();
-  active = null;
+function unmount(preview) {
+  mounted.get(preview)?.();
+  mounted.delete(preview);
 }
 
-function activate(preview, event) {
-  if (reduceMotion.matches || preview.closest('.work-card')?.hidden) return false;
+function mountVisible(preview, event) {
+  if (!visible.has(preview) || mounted.has(preview) || reduceMotion.matches || preview.closest('.work-card')?.hidden) return;
   const image = preview.querySelector('img');
-  if (!image?.complete || !image.naturalWidth) return false;
-  if (active?.preview === preview) {
-    clearTimeout(removalTimer);
-    removalTimer = 0;
-    return true;
+  if (!image) return;
+  if (!image.complete) {
+    if (!waitingForImage.has(image)) {
+      waitingForImage.add(image);
+      image.addEventListener('load', () => mountVisible(preview), { once: true });
+    }
+    return;
   }
-  clearActive();
+  if (!image.naturalWidth) return;
   const dispose = mountDecay(preview, image.currentSrc || image.src, event);
-  if (!dispose) return false;
-  active = { preview, dispose };
-  return true;
-}
-
-for (const preview of previews) {
-  preview.addEventListener('pointerenter', event => {
-    if (!touchLayout.matches) activate(preview, event);
-  });
-  preview.addEventListener('pointerleave', () => {
-    if (active?.preview === preview) removalTimer = setTimeout(clearActive, 1500);
-  });
+  if (dispose) mounted.set(preview, dispose);
 }
 
 if ('IntersectionObserver' in window) {
-  const seen = new WeakSet();
-  const startMobileIntro = preview => {
-    if (seen.has(preview) || !touchLayout.matches || reduceMotion.matches) return;
-    if (!activate(preview)) return;
-    seen.add(preview);
-    removalTimer = setTimeout(clearActive, 2200);
-  };
   const observer = new IntersectionObserver(entries => {
-    if (!touchLayout.matches || reduceMotion.matches) return;
     for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.6 || seen.has(entry.target)) continue;
-      const preview = entry.target;
-      const image = preview.querySelector('img');
-      if (!image?.complete) {
-        image?.addEventListener('load', () => {
-          const rect = preview.getBoundingClientRect();
-          if (rect.top < innerHeight && rect.bottom > 0) startMobileIntro(preview);
-        }, { once: true });
+      if (entry.isIntersecting) {
+        visible.add(entry.target);
+        mountVisible(entry.target);
       } else {
-        startMobileIntro(preview);
+        visible.delete(entry.target);
+        unmount(entry.target);
       }
     }
-  }, { threshold: 0.6 });
+  });
   previews.forEach(preview => observer.observe(preview));
 }
+
+for (const preview of previews) {
+  preview.addEventListener('pointerenter', event => mountVisible(preview, event));
+}
+
+document.querySelector('.work-filters')?.addEventListener('click', () => {
+  requestAnimationFrame(() => {
+    for (const preview of previews) {
+      if (preview.closest('.work-card')?.hidden) unmount(preview);
+      else mountVisible(preview);
+    }
+  });
+});
+
+reduceMotion.addEventListener('change', () => {
+  if (reduceMotion.matches) previews.forEach(unmount);
+  else previews.forEach(mountVisible);
+});
