@@ -125,6 +125,18 @@
 
 .work-preview.is-ready img { opacity: 1; }
 
+.work-preview.has-halftone img { opacity: 0; }
+
+.halftone-reveal-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .work-preview--butterfly,
 .work-preview--butterfly:not(.is-ready) {
   overflow: visible;
