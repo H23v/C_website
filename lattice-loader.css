@@ -1,0 +1,29 @@
+.lattice-loader {
+  --ll-cell: 6px;
+  --ll-color: #feaaed;
+  --ll-mark: #f800ff;
+  --ll-idle: .05;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #82547e;
+  font: 500 14px/1 Arial, sans-serif;
+}
+.lattice-loader__grid { display: grid; flex: none; }
+.lattice-loader__layer { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(3, var(--ll-cell)); gap: 0; }
+.lattice-loader__cell { width: var(--ll-cell); height: var(--ll-cell); border-radius: 50%; background: var(--ll-color); opacity: var(--ll-idle); }
+.lattice-loader__run .lattice-loader__cell:not([data-hole]) { animation: lattice-on 624ms cubic-bezier(.77,0,.175,1) infinite; box-shadow: 0 0 8px 1px var(--ll-color); }
+.lattice-loader__run .lattice-loader__cell[data-hole] { opacity: calc(var(--ll-idle) * .47); }
+.lattice-loader__mark { opacity: 0; transform: scale(.9); transition: opacity .2s ease, transform .2s ease; }
+.lattice-loader__mark .lattice-loader__cell[data-on] { background: var(--ll-mark); opacity: 1; box-shadow: 0 0 8px 1px var(--ll-mark); }
+.lattice-loader[data-status='done'] .lattice-loader__run { opacity: 0; }
+.lattice-loader[data-status='done'] .lattice-loader__run .lattice-loader__cell { animation-play-state: paused; }
+.lattice-loader[data-status='done'] .lattice-loader__mark { opacity: 1; transform: none; }
+.lattice-loader__label { font-weight: 500; white-space: nowrap; }
+.lattice-loader__text { display: none; }
+.lattice-loader[data-status='working'] .lattice-loader__text[data-working],
+.lattice-loader[data-status='done'] .lattice-loader__text[data-done] { display: inline; }
+.lattice-loader__timer { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; opacity: .7; }
+.lattice-loader__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes lattice-on { 0%, 100% { opacity: var(--ll-idle); } 18%, 42% { opacity: 1; } 62% { opacity: var(--ll-idle); } }
+@media (prefers-reduced-motion: reduce) { .lattice-loader__run .lattice-loader__cell { animation-duration: 1400ms; } }

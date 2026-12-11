@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opera | Chiara Bertasini</title>
+  <style>
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body { display: grid; place-items: center; min-height: 100dvh; padding: 2rem; box-sizing: border-box; background: #e8e8e6; color: #4e4d4d; font-family: "Times New Roman", Times, serif; }
+    main { display: grid; place-items: center; width: 100%; min-height: calc(100dvh - 4rem); }
+    img, video { display: block; max-width: 100%; max-height: calc(100dvh - 4rem); object-fit: contain; }
+    p { text-align: center; }
+  </style>
+</head>
+<body>
+  <main id="media"><p>Caricamento…</p></main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get('file') || '';
+    const title = params.get('title') || 'Opera';
+    const mount = document.getElementById('media');
+    if (/^[a-z0-9._-]+\.(?:jpg|jpeg|png|webp|gif|mp4)$/i.test(file)) {
+      const video = /\.mp4$/i.test(file);
+      const media = document.createElement(video ? 'video' : 'img');
+      media.src = new URL(`./opere/${file}`, location.href).href;
+      if (video) { media.controls = true; media.autoplay = true; media.playsInline = true; }
+      else media.alt = title;
+      document.title = `${title} | Chiara Bertasini`;
+      mount.replaceChildren(media);
+    } else mount.textContent = 'File non disponibile.';
+  </script>
+</body>
+</html>

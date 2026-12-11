@@ -10,11 +10,11 @@
 
 .art-heading { margin: 0 auto 2.2rem; text-align: center; font-family: "Crimson Text", Georgia, serif; }
 .art-heading__year { margin: 0 0 .25rem; color: #777; font-size: .95rem; }
-.art-heading h1 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1; }
+.art-heading h1 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.08; }
 .art-heading__meta { margin: .35rem 0 0; color: #747071; font-size: 1rem; font-style: italic; }
 
 .art-feed { position: relative; }
-.art-feed__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 48px); }
+.art-feed__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
 .art-tile { min-width: 0; margin: 0; }
 .art-tile__button {
   position: relative;
@@ -33,6 +33,8 @@
   box-shadow: 0 6px 16px rgba(47, 43, 46, .14);
 }
 .art-tile__button img, .art-tile__button video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease-out; }
+.art-tile__button .art-tile__media { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease-in-out, transform .7s ease-out; }
+.art-tile__button .art-tile__media.is-visible { opacity: 1; }
 .art-page--3d .art-tile__button[data-gallery="girlyfish"] video { object-position: center 72%; }
 @media (hover: hover) { .art-tile__button:hover img, .art-tile__button:hover video { transform: scale(1.035); transition-duration: .25s; } }
 .art-tile__button:focus-visible { outline: 2px solid #c347b8; outline-offset: 3px; }
@@ -54,8 +56,15 @@
 }
 .art-tile figcaption { display: flex; justify-content: space-between; gap: .75rem; margin-top: .5rem; color: #575154; font: 1.15rem/1.2 "Crimson Text", Georgia, serif; }
 .art-tile figcaption span { color: #8b8588; white-space: nowrap; }
+.art-tile__numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .35rem; margin-top: .55rem; font: 15px/1.2 "Lyon Text", "Crimson Text", Georgia, serif; }
+.art-tile__numbers button { padding: .18rem .22rem; border: 0; background: transparent; color: #8e898e; opacity: .8; cursor: pointer; font: inherit; transition: color .85s ease, opacity .85s ease; }
+.art-tile__numbers button:not(:last-child)::after { content: ","; margin-left: .1em; }
+.art-tile__numbers button:hover, .art-tile__numbers button:focus-visible { color: #b94cab; opacity: 1; transition-duration: .15s; }
+.art-tile__numbers button[aria-current="true"] { color: #383438; opacity: 1; }
+.art-tile__numbers button[aria-current="true"]:hover,
+.art-tile__numbers button[aria-current="true"]:focus-visible { color: #b94cab; }
 
-.art-description { max-width: 38rem; margin: 2.5rem auto 0; color: #4b484a; font: 1rem/1.45 "Crimson Text", Georgia, serif; text-align: center; }
+.art-description { max-width: 38rem; margin: 2.5rem auto 0; color: #4b484a; font: 400 .78rem/1.5 "Lyon Text", "Crimson Text", Georgia, serif; text-align: center; }
 
 .gradual-blur { position: fixed; inset: auto 0 0; z-index: 5; height: 6rem; pointer-events: none; opacity: var(--gradual-blur-reveal, 1); transition: opacity .3s ease-out; }
 .gradual-blur > span { position: absolute; inset: 0; pointer-events: none; }
@@ -88,9 +97,9 @@
 @media (max-width: 640px) {
   .art-layout { padding-top: 2rem; }
   .art-heading { margin-bottom: 1.5rem; }
-  .art-feed__grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .art-feed__grid { grid-template-columns: 1fr; gap: 1rem; }
   .art-description { margin-top: 2rem; }
   .art-lightbox__thumbs button { width: 44px; height: 44px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .art-tile__button img, .gradual-blur { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .art-tile__button img, .art-tile__button video, .gradual-blur { transition: none !important; } }

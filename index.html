@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/*Chiara_Bertasini</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./lattice-loader.css">
   <link rel="stylesheet" href="./navigation.css">
   <script type="module" src="./assets/model-viewer.min.js"></script>
   <script src="./main.js" defer></script>
@@ -21,7 +22,7 @@
   <link rel="preload" as="image" href="./assets/notepad-inner.webp">
   <script type="module" src="./paper-letter.js"></script>
 </head>
-<body>
+<body class="home-page">
   <div class="eink-background" aria-hidden="true"></div>
   <div class="page-fade" aria-hidden="true"></div>
   <header class="identity" id="home-identity">
@@ -52,8 +53,23 @@
       <button class="model-hotspot model-hotspot--contact" slot="hotspot-contact" data-position="0.2m 1.28m 3.46m" type="button" aria-controls="home-identity" aria-expanded="false"><span class="model-hotspot__point" aria-hidden="true"></span><span>Contact</span></button>
     </model-viewer>
     <div class="model-loading" role="status">
-      <span class="model-loading__spinner" aria-hidden="true"></span>
-      <span class="model-loading__label">Caricamento modello 3D</span>
+      <span class="lattice-loader" data-status="working" data-shape="round" data-glow>
+        <span class="lattice-loader__grid" aria-hidden="true">
+          <span class="lattice-loader__layer lattice-loader__run">
+            <span class="lattice-loader__cell" style="animation-delay:0ms"></span><span class="lattice-loader__cell" style="animation-delay:78ms"></span><span class="lattice-loader__cell" style="animation-delay:156ms"></span>
+            <span class="lattice-loader__cell" style="animation-delay:546ms"></span><span class="lattice-loader__cell" data-hole></span><span class="lattice-loader__cell" style="animation-delay:234ms"></span>
+            <span class="lattice-loader__cell" style="animation-delay:468ms"></span><span class="lattice-loader__cell" style="animation-delay:390ms"></span><span class="lattice-loader__cell" style="animation-delay:312ms"></span>
+          </span>
+          <span class="lattice-loader__layer lattice-loader__mark">
+            <span class="lattice-loader__cell"></span><span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span>
+            <span class="lattice-loader__cell" data-on></span><span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span>
+            <span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span><span class="lattice-loader__cell"></span>
+          </span>
+        </span>
+        <span class="lattice-loader__label"><span class="lattice-loader__text" data-working>Creating</span><span class="lattice-loader__text" data-done>Done in</span></span>
+        <span class="lattice-loader__timer" aria-hidden="true">0.0s</span>
+        <span class="lattice-loader__sr">Caricamento modello 3D</span>
+      </span>
     </div>
   </main>
 

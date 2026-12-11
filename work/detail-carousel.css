@@ -1,0 +1,32 @@
+.work-pointless__title { font-size: clamp(24px, 2.4vw, 29px) !important; line-height: 1.08 !important; }
+.work-pointless__hero { margin-bottom: 1.7rem !important; }
+.work-pointless__carousel-image { transition: opacity .8s ease-in-out !important; }
+.work-pointless__text { font: 400 clamp(11px, .85vw, 12.5px)/1.5 "Lyon Text", "Crimson Text", Georgia, serif !important; }
+.work-pointless__carousel-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .1rem .4rem;
+  margin: .65rem auto 0;
+  font: 15px/1.25 "Lyon Text", "Crimson Text", Georgia, serif;
+}
+.work-pointless__carousel-numbers button {
+  padding: .18rem .25rem;
+  border: 0;
+  background: transparent;
+  color: #8e898e;
+  opacity: .8;
+  cursor: pointer;
+  font: inherit;
+  transition: color .85s ease, opacity .85s ease;
+}
+.work-pointless__carousel-numbers button:not(:last-child)::after { content: ","; margin-left: .1em; }
+.work-pointless__carousel-numbers button:hover,
+.work-pointless__carousel-numbers button:focus-visible { color: #c740b8; opacity: 1; transition-duration: .15s; }
+.work-pointless__carousel-numbers button[aria-current="true"] { color: #3d393d; opacity: 1; }
+.work-pointless__carousel-numbers button[aria-current="true"]:hover,
+.work-pointless__carousel-numbers button[aria-current="true"]:focus-visible { color: #c740b8; }
+@media (prefers-reduced-motion: reduce) {
+  .work-pointless__carousel-numbers button { transition: none; }
+  .work-pointless__carousel-image { transition: none !important; }
+}

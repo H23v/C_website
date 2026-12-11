@@ -20,7 +20,7 @@ a:hover { text-decoration: underline; }
 
 .identity {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: 7.1%;
   right: 2.4%;
   display: grid;
@@ -28,7 +28,9 @@ a:hover { text-decoration: underline; }
   font-size: clamp(6px, .75vw, 11px);
   line-height: 1;
   color: #a2a2a2;
+  pointer-events: none;
 }
+.identity a { pointer-events: auto; }
 
 .identity h1 {
   grid-area: 1 / 2;
@@ -111,30 +113,7 @@ model-viewer {
 
 .model-loading.is-hidden { opacity: 0; visibility: hidden; }
 model-viewer:not(.is-model-ready) .model-hotspot { visibility: hidden; }
-.model-loading__spinner {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  border: 2px solid #dcb4d9;
-  border-top-color: #9c4a93;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #d77cc555;
-  animation: model-loading-spin .8s linear infinite;
-}
-.model-loading__spinner::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border: 3px solid transparent;
-  border-top-color: #c76db545;
-  border-right-color: #c76db522;
-  border-radius: 50%;
-  filter: blur(3px);
-}
-.model-loading__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@keyframes model-loading-spin { to { transform: rotate(360deg); } }
-
-@media (prefers-reduced-motion: reduce) { .model-loading__spinner, .identity h1 span span, main::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .identity h1 span span, main::before { animation: none; } }
 
 .model-hotspot {
   display: inline-flex;

@@ -2,6 +2,12 @@ const toggle = document.querySelector('#index-toggle');
 const card = document.querySelector('#index-card');
 const bouquetViewer = document.querySelector('model-viewer');
 const modelLoading = document.querySelector('.model-loading');
+const latticeLoader = modelLoading.querySelector('.lattice-loader');
+const latticeTimer = latticeLoader.querySelector('.lattice-loader__timer');
+const latticeStartedAt = performance.now();
+const latticeClock = window.setInterval(() => {
+  latticeTimer.textContent = `${((performance.now() - latticeStartedAt) / 1000).toFixed(1)}s`;
+}, 100);
 const mobileHome = matchMedia('(max-width: 640px)');
 const contactTrigger = document.querySelector('.model-hotspot--contact');
 const identity = document.querySelector('#home-identity');
@@ -9,7 +15,11 @@ const identity = document.querySelector('#home-identity');
 function markModelReady() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     bouquetViewer.classList.add('is-model-ready');
-    modelLoading.classList.add('is-hidden');
+    clearInterval(latticeClock);
+    latticeTimer.textContent = `${((performance.now() - latticeStartedAt) / 1000).toFixed(1)}s`;
+    latticeLoader.dataset.status = 'done';
+    latticeLoader.querySelector('.lattice-loader__sr').textContent = `Modello 3D pronto in ${latticeTimer.textContent}`;
+    window.setTimeout(() => modelLoading.classList.add('is-hidden'), 500);
   }));
 }
 

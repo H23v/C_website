@@ -115,15 +115,15 @@ function ServiceCard({ service, index }) {
 
 createRoot(document.querySelector('#caricature-particles')).render(h(Particles, {
   particleColors: ['#ffffff', '#ffffff', '#ffffff'],
-  particleCount: 200, particleSpread: 10, speed: 0.1,
-  particleBaseSize: 100, glow: 0.5, twinkle: 0.3,
+  particleCount: 160, particleSpread: 10, speed: 0.11,
+  particleBaseSize: 135, glow: 0.6, twinkle: 0.3,
   moveParticlesOnHover: true, hoverEffect: 'parallax',
-  sizeRandomness: 1, shape: 'circle', depthOfField: 0,
+  sizeRandomness: 0.75, shape: 'circle', depthOfField: 0.9,
   connections: false, connectionDistance: 110,
   particleHoverFactor: 1, hoverRadius: 140,
-  drift: 'none', driftSpeed: 1, alphaParticles: false,
-  disableRotation: false, cameraDistance: 20,
-  variation: 0, opacity: 1, clickBurst: true, intro: true,
+  drift: 'up', driftSpeed: 1, alphaParticles: false,
+  disableRotation: false, cameraDistance: 57,
+  variation: 3, opacity: 0.65, clickBurst: true, intro: true,
   lightMode: false,
 }));
 
