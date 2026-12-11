@@ -15,7 +15,22 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { position: relative; isolation: isolate; margin: 0; overflow-x: hidden; background: #fff9fd; }
-.particle-layer { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.symbol-layer { position: fixed; z-index: 0; inset: 0; pointer-events: none; overflow: hidden; }
+.symbol-layer .eink-symbol {
+  position: absolute;
+  color: #a13d92;
+  font: normal clamp(10px, 1.15vw, 15px)/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  animation: caricature-symbol-rise ease-in-out both;
+}
+@keyframes caricature-symbol-rise {
+  0% { opacity: 0; filter: blur(4px); transform: translate(0, 0); }
+  30% { opacity: .35; filter: blur(.45px); }
+  63% { opacity: .27; filter: blur(.8px); }
+  100% { opacity: 0; filter: blur(4px); transform: translate(var(--symbol-drift), calc(-1 * var(--symbol-rise))); }
+}
+@media (prefers-reduced-motion: reduce) { .symbol-layer .eink-symbol { display: none; } }
 body::before {
   content: '';
   position: absolute;

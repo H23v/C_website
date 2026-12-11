@@ -2,7 +2,6 @@ import { createElement as h, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import BounceCards from './BounceCards.js';
 import FlipCard from './FlipCard.js';
-import Particles from './Particles.js';
 
 const images = [
   ['caricatura9.jpg', 'Esempio di caricatura 9'],
@@ -112,20 +111,6 @@ function ServiceCard({ service, index }) {
     h('p', { className: 'service__hint' }, 'Tocca la card per scoprire i dettagli')
   );
 }
-
-createRoot(document.querySelector('#caricature-particles')).render(h(Particles, {
-  particleColors: ['#ffffff', '#ffffff', '#ffffff'],
-  particleCount: 160, particleSpread: 10, speed: 0.11,
-  particleBaseSize: 135, glow: 0.6, twinkle: 0.3,
-  moveParticlesOnHover: true, hoverEffect: 'parallax',
-  sizeRandomness: 0.75, shape: 'circle', depthOfField: 0.9,
-  connections: false, connectionDistance: 110,
-  particleHoverFactor: 1, hoverRadius: 140,
-  drift: 'up', driftSpeed: 1, alphaParticles: false,
-  disableRotation: false, cameraDistance: 57,
-  variation: 3, opacity: 0.65, clickBurst: true, intro: true,
-  lightMode: false,
-}));
 
 createRoot(document.querySelector('#caricature-gallery')).render(h(BounceCards, {
   images, containerWidth: 500, containerHeight: 320, cardSize: 225,

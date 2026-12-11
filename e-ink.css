@@ -90,7 +90,6 @@ body { isolation: isolate; }
   height: 100lvh;
   overflow: hidden;
 }
-.ambient-particles { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .eink-grain { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .22; background: url('./assets/grainient-noise.svg') repeat; background-size: 128px 128px; animation: grainient-grain 1.2s steps(2) infinite; }
 @keyframes grainient-grain { to { background-position: 64px 32px; } }
 @media (prefers-reduced-motion: reduce) { .eink-grain { animation: none; } }
@@ -177,15 +176,6 @@ body { isolation: isolate; }
 .bio-page .eink-background::after,
 .work-detail-page .eink-background::before,
 .work-detail-page .eink-background::after { width: 35vmax; opacity: .14; }
-
-@media (max-width: 640px) {
-  .home-page {
-    --eink-surface: linear-gradient(180deg, #ffe0d2 0%, #ffefea 36%, #fff8fd 70%, #ffffff 100%);
-  }
-  .home-page .eink-background { background-size: 100% 100%; animation: none; }
-  .home-page .eink-background::before,
-  .home-page .eink-background::after { opacity: .12; }
-}
 
 @media (prefers-reduced-motion: reduce) { .eink-background { animation: none; } }
 
