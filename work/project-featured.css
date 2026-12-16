@@ -1,3 +1,6 @@
+html:root { scrollbar-width: none; }
+html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: none; width: 0; }
+
 .ubiquity-tags {
   display: flex;
   justify-content: center;
@@ -26,20 +29,23 @@
     width: 100%;
     max-width: none;
   }
+  .featured-project .work-pointless__section > .work-pointless__content-width {
+    width: min(100%, 940px, calc((100svh - 265px) * 1.7778));
+  }
   .featured-project .work-pointless__hero-media { box-shadow: 0 18px 40px rgba(48,35,48,.23), 0 5px 16px rgba(48,35,48,.12); }
 }
 .featured-project .work-pointless__hero > .work-pointless__content-width { text-align: center; }
 .featured-project .work-pointless__year {
-  display: table;
-  width: max-content;
-  margin: 0 auto .65rem;
-  padding: .3rem .85rem;
-  border: 1px solid #ffffffb3;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #e5e5e5, #c8c8c8 55%, #efefef);
-  box-shadow: 0 3px 5px #43434330;
-  color: #434343;
-  font: 400 11px/1 Arial, Helvetica, sans-serif;
+  display: block;
+  width: auto;
+  margin: 0 0 .35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #666;
+  font: 400 1rem/1 "Crimson Text", Georgia, serif;
   text-align: center;
 }
 .featured-project .work-pointless__title,

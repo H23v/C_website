@@ -270,6 +270,7 @@ section p + p { margin-top: 1em; }
   -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--fade-start),
     black calc(100% - var(--fade-end)), transparent);
 }
+.bio-page .bio-layout .bio-column { padding-bottom: clamp(42px, 5vh, 68px); }
 
 .bio-page .bio-column > p:not(.cv-subtitle):not(.research-item) { line-height: 1.4; }
 
@@ -502,8 +503,7 @@ section p + p { margin-top: 1em; }
 @media (prefers-reduced-motion: reduce) { .bio-page #relief-canvas { transition: none; } }
 
 @media (min-width: 641px) {
-  .bio-layout .bio-column,
   .work-layout .bio-column { margin-block-end: calc(-1 * min(65px, 5vh)); }
 
-  .bio-layout .bio-column { max-height: calc(40rem + min(65px, 5vh)); }
+  .bio-layout .bio-column { max-height: 40rem; }
 }

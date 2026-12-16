@@ -1,3 +1,7 @@
+.art-page { scrollbar-width: none; }
+html:root { scrollbar-width: none; }
+html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: none; width: 0; }
+
 .art-page { overflow-x: clip; color: #4e4d4d; }
 .art-page *, .art-page *::before, .art-page *::after { box-sizing: border-box; }
 .art-page.viewer-open { overflow: hidden; }
