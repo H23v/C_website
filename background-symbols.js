@@ -1,6 +1,7 @@
 (() => {
   const background = document.querySelector('.eink-background') || document.querySelector('#caricature-symbols');
   if (!background) return;
+  const symbolLayer = document.body.classList.contains('home-page') ? document.body : background;
   if (background.classList.contains('eink-background')) {
     const grain = document.createElement('span');
     grain.className = 'eink-grain';
@@ -49,9 +50,9 @@
         if (active.get(position) === symbol) active.delete(position);
       }, { once: true });
       active.set(position, symbol);
-      background.append(symbol);
+      symbolLayer.append(symbol);
     }
-    schedule(650, 1400);
+    schedule(850, 1700);
   }
 
   function reset() {

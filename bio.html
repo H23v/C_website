@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#434343">
   <title>Info | /*Chiara_Bertasini</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./bio.css">
   <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./relief.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script src="./bio.js" defer></script>
+  <script src="./bio-translation.js" defer></script>
   <link rel="stylesheet" href="./e-ink.css">
   <script src="./page-fade.js" defer></script>
   <script src="./background-symbols.js" defer></script>
@@ -21,12 +25,17 @@
   <meta name="apple-mobile-web-app-title" content="©_WebSite" />
   <link rel="manifest" href="/site.webmanifest" />
 </head>
-<body class="bio-page">
+<body class="bio-page has-persistent-nav">
   <div class="eink-background" aria-hidden="true"></div>
   <div class="page-fade" aria-hidden="true"></div>
+  <nav class="persistent-nav" aria-label="Sezioni">
+    <a href="./index.html"><span class="nav-label">(Index)</span></a>
+    <a href="./bio.html" aria-current="page"><span class="nav-label">Info</span></a>
+    <a href="./work.html"><span class="nav-label">Explore</span></a>
+    <button id="language-toggle" type="button" aria-pressed="false" lang="en"><span class="nav-label">English</span></button>
+  </nav>
   <header class="bio-heading">
-    <h1><span class="bio-title-art"><img src="./assets/chiara-bertasini-eink.webp" width="2048" height="682" alt="CHIARA BERTASINI"></span></h1>
-    <p>Net Art_Multimedia Artist</p>
+    <h1><button id="about-model-toggle" class="about-title" type="button" aria-pressed="false" aria-controls="bio-model-stage"><span>About</span> <span class="about-title__accent">ME</span></button></h1>
   </header>
 
   <div class="bio-mobile-line" aria-hidden="true"><span class="bio-mobile-line__cursor"></span></div>
@@ -37,7 +46,7 @@
     <section class="interest" id="info-information">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2>(Information)</h2>
-      <div class="bio-column" tabindex="0" role="region" aria-label="Information">
+      <div class="bio-column bio-information-copy" tabindex="0" role="region" aria-label="Information">
         <h4 class="info-highlight"><mark>Tech &amp; Skills</mark></h4>
         <p>Web (concept art, infografica, HTML / CSS / React), Video (editing, post-produzione, montaggio, videomapping), 3D &amp; 2.5D (design ambienti, texture, illuminazione, fondali), Graphics (visual, impaginazione/editing, fotoritocco, identità visiva, illustrazione), VR (metaverse environments, drawing and sculpture with MetaQuest), 3D printing (progettazione/stampa).</p>
 
@@ -48,6 +57,23 @@
 
         <h4 class="info-highlight"><mark>Software</mark></h4>
         <p>Adobe (Photoshop, Illustrator, After Effects, Medium), Blender, Unity (for MetaQuest, for Spatial.io), Mixamo, AR - Meta Sparks, Figma, React, GitHub, Cura, Resolume Arena.</p>
+      </div>
+      <div id="bio-model-stage" class="bio-model-stage" hidden>
+        <canvas id="relief-canvas" aria-label="Modello 3D interattivo in bassorilievo"></canvas>
+        <div class="relief-error" hidden>Il modello non è disponibile.</div>
+        <div class="model-loading">
+          <div class="model-loading__figure" role="progressbar" aria-label="Caricamento modello 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <svg viewBox="0 0 100 100" focusable="false">
+              <path class="model-loading__track" d="M24 19 C44 3 72 14 82 35 C96 63 68 88 43 84 C20 82 9 61 14 41 C17 30 20 24 24 19" />
+              <path class="model-loading__track" d="M34 14 C66 8 88 29 85 55 C83 75 58 89 36 83 C13 76 8 53 18 35" />
+              <path class="model-loading__track" d="M18 57 C17 79 42 91 65 84 C88 78 90 60 81 42 C70 17 46 12 30 22" />
+              <path class="model-loading__progress" d="M24 19 C44 3 72 14 82 35 C96 63 68 88 43 84 C20 82 9 61 14 41 C17 30 20 24 24 19" pathLength="100" />
+              <path class="model-loading__progress" d="M34 14 C66 8 88 29 85 55 C83 75 58 89 36 83 C13 76 8 53 18 35" pathLength="100" />
+              <path class="model-loading__progress" d="M18 57 C17 79 42 91 65 84 C88 78 90 60 81 42 C70 17 46 12 30 22" pathLength="100" />
+            </svg>
+            <span class="model-loading__percent">0%</span>
+          </div>
+        </div>
       </div>
     </section>
 

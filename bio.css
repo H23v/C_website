@@ -408,25 +408,6 @@ section p + p { margin-top: 1em; }
 
 .research-item { color: #434343; font-size: 1em; font-weight: normal; }
 
-/* Frame the lettering inside the source image's transparent margins. */
-.bio-title-art {
-  position: relative;
-  display: block;
-  width: min(11em, 100%);
-  aspect-ratio: 1896 / 174;
-  margin-inline: auto;
-  overflow: hidden;
-}
-
-.bio-title-art img {
-  position: absolute;
-  display: block;
-  width: 108.017%;
-  height: auto;
-  top: -139.08%;
-  left: -3.903%;
-}
-
 .bio-layout .ascii-line {
   height: 1.1em;
   color: #717171;
@@ -467,7 +448,43 @@ section p + p { margin-top: 1em; }
   }
 }
 
-.bio-page .bio-title-art { width: min(7.7em, 100%); }
+.work-index .bio-heading h1 { font-size: clamp(14px, 1.35vw, 23px); }
+@media (max-width: 640px) {
+  .work-index .bio-heading h1 { font-size: clamp(19px, 5vw, 27px); }
+}
+
+.bio-page .about-title {
+  border: 0; padding: 0; background: none; color: #434343; cursor: pointer;
+  font: italic 400 clamp(22px, 2.4vw, 34px)/1.15 "Tiro Devanagari Hindi", Georgia, serif;
+}
+.bio-page .about-title__accent { padding: 0 .08em; background: #434343; color: #fff; }
+.bio-page .about-title:is(:hover, :focus-visible) .about-title__accent,
+.bio-page .about-title[aria-pressed="true"] .about-title__accent { background: #777; }
+.bio-page .bio-heading h1 { line-height: 1.15; }
+.bio-page .bio-layout .ascii-line,
+.bio-page .bio-layout .ascii-stem,
+.bio-page .bio-layout .hack-stem,
+.bio-page .interest h4::before,
+.bio-page .bio-mobile-line { font-family: Arial, Helvetica, sans-serif; }
+.bio-model-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.bio-model-stage[hidden], .bio-information-copy[hidden] { display: none; }
+.bio-page #relief-canvas { display: block; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity 1.65s ease; }
+.bio-page #relief-canvas.is-visible { opacity: 1; }
+.bio-model-stage .model-loading { position: absolute; inset: 0; pointer-events: none; transition: opacity .9s ease, visibility 0s linear .9s; }
+.bio-model-stage .model-loading.is-hidden { opacity: 0; visibility: hidden; }
+.bio-model-stage .model-loading__figure { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%, -50%); }
+.bio-model-stage .model-loading__figure svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bio-model-stage :is(.model-loading__track, .model-loading__progress) { fill: none; stroke: #434343; stroke-linecap: round; stroke-linejoin: round; }
+.bio-model-stage .model-loading__track { stroke-width: 1; opacity: .25; }
+.bio-model-stage .model-loading__progress { stroke-width: 1.2; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.bio-model-stage .model-loading__percent { position: absolute; inset: 0; display: grid; place-items: center; font: italic 12px/1 Georgia, serif; }
+.bio-model-stage .relief-error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; }
+@media (max-width: 640px) {
+  .bio-page .about-title { font-size: clamp(21px, 5.7vw, 28px); }
+  .bio-page .bio-layout { gap: 3vw; }
+  .bio-page .bio-layout section { flex-basis: 92%; padding-inline: 3vw; }
+}
+@media (prefers-reduced-motion: reduce) { .bio-page #relief-canvas { transition: none; } }
 
 @media (min-width: 641px) {
   .bio-layout .bio-column,

@@ -1,150 +1,141 @@
+import { drawSketchRing } from './sketch-ring.js';
+
 const toggle = document.querySelector('#index-toggle');
 const card = document.querySelector('#index-card');
-const bouquetViewer = document.querySelector('model-viewer');
-const modelLoading = document.querySelector('.model-loading');
-const latticeLoader = modelLoading.querySelector('.lattice-loader');
-const latticeTimer = latticeLoader.querySelector('.lattice-loader__timer');
-const latticeStartedAt = performance.now();
-const latticeClock = window.setInterval(() => {
-  latticeTimer.textContent = `${((performance.now() - latticeStartedAt) / 1000).toFixed(1)}s`;
-}, 100);
-const mobileHome = matchMedia('(max-width: 640px)');
-const contactTrigger = document.querySelector('.model-hotspot--contact');
-const identity = document.querySelector('#home-identity');
+const contactToggle = document.querySelector('#contact-toggle');
+const contactPanel = document.querySelector('#contact-panel');
+const portfolioToggle = document.querySelector('.portfolio-toggle');
+const cursorSigil = document.querySelector('.cursor-sigil');
+const cursorStrokes = [...cursorSigil.querySelectorAll('.sketch-ring__line')];
 
-function markModelReady() {
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    bouquetViewer.classList.add('is-model-ready');
-    clearInterval(latticeClock);
-    latticeTimer.textContent = `${((performance.now() - latticeStartedAt) / 1000).toFixed(1)}s`;
-    latticeLoader.dataset.status = 'done';
-    latticeLoader.querySelector('.lattice-loader__sr').textContent = `Modello 3D pronto in ${latticeTimer.textContent}`;
-    window.setTimeout(() => modelLoading.classList.add('is-hidden'), 500);
-  }));
+const contactLines = [...contactPanel.querySelectorAll('.contact-line')];
+let closeContactTimer = null;
+let cursorVisible = false;
+let targetX = window.innerWidth / 2;
+let targetY = window.innerHeight / 2;
+let currentX = targetX;
+let currentY = targetY;
+let lastMove = 0;
+let previousFrame = 0;
+let lastRingDraw = 0;
+
+function splitLineToChars(element) {
+  const text = element.dataset.text || '';
+  element.innerHTML = '';
+  [...text].forEach((char, index) => {
+    const span = document.createElement('span');
+    span.className = 'contact-char';
+    span.style.setProperty('--char-index', index);
+    span.textContent = char === ' ' ? '\u00A0' : char;
+    element.appendChild(span);
+  });
 }
-
-bouquetViewer.addEventListener('load', markModelReady, { once: true });
-if (bouquetViewer.loaded) markModelReady();
-
-function setContactOpen(open) {
-  identity.classList.toggle('is-visible', open);
-  contactTrigger.setAttribute('aria-expanded', String(open));
-}
-
-function updateModelFraming() {
-  bouquetViewer.setAttribute('camera-orbit', mobileHome.matches ? '235deg 78deg 103%' : '235deg 78deg 95%');
-  if (!mobileHome.matches) setContactOpen(false);
-}
-
-setContactOpen(false);
-updateModelFraming();
-mobileHome.addEventListener('change', updateModelFraming);
-contactTrigger.addEventListener('click', event => {
-  event.stopPropagation();
-  setContactOpen(!identity.classList.contains('is-visible'));
-});
+contactLines.forEach(splitLineToChars);
 
 function setCardOpen(open) {
   card.hidden = !open;
   toggle.setAttribute('aria-expanded', String(open));
 }
 
-toggle.addEventListener('click', () => setCardOpen(card.hidden));
+function finishContactClose() {
+  contactPanel.classList.remove('is-visible', 'is-exiting');
+  contactPanel.setAttribute('aria-hidden', 'true');
+  contactPanel.inert = true;
+  contactToggle.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('is-contact-open');
+}
+
+function setContactOpen(open) {
+  clearTimeout(closeContactTimer);
+  if (open) {
+    document.body.classList.add('is-contact-open');
+    contactPanel.classList.remove('is-exiting');
+    contactLines.forEach(line => {
+      const old = [...line.querySelectorAll('.contact-char')].map(span => span.textContent).join('').replace(/\u00A0/g, ' ');
+      line.dataset.text = old;
+      splitLineToChars(line);
+    });
+    void contactPanel.offsetWidth;
+    contactPanel.classList.add('is-visible');
+    contactPanel.setAttribute('aria-hidden', 'false');
+    contactPanel.inert = false;
+    contactToggle.setAttribute('aria-expanded', 'true');
+  } else {
+    if (!contactPanel.classList.contains('is-visible')) return;
+    contactPanel.classList.add('is-exiting');
+    contactToggle.setAttribute('aria-expanded', 'false');
+    contactPanel.inert = true;
+    closeContactTimer = setTimeout(finishContactClose, 1450);
+  }
+}
+
+setCardOpen(false);
+finishContactClose();
+
+portfolioToggle.addEventListener('click', () => {
+  const expanded = portfolioToggle.getAttribute('aria-pressed') === 'true';
+  portfolioToggle.setAttribute('aria-pressed', String(!expanded));
+  portfolioToggle.setAttribute('aria-label', expanded ? 'Mostra ©_Website' : 'Mostra il personaggio ASCII');
+  portfolioToggle.classList.toggle('is-expanded', !expanded);
+});
+
+toggle.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const open = card.hidden;
+  setContactOpen(false);
+  setCardOpen(open);
+});
+
+contactToggle.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const open = !contactPanel.classList.contains('is-visible') || contactPanel.classList.contains('is-exiting');
+  setCardOpen(false);
+  setContactOpen(open);
+});
 
 document.addEventListener('click', (event) => {
-  if (!card.hidden && !card.contains(event.target) && !toggle.contains(event.target)) {
-    setCardOpen(false);
-  }
-  if (identity.classList.contains('is-visible') && !identity.contains(event.target) && !contactTrigger.contains(event.target)) {
-    setContactOpen(false);
-  }
+  if (!card.hidden && !card.contains(event.target) && !toggle.contains(event.target)) setCardOpen(false);
+  if (contactPanel.classList.contains('is-visible') && !contactPanel.contains(event.target) && !contactToggle.contains(event.target)) setContactOpen(false);
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !card.hidden) {
-    setCardOpen(false);
-    toggle.focus();
-  }
-  if (event.key === 'Escape' && identity.classList.contains('is-visible')) {
-    setContactOpen(false);
-    contactTrigger.focus();
-  }
+  if (event.key !== 'Escape') return;
+  if (!card.hidden) { setCardOpen(false); toggle.focus(); return; }
+  if (contactPanel.classList.contains('is-visible')) { setContactOpen(false); contactToggle.focus(); }
 });
 
-let modelAnimationsStarted = false;
-async function startModelAnimations() {
-  if (modelAnimationsStarted || !bouquetViewer.loaded) return modelAnimationsStarted;
-  const animations = bouquetViewer.availableAnimations;
-  if (!animations?.length) return false;
-  modelAnimationsStarted = true;
-  bouquetViewer.animationName = animations[0];
-  // Wait for model-viewer's property update: it restarts the primary clip and
-  // would otherwise stop the additional clips appended in the same tick.
-  await bouquetViewer.updateComplete;
-  bouquetViewer.play({ repetitions: Infinity });
-  for (const name of animations.slice(1)) {
-    bouquetViewer.appendAnimation(name, { repetitions: Infinity });
-  }
-  return true;
+function moveSigil(e) {
+  if (e.pointerType !== 'mouse') return;
+  targetX = e.clientX;
+  targetY = e.clientY;
+  if (!cursorVisible) { currentX = targetX; currentY = targetY; }
+  cursorVisible = true;
+  lastMove = performance.now();
+  cursorSigil.classList.add('is-visible');
+  cursorSigil.classList.remove('is-resting');
 }
-const animationCheck = setInterval(() => {
-  if (bouquetViewer.loaded) {
-    clearInterval(animationCheck);
-    void startModelAnimations();
-    void startFlowerTextureCycle();
+function hideSigil() { cursorVisible = false; cursorSigil?.classList.remove('is-visible', 'is-resting'); }
+window.addEventListener('pointermove', moveSigil, { passive: true });
+window.addEventListener('pointerdown', moveSigil, { passive: true });
+document.documentElement.addEventListener('pointerleave', hideSigil);
+window.addEventListener('blur', hideSigil);
+
+function animateCursor(now) {
+  const dt = Math.min(50, now - (previousFrame || now));
+  previousFrame = now;
+  if (cursorVisible) {
+    const stopped = now - lastMove > 220;
+    const ease = 1 - Math.exp(-dt / (stopped ? 80 : 115));
+    currentX += (targetX - currentX) * ease;
+    currentY += (targetY - currentY) * ease;
+    if (Math.hypot(targetX - currentX, targetY - currentY) < .35) { currentX = targetX; currentY = targetY; }
+    cursorSigil.style.transform = `translate3d(${currentX - 27}px,${currentY - 27}px,0)`;
+    cursorSigil.classList.toggle('is-resting', stopped && Math.hypot(targetX - currentX, targetY - currentY) < 1.2);
+    if (cursorSigil.classList.contains('is-resting') && now - lastRingDraw > 30) {
+      drawSketchRing(cursorStrokes, now);
+      lastRingDraw = now;
+    }
   }
-}, 250);
-bouquetViewer.addEventListener('load', () => {
-  clearInterval(animationCheck);
-  void startModelAnimations();
-  void startFlowerTextureCycle();
-}, { once: true });
-
-let flowerCycleStarted = false;
-async function startFlowerTextureCycle() {
-  if (flowerCycleStarted || !bouquetViewer.loaded) return;
-  const materials = bouquetViewer.model?.materials ?? [];
-  const firstFlower = materials.filter(material => material.name === 'Material.002');
-  const secondFlower = materials.filter(material => material.name.startsWith('Flower_Bake_02_DIFF'));
-  if (!firstFlower.length || !secondFlower.length) return;
-  flowerCycleStarted = true;
-
-  const paths = [
-    ['Flower_Bake_01_Disegno2.png', 'Flower_Bake_02_Disegno2.png'],
-    ['Flower_Bake_01_Disegno3.png', 'Flower_Bake_02_Disegno3.png']
-  ];
-  const frames = await Promise.all(paths.map(pair => Promise.all(
-    pair.map(filename => bouquetViewer.createTexture(`./assets/flower-textures/${filename}`))
-  )));
-
-  // The GLB maps these flower materials with TEXCOORD_1. Newly created
-  // model-viewer textures default to UV0, which misaligns the artwork.
-  const useFlowerUv = texture => {
-    const source = texture.source;
-    const nativeTexture = Object.getOwnPropertySymbols(Object.getPrototypeOf(source))
-      .map(symbol => source[symbol])
-      .find(value => value?.isTexture);
-    if (!nativeTexture) return false;
-    nativeTexture.channel = 1;
-    return true;
-  };
-  if (!frames.flat().every(useFlowerUv)) return;
-
-  let current = 0;
-  const showFrame = index => {
-    const [firstTexture, secondTexture] = frames[index];
-    for (const material of firstFlower) {
-      material.pbrMetallicRoughness.baseColorTexture.setTexture(firstTexture);
-    }
-    for (const material of secondFlower) {
-      material.pbrMetallicRoughness.baseColorTexture.setTexture(secondTexture);
-    }
-  };
-
-  showFrame(current);
-  setInterval(() => {
-    current = 1 - current;
-    showFrame(current);
-  }, 1800);
+  requestAnimationFrame(animateCursor);
 }
-
+if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animateCursor);

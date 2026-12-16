@@ -22,6 +22,28 @@ if (statementToggle && statement) {
   });
 }
 
+const aboutModelToggle = document.querySelector('#about-model-toggle');
+const bioInformationCopy = document.querySelector('.bio-information-copy');
+const bioModelStage = document.querySelector('#bio-model-stage');
+let bioModelLoading;
+aboutModelToggle.addEventListener('click', () => {
+  const open = aboutModelToggle.getAttribute('aria-pressed') !== 'true';
+  aboutModelToggle.setAttribute('aria-pressed', String(open));
+  bioInformationCopy.hidden = open;
+  bioModelStage.hidden = !open;
+  if (open) {
+    if (mobileInfo.matches) showInfoPanel(0);
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  }
+  if (open && !bioModelLoading) {
+    bioModelLoading = import('./relief.js').catch(error => {
+      console.error(error);
+      bioModelStage.querySelector('.model-loading').classList.add('is-hidden');
+      bioModelStage.querySelector('.relief-error').hidden = false;
+    });
+  }
+});
+
 for (const column of document.querySelectorAll('.bio-column')) {
   function updateFade() {
     column.classList.toggle('has-content-above', column.scrollTop > 1);
@@ -39,11 +61,13 @@ const mobileInfo = matchMedia('(max-width: 640px)');
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
 const infoBoard = document.querySelector('.bio-layout');
 const infoLine = document.querySelector('.bio-mobile-line');
-let activeInfoPanel = 1;
+const infoPanels = [...infoBoard.querySelectorAll('section')];
+let activeInfoPanel = 0;
 
 function updateInfoLine() {
   if (!infoBoard.clientWidth) return;
-  const position = Math.max(0, Math.min(2, infoBoard.scrollLeft / infoBoard.clientWidth));
+  const step = infoPanels[1].offsetLeft - infoPanels[0].offsetLeft || infoBoard.clientWidth;
+  const position = Math.max(0, Math.min(2, infoBoard.scrollLeft / step));
   infoLine.style.setProperty('--info-line-start', `${Math.max(0, 1 - position) * 50}%`);
   infoLine.style.setProperty('--info-line-end', `${Math.max(0, position - 1) * 50}%`);
   activeInfoPanel = Math.round(position);
@@ -54,7 +78,7 @@ function showInfoPanel(index, animate = true) {
   activeInfoPanel = Math.max(0, Math.min(2, index));
   if (!animate) infoBoard.style.scrollBehavior = 'auto';
   infoBoard.scrollTo({
-    left: activeInfoPanel * infoBoard.clientWidth,
+    left: infoPanels[activeInfoPanel].offsetLeft - infoPanels[0].offsetLeft,
     behavior: animate && motionAllowed.matches ? 'smooth' : 'auto',
   });
   if (!animate) updateInfoLine();
@@ -73,7 +97,8 @@ infoBoard.addEventListener('keydown', event => {
   }
 });
 
-if (mobileInfo.matches) showInfoPanel(1, false);
+if (mobileInfo.matches) showInfoPanel(0, false);
+window.addEventListener('pageshow', () => { if (mobileInfo.matches) showInfoPanel(0, false); });
 mobileInfo.addEventListener('change', event => {
   if (event.matches) showInfoPanel(activeInfoPanel, false);
 });

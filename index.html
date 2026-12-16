@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#434343">
   <title>/*Chiara_Bertasini</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./lattice-loader.css">
   <link rel="stylesheet" href="./navigation.css">
-  <script type="module" src="./assets/model-viewer.min.js"></script>
-  <script src="./main.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="./relief.js"></script>
+  <script type="module" src="./main.js"></script>
   <link rel="stylesheet" href="./e-ink.css">
   <script src="./page-fade.js" defer></script>
   <script src="./background-symbols.js" defer></script>
@@ -16,62 +17,70 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="©_WebSite" />
+  <meta name="apple-mobile-web-app-title" content="©_Portfolio" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="./paper-letter.css">
   <link rel="preload" as="image" href="./assets/notepad-inner.webp">
   <script type="module" src="./paper-letter.js"></script>
+  <link rel="stylesheet" href="./relief.css">
 </head>
-<body class="home-page">
+<body class="home-page" data-theme="blush">
   <div class="eink-background" aria-hidden="true"></div>
   <div class="page-fade" aria-hidden="true"></div>
-  <header class="identity" id="home-identity">
-    <h1 aria-label="Chiara Bertasini"><span aria-hidden="true"><span style="--i:0">C</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">a</span><span style="--i:4">r</span><span style="--i:5">a</span><span class="identity-space"> </span><span style="--i:6">B</span><span style="--i:7">e</span><span style="--i:8">r</span><span style="--i:9">t</span><span style="--i:10">a</span><span style="--i:11">s</span><span style="--i:12">i</span><span style="--i:13">n</span><span style="--i:14">i</span></span></h1>
-    <span class="identity-artist">Multimedia Artist</span>
-    <span class="identity-designer">Interdisciplinary Designer</span>
-    <span class="year">AA. 2000</span>
-    <a class="instagram" href="https://www.instagram.com/chiara_bertasini/">@chiara_bertasini</a>
-    <div class="identity-contact">
-      <a class="email" href="mailto:chiarabertasini@hotmail.it">chiarabertasini@hotmail.it</a>
-      <span class="website">©_WebSite</span>
-    </div>
-  </header>
+  <div class="background-focus" aria-hidden="true"></div>
+  <div class="cursor-sigil" aria-hidden="true">
+    <svg viewBox="0 0 100 100" focusable="false">
+      <circle class="cursor-sigil__dot" cx="50" cy="50" r="3.5" />
+      <path class="sketch-ring__line" d="M24 19 C44 3 72 14 82 35 C96 63 68 88 43 84 C20 82 9 61 14 41 C17 30 20 24 24 19" />
+      <path class="sketch-ring__line" d="M34 14 C66 8 88 29 85 55 C83 75 58 89 36 83 C13 76 8 53 18 35" />
+      <path class="sketch-ring__line" d="M18 57 C17 79 42 91 65 84 C88 78 90 60 81 42 C70 17 46 12 30 22" />
+    </svg>
+  </div>
+
+  <nav class="top-nav" aria-label="Sezioni">
+    <button id="index-toggle" class="nav-index" type="button" aria-expanded="false" aria-controls="index-card"><span class="nav-label">(Index)</span></button>
+    <a href="./bio.html"><span class="nav-label">Info</span></a>
+    <a href="./work.html"><span class="nav-label">Explore</span></a>
+    <button id="contact-toggle" type="button" aria-controls="contact-panel" aria-expanded="false"><span class="nav-label">Contact</span></button>
+  </nav>
 
   <main>
-    <model-viewer src="./assets/mybouquetforyou.glb?uv=3"
-      alt="Bouquet tridimensionale di fiori illustrati"
-      camera-controls disable-zoom disable-tap disable-pan
-      touch-action="none" interaction-prompt="none"
-      autoplay field-of-view="27deg" camera-orbit="235deg 78deg 95%" exposure="0.95"
-      max-camera-orbit="auto auto 130%"
-      environment-image="./assets/soft-studio.hdr"
-      shadow-intensity="0.85" shadow-softness="0.45"
-      loading="eager">
-      <span slot="progress-bar" hidden></span>
-      <a class="model-hotspot" slot="hotspot-info" data-position="-1.82m 9.79m 4.01m" href="./bio.html" aria-label="Vai a Info"><span class="model-hotspot__point" aria-hidden="true"></span><span>Info</span></a>
-      <a class="model-hotspot" slot="hotspot-work" data-position="-0.98m 6.16m -1.31m" href="./work.html" aria-label="Vai a Work"><span class="model-hotspot__point" aria-hidden="true"></span><span>Work</span></a>
-      <button class="model-hotspot model-hotspot--contact" slot="hotspot-contact" data-position="0.2m 1.28m 3.46m" type="button" aria-controls="home-identity" aria-expanded="false"><span class="model-hotspot__point" aria-hidden="true"></span><span>Contact</span></button>
-    </model-viewer>
-    <div class="model-loading" role="status">
-      <span class="lattice-loader" data-status="working" data-shape="round">
-        <span class="lattice-loader__grid" aria-hidden="true">
-          <span class="lattice-loader__layer lattice-loader__run">
-            <span class="lattice-loader__cell" style="animation-delay:0ms"></span><span class="lattice-loader__cell" style="animation-delay:78ms"></span><span class="lattice-loader__cell" style="animation-delay:156ms"></span>
-            <span class="lattice-loader__cell" style="animation-delay:546ms"></span><span class="lattice-loader__cell" data-hole></span><span class="lattice-loader__cell" style="animation-delay:234ms"></span>
-            <span class="lattice-loader__cell" style="animation-delay:468ms"></span><span class="lattice-loader__cell" style="animation-delay:390ms"></span><span class="lattice-loader__cell" style="animation-delay:312ms"></span>
-          </span>
-          <span class="lattice-loader__layer lattice-loader__mark">
-            <span class="lattice-loader__cell"></span><span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span>
-            <span class="lattice-loader__cell" data-on></span><span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span>
-            <span class="lattice-loader__cell"></span><span class="lattice-loader__cell" data-on></span><span class="lattice-loader__cell"></span>
-          </span>
-        </span>
-        <span class="lattice-loader__label"><span class="lattice-loader__text" data-working>Creating</span><span class="lattice-loader__text" data-done>Done in</span></span>
-        <span class="lattice-loader__timer" aria-hidden="true">0.0s</span>
-        <span class="lattice-loader__sr">Caricamento modello 3D</span>
-      </span>
+    <canvas id="relief-canvas" aria-label="Bouquet in bassorilievo interattivo"></canvas>
+    <div class="relief-error" hidden>Il modello non è disponibile.</div>
+    <div class="model-loading">
+      <div class="model-loading__figure" role="progressbar" aria-label="Caricamento modello 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path class="model-loading__track" d="M24 19 C44 3 72 14 82 35 C96 63 68 88 43 84 C20 82 9 61 14 41 C17 30 20 24 24 19" />
+          <path class="model-loading__track" d="M34 14 C66 8 88 29 85 55 C83 75 58 89 36 83 C13 76 8 53 18 35" />
+          <path class="model-loading__track" d="M18 57 C17 79 42 91 65 84 C88 78 90 60 81 42 C70 17 46 12 30 22" />
+          <path class="model-loading__progress" d="M24 19 C44 3 72 14 82 35 C96 63 68 88 43 84 C20 82 9 61 14 41 C17 30 20 24 24 19" pathLength="100" />
+          <path class="model-loading__progress" d="M34 14 C66 8 88 29 85 55 C83 75 58 89 36 83 C13 76 8 53 18 35" pathLength="100" />
+          <path class="model-loading__progress" d="M18 57 C17 79 42 91 65 84 C88 78 90 60 81 42 C70 17 46 12 30 22" pathLength="100" />
+        </svg>
+        <span class="model-loading__percent" aria-hidden="true">0%</span>
+      </div>
     </div>
   </main>
+
+  <div class="contact-inversion" aria-hidden="true"></div>
+  <section id="contact-panel" class="contact-panel" aria-hidden="true">
+    <p class="contact-line contact-line--name" data-text="°+/ Chiara Bertasini /*+"></p>
+    <p class="contact-line contact-line--artist" data-text="Multimedia Artist"></p>
+    <p class="contact-line contact-line--designer" data-text="Interdisciplinary Designer"></p>
+    <p class="contact-line contact-line--year" data-text="│ A. 2000, Verona, IT"></p>
+    <p class="contact-line contact-line--vr" data-text="│ VR / MI"></p>
+    <p class="contact-line contact-line--hack" data-text="│ Co-founder of HACK"></p>
+    <p class="contact-line contact-line--hack-partner" data-text="ft. Adriana Ribalcenco"></p>
+    <a class="contact-line contact-line--email contact-link" data-text="chiarabertasini@hotmail.it" href="mailto:chiarabertasini@hotmail.it"></a>
+    <a class="contact-line contact-line--instagram contact-link" data-text="Instagram" href="https://www.instagram.com/chiara_bertasini/"></a>
+    <a class="contact-line contact-line--linkedin contact-link" data-text="LinkedIn" href="https://www.linkedin.com/in/chiara-bertasini/"></a>
+    <a class="contact-line contact-line--github contact-link" data-text="Github" href="https://github.com/H23v"></a>
+  </section>
+
+  <button type="button" class="portfolio-toggle" aria-pressed="false" aria-label="Mostra il personaggio ASCII">
+    <span class="portfolio-toggle__short">©_Website</span>
+    <span class="portfolio-toggle__ascii ascii-character" aria-hidden="true"></span>
+  </button>
 
   <div id="index-card" class="letter-card" hidden lang="it">
     <div class="paper-crumple">
@@ -85,13 +94,5 @@
       </div>
     </div>
   </div>
-
-  <footer class="home-footer">
-    <div class="menu">
-      <button id="index-toggle" type="button" aria-expanded="false" aria-controls="index-card">(Index)</button>
-    </div>
-    <nav class="site-nav" aria-label="Sezioni"><a href="./bio.html">Info</a><span aria-hidden="true"> | </span><a href="./work.html">work</a></nav>
-  </footer>
-  <!-- Redeploy -->
 </body>
 </html>

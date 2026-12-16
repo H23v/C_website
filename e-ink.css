@@ -33,10 +33,7 @@
 .bio-page .bio-heading p,
 .work-index .bio-heading p { color: #888; }
 
-header.bio-heading h1,
-#index-toggle {
-  text-shadow: 1.15px .65px .65px #30303027, -1.6px .8px 2px #30303018;
-}
+:is(h1, h2, h3, h4) { text-shadow: none; }
 
 .index-card,
 .freelence-content,
@@ -119,17 +116,13 @@ body { isolation: isolate; }
   opacity: .22;
 }
 
-/* Give the two index pages more color while keeping project and Info text clear. */
-.home-page,
-.work-index {
-  --eink-surface: linear-gradient(150deg, #fff 0%, #fff8fc 18%, #f8d3f0 43%, #f4c1e9 59%, #ffdac7 79%, #efd0f7 100%);
+/* A light blush stays behind the model on the homepage. */
+.home-page {
+  --eink-surface: linear-gradient(150deg, #fff 0%, #fffafd 24%, #fceaf7 55%, #fceff5 78%, #f7e9f8 100%);
 }
-.home-page .eink-background,
-.work-index .eink-background { background-size: 155% 155%; }
-.home-page .eink-background::before,
-.work-index .eink-background::before { opacity: .43; }
-.home-page .eink-background::after,
-.work-index .eink-background::after { opacity: .34; }
+.home-page .eink-background { background-size: 155% 155%; }
+.home-page .eink-background::before { opacity: .3; }
+.home-page .eink-background::after { opacity: .22; }
 
 @media (prefers-reduced-motion: no-preference) {
   .eink-background::before { animation: ambient-pink 22s ease-in-out infinite alternate; }
@@ -160,13 +153,15 @@ body { isolation: isolate; }
   right: -39vmax;
   bottom: -26vmax;
 }
-.bio-page {
-  --eink-surface: linear-gradient(90deg, #fce4f6 0%, #fff 18%, #fff 82%, #f7e6fb 100%);
+.bio-page,
+.work-index {
+  --eink-surface: linear-gradient(90deg, #f7f5f7 0%, #fff 18%, #fff 82%, #f6f5f7 100%);
 }
 .work-detail-page {
   --eink-surface: linear-gradient(90deg, #f9f0f7 0%, #fff 18%, #fff 82%, #f9f0f7 100%);
 }
 .bio-page .eink-background,
+.work-index .eink-background,
 .work-detail-page .eink-background {
   background: var(--eink-surface);
   background-size: 100% 100%;
@@ -174,8 +169,22 @@ body { isolation: isolate; }
 }
 .bio-page .eink-background::before,
 .bio-page .eink-background::after,
+.work-index .eink-background::before,
+.work-index .eink-background::after,
 .work-detail-page .eink-background::before,
 .work-detail-page .eink-background::after { width: 35vmax; opacity: .14; }
+.bio-page .eink-background::before,
+.work-index .eink-background::before {
+  width: 50vmax; opacity: .62;
+  background: radial-gradient(circle, rgba(190,190,195,.67), rgba(225,225,230,.24) 45%, transparent 72%);
+  filter: blur(clamp(45px, 7vmax, 120px));
+}
+.bio-page .eink-background::after,
+.work-index .eink-background::after {
+  width: 48vmax; opacity: .55;
+  background: radial-gradient(circle, rgba(205,205,210,.67), rgba(238,238,240,.2) 48%, transparent 72%);
+  filter: blur(clamp(45px, 7vmax, 120px));
+}
 
 @media (prefers-reduced-motion: reduce) { .eink-background { animation: none; } }
 
