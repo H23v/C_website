@@ -410,7 +410,7 @@ section p + p { margin-top: 1em; }
 
 .bio-layout .ascii-line {
   height: 1.1em;
-  color: #717171;
+  color: #a0a0a0;
 }
 
 .bio-layout .ascii-line::before,
@@ -481,8 +481,9 @@ section p + p { margin-top: 1em; }
 .bio-model-stage .relief-error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; }
 @media (max-width: 640px) {
   .bio-page .about-title { font-size: clamp(19px, 5vw, 27px); }
-  .bio-page .bio-layout { gap: 3vw; }
-  .bio-page .bio-layout section { flex-basis: 92%; padding-inline: 3vw; }
+  .bio-page .bio-mobile-line { color: #a0a0a0; }
+  .bio-page .bio-layout { gap: 0; }
+  .bio-page .bio-layout section { flex-basis: 100%; padding-inline: 5vw; }
 }
 @media (prefers-reduced-motion: reduce) { .bio-page #relief-canvas { transition: none; } }
 

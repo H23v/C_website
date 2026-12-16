@@ -192,17 +192,17 @@ main { position: fixed; inset: 0; z-index: 1; }
 
 .portfolio-toggle {
   position: fixed; left: 50%; bottom: 22px; z-index: 25; display: inline-grid; place-items: center;
-  width: min(154px, calc(100vw - 36px)); height: 35px; transform: translateX(-50%);
+  width: min(136px, calc(100vw - 36px)); height: 32px; transform: translateX(-50%);
   overflow: hidden; padding: 0; cursor: pointer; border: 1px solid rgba(255,255,255,.65); border-radius: 999px;
   background: linear-gradient(180deg, #ffd3ff 0%, #f9a4f3 44%, #fff8ff 100%);
   box-shadow: 0 3px 4px rgba(67,67,67,.25); color: #434343;
-  font: normal 15px/1 Arial, Helvetica, sans-serif;
+  font: normal 13px/1 Arial, Helvetica, sans-serif;
   transition: background .5s ease, box-shadow .4s ease, transform .4s ease;
 }
 .portfolio-toggle:is(:hover, :focus-visible) { transform: translateX(-50%) translateY(-3px); box-shadow: 0 6px 12px rgba(67,67,67,.23); }
 .portfolio-toggle__short,.portfolio-toggle__ascii { grid-area: 1 / 1; position: relative; transition: opacity .5s ease, transform .5s ease; }
 .portfolio-toggle__short { opacity: 1; white-space: nowrap; }
-.portfolio-toggle__ascii { opacity: 0; transform: translateY(10px); font-size: 12px; white-space: nowrap; }
+.portfolio-toggle__ascii { opacity: 0; transform: translateY(10px); font-size: 11px; white-space: nowrap; }
 .portfolio-toggle.is-expanded {
   background: linear-gradient(120deg, rgba(255,211,255,.66), rgba(255,255,255,.55), rgba(255,211,255,.8));
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -229,8 +229,8 @@ main { position: fixed; inset: 0; z-index: 1; }
   .contact-panel { height: 190px; }
   .contact-line { font-size: clamp(7px, 2vw, 8px); }
   .contact-line--hack,.contact-line--hack-partner { left: 63%; }
-  .portfolio-toggle { bottom: 18px; width: min(130px, calc(100vw - 36px)); height: 31px; font-size: 12px; }
-  .portfolio-toggle__ascii { font-size: 10px; }
+  .portfolio-toggle { bottom: 18px; width: min(118px, calc(100vw - 36px)); height: 28px; font-size: 11px; }
+  .portfolio-toggle__ascii { font-size: 9px; }
   .cursor-sigil { display: none; }
   .model-loading__figure { left: 50% !important; top: 50% !important; }
 }

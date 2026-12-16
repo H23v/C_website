@@ -11,9 +11,9 @@ const MODEL_DEFAULTS = Object.freeze({
   x: 0,
   y: 0,
   z: 0,
-  rotationX: isInfoModel ? -8 : 12,
-  rotationY: isInfoModel ? -28 : 126,
-  rotationZ: 0,
+  rotationX: isInfoModel ? -20 : 12,
+  rotationY: isInfoModel ? -52 : 126,
+  rotationZ: isInfoModel ? -25 : 0,
   thickness: 0.46,
 });
 const tuning = !isInfoModel && new URLSearchParams(window.location.search).has('tune');
@@ -132,7 +132,7 @@ async function init() {
     uExtent: { value: new THREE.Vector2(6.6, 6.6) },
     uTintStrength: { value: 0 },
     uTintColor: { value: new THREE.Color('#f08bb9') },
-    uStaticAlpha: { value: isInfoModel ? 0.34 : 0.16 },
+    uStaticAlpha: { value: isInfoModel ? 0.48 : 0.16 },
   };
 
   const header = `
@@ -195,13 +195,13 @@ async function init() {
     }
   });
   const root = new THREE.Group(); root.add(gltf.scene); scene.add(root);
-  root.rotation.set(THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationX), THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationY), 0, 'XYZ');
+  root.rotation.set(THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationX), THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationY), THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationZ), 'XYZ');
   root.updateMatrixWorld(true);
 
   let bounds = new THREE.Box3().setFromObject(root);
   const size = bounds.getSize(new THREE.Vector3());
   const maxDimension = Math.max(size.x, size.y, 0.001);
-  const scale = (isInfoModel ? 3.2 : 6.4) / maxDimension;
+  const scale = (isInfoModel ? 5 : 6.4) / maxDimension;
   root.scale.set(scale, scale, scale * MODEL_DEFAULTS.thickness);
   root.updateMatrixWorld(true);
   bounds = new THREE.Box3().setFromObject(root);
