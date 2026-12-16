@@ -4,7 +4,7 @@
   --folder-width: 218px;
   position: relative;
   width: min(100%, 520px);
-  height: 330px;
+  height: 350px;
   margin-inline: auto;
   perspective: 700px;
   isolation: isolate;
@@ -50,8 +50,8 @@
   left: 50%;
   bottom: 67px;
   z-index: 2;
-  width: 112px;
-  height: 148px;
+  width: 136px;
+  height: 176px;
   padding: 5px;
   border: 0;
   border-radius: 7px;
@@ -68,9 +68,11 @@
 
 .caricature-folder:not(.is-open) .caricature-folder__card { pointer-events: none; }
 .caricature-folder__card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.caricature-folder__card--1 { --rest-angle: -7deg; --spread-x: -120px; --spread-y: -18px; --spread-angle: -14deg; }
-.caricature-folder__card--2 { --rest-angle: 3deg; --spread-x: 0px; --spread-y: -62px; --spread-angle: 0deg; }
-.caricature-folder__card--3 { --rest-angle: 8deg; --spread-x: 120px; --spread-y: -18px; --spread-angle: 14deg; }
+.caricature-folder__name { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 8; width: max-content; padding: 5px 9px; border-radius: 999px; background: #1d1d1d; color: #fff; font: 11px/1.1 Arial, sans-serif; transform: translateX(-50%) translateY(4px); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.caricature-folder.is-open .caricature-folder__card:hover .caricature-folder__name, .caricature-folder.is-open .caricature-folder__card:focus-visible .caricature-folder__name, .caricature-folder.is-open .caricature-folder__card.is-selected .caricature-folder__name { opacity: 1; transform: translateX(-50%) translateY(0); }
+.caricature-folder__card--1 { --rest-angle: -7deg; --spread-x: -120px; --spread-y: -12px; --spread-angle: -14deg; }
+.caricature-folder__card--2 { --rest-angle: 3deg; --spread-x: 0px; --spread-y: -32px; --spread-angle: 0deg; }
+.caricature-folder__card--3 { --rest-angle: 8deg; --spread-x: 120px; --spread-y: -12px; --spread-angle: 14deg; }
 
 .caricature-folder__front {
   z-index: 3;
@@ -94,7 +96,7 @@
 
 .caricature-folder.is-open .caricature-folder__card {
   z-index: 4;
-  bottom: 129px;
+  bottom: 120px;
   transform: translate(calc(-50% + var(--spread-x) + var(--drag-x, 0px)), calc(var(--spread-y) + var(--drag-y, 0px))) rotate(var(--spread-angle));
 }
 
@@ -134,13 +136,13 @@
 }
 
 @media (max-width: 640px) {
-  .caricature-folder { --folder-width: 218px; width: 100%; height: 330px; }
+  .caricature-folder { --folder-width: 218px; width: 100%; height: 350px; }
   .caricature-folder__back { height: 172px; }
   .caricature-folder__front { height: 140px; }
-  .caricature-folder__card { width: 104px; height: 140px; }
+  .caricature-folder__card { width: 120px; height: 160px; }
   .caricature-folder__card--1 { --spread-x: clamp(-94px, -24vw, -72px); }
   .caricature-folder__card--3 { --spread-x: clamp(72px, 24vw, 94px); }
-  .caricature-folder.is-open .caricature-folder__card { bottom: 129px; }
+  .caricature-folder.is-open .caricature-folder__card { bottom: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

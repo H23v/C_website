@@ -16,11 +16,11 @@ body.freebuttons-page::after { content: ''; position: fixed; inset: auto 0 0; z-
 body.freebuttons-page.theme-dark::after { background: linear-gradient(to top, rgba(90,90,90,.32), transparent); }
 #palmDecor { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 #palmDecor[hidden] { display: none; }
-.ascii-palm { position: absolute; top: 17%; margin: 0; color: rgba(96,96,96,.28); font: clamp(11px, 1.5vw, 18px)/1 monospace; white-space: pre; transform-origin: center bottom; animation: palm-sway 7s ease-in-out infinite alternate; }
-.ascii-palm--left { left: -.8em; transform: rotate(-15deg); }
-.ascii-palm--right { right: -.8em; top: 35%; transform: rotate(14deg); animation-delay: -3.4s; }
+.ascii-palm { position: absolute; margin: 0; color: rgba(96,96,96,.38); font: clamp(4px, .48vw, 6px)/1 monospace; white-space: pre; transform-origin: center center; animation: palm-sway 7s ease-in-out infinite alternate; }
+.ascii-palm--left { bottom: -7px; left: -12px; }
+.ascii-palm--right { top: -7px; right: -12px; transform: scale(-1, -1); animation-delay: -3.4s; }
 .theme-dark .ascii-palm { color: rgba(230,230,230,.16); }
-@keyframes palm-sway { from { translate: -5px 8px; rotate: -6deg; opacity: .48; } to { translate: 8px -13px; rotate: 7deg; opacity: .9; } }
+@keyframes palm-sway { from { translate: -5px 8px; rotate: -2deg; opacity: .55; } to { translate: 8px -13px; rotate: 2deg; opacity: .95; } }
 
 #buttonCanvas { position: fixed; inset: 0; z-index: 1; overflow: hidden; }
 .generated-button {
@@ -138,7 +138,7 @@ body.has-custom-cursor #customCursor { display: block; }
   .freebuttons-dashboard__buttons { gap: 2px; }
   .freebuttons-dashboard__buttons button { min-width: 22px; padding-inline: 3px; font-size: 13px; }
   .palette-panel { bottom: 82px; }
-  .ascii-palm { font-size: 11px; }
+  .ascii-palm { font-size: 3px; }
   .freebuttons-parchment { padding: 22px 18px; font-size: 11px; }
   .generated-button { max-width: 60vw; }
 }

@@ -19,6 +19,11 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
     card.setAttribute('aria-label', `Vai alla pagina Caricature dalla ${alt.toLowerCase()}`);
     card.tabIndex = -1;
 
+    const name = document.createElement('span');
+    name.className = 'caricature-folder__name';
+    name.textContent = 'Caricature';
+    card.append(name);
+
     const image = document.createElement('img');
     image.src = src;
     image.alt = alt;
@@ -44,6 +49,7 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
     cards.forEach(card => {
       card.tabIndex = open ? 0 : -1;
       if (!open) {
+        card.classList.remove('is-selected');
         card.style.removeProperty('--drag-x');
         card.style.removeProperty('--drag-y');
       }
@@ -61,9 +67,11 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
   cards.forEach(card => {
     let drag = null;
     let suppressClick = false;
+    let touchSelection = false;
 
     card.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
+      touchSelection = event.pointerType !== 'mouse';
       drag = {
         x: event.clientX,
         y: event.clientY,
@@ -101,6 +109,11 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
         suppressClick = false;
         return;
       }
+      if (touchSelection && !card.classList.contains('is-selected')) {
+        event.preventDefault();
+        cards.forEach(other => other.classList.toggle('is-selected', other === card));
+      }
+      touchSelection = false;
     });
   });
 

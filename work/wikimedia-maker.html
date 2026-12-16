@@ -12,17 +12,15 @@
 <body>
   <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
   <header class="topbar">
-    <span class="topbar__mark">[ WM / 2026 ]</span>
     <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">☾ / dark</button>
   </header>
   <main class="maker-layout">
     <section class="maker-panel" aria-labelledby="makerTitle">
       <div class="panel-top">
-        <p class="eyebrow">01 / image generator</p>
-        <div class="maker-logo" aria-label="Wikimedia Maker"><span class="maker-logo__squares" aria-hidden="true"></span><span>Wikimedia<br><strong>Maker</strong></span></div>
+        <p class="eyebrow">image generator</p>
+        <img class="maker-logo" src="./tools/wikimedia-logo.png" alt="Wikimedia Maker" width="64" height="85">
       </div>
-      <h1 id="makerTitle">Make it<br><em>Wiki</em>media.</h1>
-      <p class="intro">Turn an image and a caption into a little encyclopaedia-inspired graphic.</p>
+      <h1 id="makerTitle" class="sr-only">Wikimedia Maker</h1>
 
       <div class="field-stack">
         <div class="upload-row">
@@ -39,16 +37,12 @@
 
       <div class="color-grid">
         <div class="color-control" data-color="background">
-          <label for="backgroundHex">Background</label>
+          <label for="backgroundHex">Background color</label>
           <div class="color-control__line"><input id="backgroundColor" type="color" value="#f8f9fa" aria-label="Background color"><input id="backgroundHex" class="hex-input" type="text" value="#F8F9FA" maxlength="7" spellcheck="false" aria-label="Background hex color"></div>
-          <label class="hue-label" for="backgroundHue">Hue <span id="backgroundHueValue">0°</span></label>
-          <input id="backgroundHue" type="range" min="0" max="360" value="0" aria-label="Background hue">
         </div>
         <div class="color-control" data-color="text">
-          <label for="textHex">Text</label>
+          <label for="textHex">Text color</label>
           <div class="color-control__line"><input id="textColor" type="color" value="#202122" aria-label="Text color"><input id="textHex" class="hex-input" type="text" value="#202122" maxlength="7" spellcheck="false" aria-label="Text hex color"></div>
-          <label class="hue-label" for="textHue">Hue <span id="textHueValue">0°</span></label>
-          <input id="textHue" type="range" min="0" max="360" value="0" aria-label="Text hue">
         </div>
       </div>
       <label class="invert-control"><input id="invertColors" type="checkbox"><span>Invert colours</span><span aria-hidden="true">↔</span></label>
@@ -56,7 +50,7 @@
     </section>
 
     <section class="preview-side" aria-labelledby="previewTitle">
-      <div class="preview-top"><h2 id="previewTitle">Live preview</h2><span>[ output / 01 ]</span></div>
+      <div class="preview-top"><h2 id="previewTitle">live preview</h2></div>
       <div class="preview-area">
         <figure id="artboard" class="wiki-card">
           <div class="image-border"><img id="previewImage" src="./tools/wikimedia-example.png" alt="Sample artwork"></div>

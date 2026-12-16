@@ -9,6 +9,50 @@ const freelanceFolder = document.querySelector('.work-freelance-folder');
 const designGallery = document.querySelector('.design-gallery');
 const designReturn = document.querySelector('.design-return');
 const workHeading = document.querySelector('.work-index .bio-heading h1');
+const mediaFilterButtons = [...workFilters.querySelectorAll('button[data-filter]:not([data-filter="all"])')];
+const filterReleaseTimers = new WeakMap();
+
+function cancelFilterRelease(button) {
+  clearTimeout(filterReleaseTimers.get(button));
+  button.classList.remove('is-flash-white');
+}
+function flashFilterWhite(button) {
+  cancelFilterRelease(button);
+  button.classList.add('is-flash-white');
+  filterReleaseTimers.set(button, setTimeout(() => button.classList.remove('is-flash-white'), 280));
+}
+for (const button of workFilters.querySelectorAll('button[data-filter]')) {
+  button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') cancelFilterRelease(button); });
+  button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !button.classList.contains('is-card-match')) flashFilterWhite(button); });
+}
+
+function highlightCardFilters(card) {
+  const media = new Set(card?.dataset.media.split(' ').filter(Boolean) || []);
+  mediaFilterButtons.forEach(button => {
+    const matches = media.has(button.dataset.filter);
+    const matchedBefore = button.classList.contains('is-card-match');
+    if (matches) {
+      cancelFilterRelease(button);
+      button.classList.add('is-card-match');
+    } else if (matchedBefore) {
+      button.classList.remove('is-card-match');
+      flashFilterWhite(button);
+    }
+  });
+}
+
+for (const card of document.querySelectorAll('.work-card')) {
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') highlightCardFilters(card);
+  });
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') highlightCardFilters(null);
+  });
+  card.addEventListener('focusin', () => highlightCardFilters(card));
+  card.addEventListener('focusout', event => {
+    if (!card.contains(event.relatedTarget)) highlightCardFilters(null);
+  });
+}
 
 for (const column of workColumns) {
   function updateFade() {
@@ -72,6 +116,7 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button || !filterButtons.includes(button)) return;
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
+  highlightCardFilters(null);
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);
   workHeading.textContent = isFreelance ? 'Design Archive' : 'Selected Work';

@@ -127,12 +127,12 @@ async function init() {
 
   const uniforms = {
     uField: { value: fieldTexture },
-    uBase: { value: 0.18 },
+    uBase: { value: isInfoModel ? 0.055 : 0.18 },
     uDepth: { value: 0.58 },
     uExtent: { value: new THREE.Vector2(6.6, 6.6) },
     uTintStrength: { value: 0 },
     uTintColor: { value: new THREE.Color('#f08bb9') },
-    uStaticAlpha: { value: isInfoModel ? 0.48 : 0.16 },
+    uStaticAlpha: { value: isInfoModel ? 0.22 : 0.16 },
   };
 
   const header = `
@@ -381,18 +381,18 @@ async function init() {
     const delta = Math.min(0.05, (now - previous) / 1000); previous = now;
     if (isInfoModel && !canvas.clientWidth) { requestAnimationFrame(frame); return; }
     idleTime += delta;
-    if (introStart > 0) checkProximity(now);
+    if (isInfoModel || introStart > 0) checkProximity(now);
     else { hovering = false; pointer = null; lastPointer = null; }
     if (hovering) {
       autoEnd = 0;
       nextAutoAt = now + 5000;
-    } else if (!reduced && document.visibilityState === 'visible' && now >= nextAutoAt && now >= introEnd) {
+    } else if (!isInfoModel && !reduced && document.visibilityState === 'visible' && now >= nextAutoAt && now >= introEnd) {
       autoStart = now;
       autoEnd = now + 1700;
       nextAutoAt = now + 8000;
     }
     const introActive = introEnd > 0 && now < introEnd;
-    const phantomActive = introActive || (!hovering && now < autoEnd);
+    const phantomActive = !isInfoModel && (introActive || (!hovering && now < autoEnd));
 
     const fadeRate = hovering || phantomActive ? 0.85 : 0.62;
     ctx.fillStyle = `rgba(0,0,0,${1 - Math.exp(-delta * fadeRate)})`;
@@ -426,11 +426,12 @@ async function init() {
     fieldTexture.needsUpdate = true;
 
     if (mixer && clips.length) {
+      const animationActive = !isInfoModel || hovering;
       clips.forEach(action => {
-        action.setEffectiveWeight(reduced ? 0 : isInfoModel ? 0.75 + hoverStrength * 0.25 : hoverStrength);
+        action.setEffectiveWeight(reduced ? 0 : isInfoModel ? (animationActive ? 1 : 0) : hoverStrength);
         action.setEffectiveTimeScale(isInfoModel ? 0.85 : 0.74 + hoverStrength * 0.36);
       });
-      mixer.update(delta);
+      if (animationActive && !reduced) mixer.update(delta);
     }
 
     if (!reduced) {
@@ -449,11 +450,13 @@ async function init() {
   modelReady = true;
   setTimeout(() => {
     const now = performance.now();
-    introStart = now;
-    introEnd = reduced ? now : now + 1900;
-    autoStart = now;
-    autoEnd = introEnd;
-    nextAutoAt = now + 9000;
+    if (!isInfoModel) {
+      introStart = now;
+      introEnd = reduced ? now : now + 1900;
+      autoStart = now;
+      autoEnd = introEnd;
+      nextAutoAt = now + 9000;
+    }
     loading.classList.add('is-hidden');
     canvas.classList.add('is-visible');
     document.body.classList.add('is-model-ready');

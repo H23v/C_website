@@ -14,46 +14,24 @@ const invertInput = document.querySelector('#invertColors');
 const widthSlider = document.querySelector('#widthSlider');
 const widthValue = document.querySelector('#widthValue');
 const colorControls = {
-  background: { picker: document.querySelector('#backgroundColor'), hex: document.querySelector('#backgroundHex'), hue: document.querySelector('#backgroundHue'), value: document.querySelector('#backgroundHueValue') },
-  text: { picker: document.querySelector('#textColor'), hex: document.querySelector('#textHex'), hue: document.querySelector('#textHue'), value: document.querySelector('#textHueValue') },
+  background: { picker: document.querySelector('#backgroundColor'), hex: document.querySelector('#backgroundHex') },
+  text: { picker: document.querySelector('#textColor'), hex: document.querySelector('#textHex') },
 };
 let uploadedImageUrl = null;
 
 function isHex(value) { return /^#[0-9a-f]{6}$/i.test(value); }
-function hueFromHex(hex) {
-  const [r, g, b] = [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
-  if (!delta) return 0;
-  const hue = max === r ? (g - b) / delta % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
-  return Math.round((hue * 60 + 360) % 360);
-}
-function hueToHex(hue, saturation, lightness) {
-  const s = saturation / 100;
-  const l = lightness / 100;
-  const amplitude = s * Math.min(l, 1 - l);
-  const channel = offset => {
-    const position = (offset + hue / 30) % 12;
-    return Math.round(255 * (l - amplitude * Math.max(-1, Math.min(position - 3, 9 - position, 1))));
-  };
-  return `#${[channel(0), channel(8), channel(4)].map(value => value.toString(16).padStart(2, '0')).join('')}`;
-}
-function setColor(kind, hex, updateHue = true) {
+function setColor(kind, hex) {
   if (!isHex(hex)) return;
   const normalized = hex.toUpperCase();
   const control = colorControls[kind];
   control.picker.value = normalized;
   control.hex.value = normalized;
-  if (updateHue) control.hue.value = hueFromHex(normalized);
-  control.value.textContent = `${control.hue.value}°`;
   artboard.style.setProperty(kind === 'background' ? '--board-bg' : '--board-ink', normalized);
 }
 for (const [kind, control] of Object.entries(colorControls)) {
   control.picker.addEventListener('input', () => setColor(kind, control.picker.value));
   control.hex.addEventListener('input', () => { if (isHex(control.hex.value)) setColor(kind, control.hex.value); });
   control.hex.addEventListener('blur', () => { if (!isHex(control.hex.value)) control.hex.value = control.picker.value.toUpperCase(); });
-  control.hue.addEventListener('input', () => setColor(kind, hueToHex(Number(control.hue.value), kind === 'background' ? 63 : 67, kind === 'background' ? 89 : 39), false));
   setColor(kind, defaults[kind]);
 }
 

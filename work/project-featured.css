@@ -18,16 +18,20 @@
 .ubiquity-tags button:is(:hover, :focus-visible) { color: #c740b8; }
 
 @media (min-width: 721px) {
+  .featured-project .work-page { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); column-gap: clamp(24px, 3.5vw, 58px); width: min(96%, 1200px); max-width: 1200px; align-items: start; }
+  .featured-project .work-pointless__hero { grid-column: 1; grid-row: 1; padding-top: 2rem; margin-bottom: 0 !important; }
+  .featured-project .work-pointless__section { grid-column: 2; grid-row: 1; min-width: 0; }
+  .featured-project .nor-description { grid-column: 2; min-width: 0; }
   .featured-project .work-pointless__hero > .work-pointless__content-width,
   .featured-project .work-pointless__section > .work-pointless__content-width {
-    width: min(94%, 820px);
-    max-width: 820px;
+    width: 100%;
+    max-width: none;
   }
-  .featured-project .work-pointless__hero > .work-pointless__content-width { text-align: right; }
+  .featured-project .work-pointless__hero > .work-pointless__content-width { text-align: left; }
   .featured-project .work-pointless__year {
     display: table;
     width: max-content;
-    margin: 0 0 .65rem auto;
+    margin: 0 0 .65rem 0;
     padding: .3rem .85rem;
     border: 1px solid rgba(255,255,255,.7);
     border-radius: 999px;
@@ -37,7 +41,7 @@
     font: 400 11px/1 Arial, Helvetica, sans-serif;
   }
   .featured-project .work-pointless__title,
-  .featured-project .work-pointless__meta { text-align: right; }
+  .featured-project .work-pointless__meta { text-align: left; }
   .featured-project .work-pointless__hero-media { box-shadow: 0 18px 40px rgba(48,35,48,.23), 0 5px 16px rgba(48,35,48,.12); }
 }
 
