@@ -278,15 +278,6 @@ function downloadPattern() {
   const background = getComputedStyle(document.body).getPropertyValue('--canvas-bg').trim() || '#fff';
   context.fillStyle = background;
   context.fillRect(0, 0, innerWidth, innerHeight);
-  if (!document.body.classList.contains('theme-dark') && !document.body.classList.contains('has-custom-background')) {
-    for (const [x, y] of [[0, 0], [innerWidth, innerHeight]]) {
-      const glow = context.createRadialGradient(x, y, 0, x, y, Math.max(innerWidth, innerHeight) * .6);
-      glow.addColorStop(0, 'rgba(255,215,243,.22)');
-      glow.addColorStop(1, 'rgba(255,215,243,0)');
-      context.fillStyle = glow;
-      context.fillRect(0, 0, innerWidth, innerHeight);
-    }
-  }
   for (const button of buttonCanvas.querySelectorAll('.generated-button')) {
     const rect = button.getBoundingClientRect();
     const style = getComputedStyle(button);
@@ -295,12 +286,6 @@ function downloadPattern() {
     context.strokeStyle = '#777';
     context.lineWidth = 1;
     context.strokeRect(rect.x + .5, rect.y + .5, rect.width - 1, rect.height - 1);
-    context.strokeStyle = 'rgba(255,255,255,.7)';
-    context.beginPath();
-    context.moveTo(rect.x + 2, rect.bottom - 2);
-    context.lineTo(rect.x + 2, rect.y + 2);
-    context.lineTo(rect.right - 2, rect.y + 2);
-    context.stroke();
     context.font = style.font;
     context.fillStyle = style.color;
     context.textAlign = 'center';

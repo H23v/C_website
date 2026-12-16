@@ -11,17 +11,19 @@ body.freebuttons-page {
   font-family: Arial, Helvetica, sans-serif;
 }
 body.freebuttons-page.theme-dark { --ui-ink: #f5f5f5; }
-body.freebuttons-page:is(.theme-dark, .has-custom-background) .eink-background { opacity: 0; }
+body.freebuttons-page .eink-background { display: none; }
 
 #buttonCanvas { position: fixed; inset: 0; z-index: 1; overflow: hidden; }
 .generated-button {
   position: absolute;
   max-width: min(36vw, 360px);
   padding: 2px 6px;
-  border: 2px outset #c7c7c7;
+  border: 1px solid #777;
   border-radius: 2px;
   background: var(--button-bg);
   color: var(--button-fg);
+  box-shadow: none;
+  appearance: none;
   cursor: pointer;
   font: 13px/1.2 Arial, Helvetica, sans-serif;
   text-align: center;
@@ -57,8 +59,8 @@ body.mode-edit .generated-button { cursor: text; }
 
 .freebuttons-dashboard {
   position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
+  bottom: 12px; left: 50%;
+  transform: translateX(-50%);
   display: grid;
   gap: 7px;
   justify-items: center;
@@ -120,7 +122,7 @@ body.prompt-active, body.prompt-active .generated-button { cursor: none; }
   #inputTesto { width: min(33vw, 150px); min-width: 85px; font-size: 11px; }
   #mainBtn { max-width: 115px; padding-inline: 3px; white-space: normal; font-size: 11px; }
   .freebuttons-top-right { gap: 4px; }
-  .freebuttons-dashboard { top: 53%; }
+  .freebuttons-dashboard { bottom: 12px; }
   .freebuttons-parchment { padding: 22px 18px; font-size: 11px; }
   .generated-button { max-width: 60vw; }
 }

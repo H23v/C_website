@@ -13,22 +13,18 @@
 .work-filters button {
   padding: 2px 3px;
   border: 0;
-  background: linear-gradient(#868686, #868686) center / 100% 0 no-repeat;
+  background: none;
   color: #777;
   cursor: pointer;
-  transition: color .65s ease, background-size .65s ease;
+  transition: color .3s ease;
   font: clamp(11px, 1vw, 14px)/1.2 "Times New Roman", Times, serif;
 }
 
 .work-filters button[aria-pressed="true"] { color: #e879c7; }
 .work-filters button[data-filter="all"][aria-pressed="true"] { color: #777; }
-.work-filters button.is-card-match { color: #e879c7; }
-
 @media (hover: hover) {
   .work-filters button:hover {
-    color: #fff;
-    background-size: 100% 100%;
-    transition-duration: .22s;
+    color: #434343;
   }
 }
 
@@ -216,6 +212,23 @@
 }
 .design-placeholder-folder__front { height: 140px; border-radius: 8px 8px 12px 12px; }
 
+.digital-tools-folder { position: relative; width: min(100%, 218px); height: 330px; margin-inline: auto; perspective: 700px; }
+.digital-tools-folder__back, .digital-tools-folder__front { position: absolute; left: 0; right: 0; bottom: 28px; border: 1px solid rgba(255,255,255,.7); box-shadow: inset 0 1px #ffffffd9, 0 12px 30px #4343431f; }
+.digital-tools-folder__back { height: 172px; border-radius: 12px; background: #fcebf9; }
+.digital-tools-folder__back::before { content: ''; position: absolute; right: 12px; bottom: calc(100% - 1px); width: 72px; height: 19px; border: 1px solid rgba(255,255,255,.7); border-bottom: 0; border-radius: 10px 10px 0 0; background: #fcebf9; }
+.digital-tools-folder__front { z-index: 4; height: 140px; border-radius: 8px 8px 12px 12px; background: linear-gradient(145deg, #fff9, #f7d8f3 62%, #fcebf9); cursor: pointer; transition: transform .6s ease, opacity .6s ease; }
+.digital-tools-folder__card { position: absolute; left: 50%; bottom: 88px; z-index: 2; display: block; width: 132px; height: 165px; border: 2px solid #fff; border-radius: 3px; background: #fff; box-shadow: 0 7px 20px #43434333; transform: translateX(-50%) rotate(var(--angle)); transition: transform .6s ease, box-shadow .3s ease; }
+.digital-tools-folder__card--wiki { --angle: -7deg; --spread: -80px; }
+.digital-tools-folder__card--buttons { --angle: 7deg; --spread: 80px; }
+.digital-tools-folder__card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.digital-tools-folder__name { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 5; width: max-content; max-width: 180px; padding: 5px 9px; border-radius: 15px; background: #1d1d1d; color: #fff; font: 11px/1.1 Arial, sans-serif; text-align: center; transform: translateX(-50%) translateY(4px); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.digital-tools-folder.is-open .digital-tools-folder__front { transform: translateY(31px) rotateX(-15deg); opacity: .78; }
+.digital-tools-folder.is-open .digital-tools-folder__card { z-index: 5; transform: translateX(calc(-50% + var(--spread))) translateY(-44px) rotate(var(--angle)); }
+.digital-tools-folder.is-open .digital-tools-folder__card:hover, .digital-tools-folder.is-open .digital-tools-folder__card:focus-visible, .digital-tools-folder.is-open .digital-tools-folder__card.is-selected { z-index: 6; box-shadow: 0 13px 28px #43434355; transform: translateX(calc(-50% + var(--spread))) translateY(-52px) rotate(0deg) scale(1.05); }
+.digital-tools-folder.is-open .digital-tools-folder__card:hover .digital-tools-folder__name, .digital-tools-folder.is-open .digital-tools-folder__card:focus-visible .digital-tools-folder__name, .digital-tools-folder.is-open .digital-tools-folder__card.is-selected .digital-tools-folder__name { opacity: 1; transform: translateX(-50%) translateY(0); }
+.digital-tools-folder:not(.is-open) .digital-tools-folder__card { pointer-events: none; }
+.digital-tools-folder__front:focus-visible, .digital-tools-folder__card:focus-visible { outline: 2px solid #c324c9; outline-offset: 3px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .work-freelance-folder.work-filter-reveal { animation: work-card-enter .7s ease-out both; }
 }
@@ -278,6 +291,12 @@
   .design-item { margin-bottom: 1rem; }
   .design-item > h2 { font-size: 22px; }
   .design-placeholder-folder { width: min(100%, 200px); height: 280px; }
+  .digital-tools-folder { width: min(100%, 200px); height: 280px; }
+  .digital-tools-folder__back { height: 160px; }
+  .digital-tools-folder__front { height: 128px; }
+  .digital-tools-folder__card { width: 116px; height: 146px; }
+  .digital-tools-folder__card--wiki { --spread: -65px; }
+  .digital-tools-folder__card--buttons { --spread: 65px; }
   .design-placeholder-folder__back { height: 160px; }
   .design-placeholder-folder__front { height: 128px; }
   .work-section .work-column { overflow: visible; mask-image: none; padding-inline: 0; }

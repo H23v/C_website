@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Wikimedia Maker | Chiara Bertasini</title>
+  <link rel="stylesheet" href="./wikimedia-maker.css">
+  <script src="./wikimedia-maker.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="topbar">
+    <span class="topbar__mark">[ WM / 2026 ]</span>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">☾ / dark</button>
+  </header>
+  <main class="maker-layout">
+    <section class="maker-panel" aria-labelledby="makerTitle">
+      <div class="panel-top">
+        <p class="eyebrow">01 / image generator</p>
+        <div class="maker-logo" aria-label="Wikimedia Maker"><span class="maker-logo__squares" aria-hidden="true"></span><span>Wikimedia<br><strong>Maker</strong></span></div>
+      </div>
+      <h1 id="makerTitle">Make it<br><em>Wiki</em>media.</h1>
+      <p class="intro">Turn an image and a caption into a little encyclopaedia-inspired graphic.</p>
+
+      <div class="field-stack">
+        <div class="upload-row">
+          <label class="upload-button" for="imageUpload">↑ Choose image</label>
+          <input id="imageUpload" type="file" accept="image/*">
+          <span id="imageName" class="file-name">sample image</span>
+        </div>
+        <label class="field-label" for="captionInput">Enter caption</label>
+        <textarea id="captionInput" rows="3" placeholder="Enter caption">Ragazze-pesce club, 2026 | [[©hiara]]</textarea>
+      </div>
+
+      <div class="color-grid">
+        <div class="color-control" data-color="background">
+          <label for="backgroundHex">Background</label>
+          <div class="color-control__line"><input id="backgroundColor" type="color" value="#f7f8fa" aria-label="Background color"><input id="backgroundHex" class="hex-input" type="text" value="#F7F8FA" maxlength="7" spellcheck="false" aria-label="Background hex color"></div>
+          <label class="hue-label" for="backgroundHue">Hue <span id="backgroundHueValue">0°</span></label>
+          <input id="backgroundHue" type="range" min="0" max="360" value="0" aria-label="Background hue">
+        </div>
+        <div class="color-control" data-color="text">
+          <label for="textHex">Text</label>
+          <div class="color-control__line"><input id="textColor" type="color" value="#202124" aria-label="Text color"><input id="textHex" class="hex-input" type="text" value="#202124" maxlength="7" spellcheck="false" aria-label="Text hex color"></div>
+          <label class="hue-label" for="textHue">Hue <span id="textHueValue">0°</span></label>
+          <input id="textHue" type="range" min="0" max="360" value="0" aria-label="Text hue">
+        </div>
+      </div>
+      <label class="invert-control"><input id="invertColors" type="checkbox"><span>Invert colours</span><span aria-hidden="true">↔</span></label>
+      <div class="panel-actions"><button id="resetButton" type="button">↺ Reset</button><button id="downloadButton" class="download-button" type="button">↓ Download PNG</button></div>
+    </section>
+
+    <section class="preview-side" aria-labelledby="previewTitle">
+      <div class="preview-top"><h2 id="previewTitle">Live preview</h2><span>[ output / 01 ]</span></div>
+      <figure id="artboard" class="wiki-card">
+        <div class="wiki-card__image"><img id="previewImage" src="./tools/wikimedia-maker.png" alt="Sample artwork"></div>
+        <figcaption id="previewCaption"></figcaption>
+      </figure>
+      <p class="preview-note">The downloaded image contains only the artwork and caption.</p>
+    </section>
+  </main>
+  <footer><a href="https://chiarabertasini.it/" aria-label="Visit Chiara Bertasini's website">2026© - Chiara Bertasini</a></footer>
+</body>
+</html>

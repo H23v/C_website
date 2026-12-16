@@ -1,0 +1,71 @@
+:root { color-scheme: light; --ink: #242328; --muted: #6a6670; --line: #ffffffa8; --panel: #ffffff8a; --accent: #326bc4; --board-bg: #f7f8fa; --board-ink: #202124; }
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: #f5f5f7; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.ambient { position: fixed; inset: -18%; z-index: -1; overflow: hidden; filter: blur(80px); pointer-events: none; }
+.ambient span { position: absolute; width: 52vw; height: 52vw; min-width: 460px; min-height: 460px; border-radius: 50%; opacity: .43; animation: drift 20s ease-in-out infinite alternate; }
+.ambient span:nth-child(1) { top: -25%; left: -12%; background: #e8c8ed; }
+.ambient span:nth-child(2) { right: -15%; top: 5%; background: #bdd9f3; animation-delay: -7s; animation-duration: 27s; }
+.ambient span:nth-child(3) { left: 30%; bottom: -34%; background: #e5dbe8; animation-delay: -12s; animation-duration: 23s; }
+@keyframes drift { from { transform: translate(-5%, -4%) scale(.94); } to { transform: translate(11%, 9%) scale(1.15); } }
+.topbar { display: flex; justify-content: space-between; align-items: center; width: min(1190px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0; }
+.topbar__mark { font: 11px/1.2 "Courier New", monospace; letter-spacing: .12em; }
+.theme-toggle { padding: 8px 12px; border: 1px solid #7d79857a; border-radius: 20px; background: #ffffff9e; color: var(--ink); font-size: 12px; }
+.theme-toggle:hover, .theme-toggle:focus-visible { background: #fff; }
+.maker-layout { display: grid; grid-template-columns: minmax(320px, 430px) minmax(360px, 630px); gap: clamp(32px, 5vw, 90px); align-items: center; width: min(1190px, calc(100% - 48px)); min-height: calc(100vh - 145px); margin: 0 auto; padding: 10px 0 42px; }
+.maker-panel { position: relative; padding: 29px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: 0 20px 70px #60616b1b, inset 0 1px #fff9; backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3); }
+.panel-top { display: flex; justify-content: space-between; align-items: flex-start; min-height: 74px; }
+.eyebrow { margin: 3px 0 0; color: var(--muted); font: 10px/1.3 "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.maker-logo { display: flex; align-items: flex-start; gap: 7px; color: var(--ink); text-align: right; font: 13px/1.05 Arial, sans-serif; }
+.maker-logo strong { color: var(--accent); font-size: 18px; font-weight: 400; }
+.maker-logo__squares { position: relative; display: block; width: 19px; height: 19px; margin-top: 2px; border: 1.5px solid currentColor; }
+.maker-logo__squares::after { content: ""; position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border: 1.5px solid currentColor; background: var(--panel); }
+h1 { margin: 0 0 15px; font-size: clamp(36px, 4vw, 57px); font-weight: 400; line-height: .96; letter-spacing: -.055em; }
+h1 em { color: var(--accent); font-style: normal; }
+.intro { max-width: 28em; margin: 0 0 27px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.field-stack { display: grid; gap: 9px; }
+.upload-row { display: flex; align-items: center; gap: 10px; min-width: 0; margin-bottom: 14px; }
+.upload-button, .panel-actions button { padding: 10px 12px; border: 1px solid #8e899299; border-radius: 8px; background: #ffffff85; color: var(--ink); white-space: nowrap; font-size: 12px; }
+.upload-button { cursor: pointer; }
+.upload-button:hover, .panel-actions button:hover { background: #fff; }
+#imageUpload { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-name { overflow: hidden; color: var(--muted); font: 11px/1.2 "Courier New", monospace; text-overflow: ellipsis; white-space: nowrap; }
+.field-label, .color-control > label:first-child { color: var(--ink); font: 11px/1.2 "Courier New", monospace; text-transform: uppercase; letter-spacing: .06em; }
+#captionInput { width: 100%; min-height: 74px; max-height: 220px; padding: 11px 12px; resize: vertical; border: 1px solid #8e899288; border-radius: 9px; background: #ffffffa8; color: #242328; font-size: 13px; line-height: 1.4; }
+#captionInput:focus-visible, .hex-input:focus-visible, button:focus-visible, .upload-button:focus-visible { outline: 2px solid #547fcd; outline-offset: 2px; }
+.color-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.color-control { display: grid; gap: 7px; min-width: 0; }
+.color-control__line { display: flex; gap: 7px; }
+.color-control__line input[type="color"] { flex: 0 0 35px; width: 35px; height: 30px; padding: 2px; border: 1px solid #8e899288; border-radius: 6px; background: #ffffffad; cursor: pointer; }
+.hex-input { min-width: 0; width: 100%; padding: 5px 6px; border: 1px solid #8e899288; border-radius: 6px; background: #ffffffad; color: #242328; font: 11px/1.2 "Courier New", monospace; text-transform: uppercase; }
+.hue-label { display: flex; justify-content: space-between; color: var(--muted); font: 10px/1 "Courier New", monospace; }
+.color-control input[type="range"] { width: 100%; margin: 0; accent-color: #4375c5; }
+.invert-control { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: var(--ink); cursor: pointer; font-size: 13px; }
+.invert-control input { width: 16px; height: 16px; margin: 0; accent-color: #4375c5; }
+.invert-control span:last-child { margin-left: auto; font-size: 18px; }
+.panel-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; }
+.panel-actions .download-button { border-color: #2f5da5; background: #326bc4; color: #fff; }
+.panel-actions .download-button:hover { background: #23569f; }
+.preview-side { min-width: 0; }
+.preview-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; color: var(--muted); font: 10px/1.2 "Courier New", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.preview-top h2 { margin: 0; font: inherit; }
+.wiki-card { width: min(100%, 500px); margin: 0 auto; padding: 14px 14px 20px; background: var(--board-bg); color: var(--board-ink); box-shadow: 0 12px 50px #51526024; filter: var(--preview-filter, none); transition: background .2s, color .2s, filter .2s; }
+.wiki-card__image { position: relative; width: 100%; aspect-ratio: .82; overflow: hidden; background: #e5e5e5; }
+.wiki-card__image img { display: block; width: 122%; max-width: none; height: 122%; object-fit: cover; object-position: center top; transform: translate(-9%, -5%); }
+.wiki-card__image.has-user-image img { width: 100%; height: 100%; object-fit: contain; transform: none; }
+.wiki-card figcaption { min-height: 53px; padding: 13px 3px 0; font-size: clamp(17px, 2.4vw, 26px); line-height: 1.2; overflow-wrap: anywhere; }
+.wiki-card figcaption .wiki-link { color: var(--accent); }
+.preview-note { margin: 12px 0 0; color: var(--muted); text-align: center; font: 10px/1.3 "Courier New", monospace; }
+footer { padding: 12px 0 24px; text-align: center; }
+footer a { color: var(--muted); font: 11px/1.2 "Courier New", monospace; text-decoration: none; }
+footer a:hover { color: var(--accent); text-decoration: underline; }
+body.theme-dark { color-scheme: dark; --ink: #f5f2f7; --muted: #c8c0cb; --line: #ffffff36; --panel: #22232abc; --accent: #8eb3fa; background: #14151b; }
+.theme-dark .ambient span { opacity: .2; }
+.theme-dark .theme-toggle, .theme-dark .upload-button, .theme-dark .panel-actions button:not(.download-button) { background: #2c2d35d1; color: var(--ink); }
+.theme-dark .theme-toggle:hover, .theme-dark .upload-button:hover, .theme-dark .panel-actions button:not(.download-button):hover { background: #464752; }
+.theme-dark .maker-logo__squares::after { background: #303039; }
+@media (max-width: 850px) { .maker-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; width: min(620px, calc(100% - 32px)); padding-top: 4px; } .topbar { width: min(620px, calc(100% - 32px)); } .maker-panel { padding: 23px; } .wiki-card { width: min(100%, 470px); } }
+@media (max-width: 420px) { .maker-panel { padding: 19px; } .panel-actions button { padding: 9px; font-size: 11px; } .color-grid { gap: 10px; } .maker-logo { font-size: 11px; } .maker-logo strong { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ambient span { animation: none; } }

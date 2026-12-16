@@ -13,6 +13,7 @@
   <script src="./work.js" defer></script>
   <script src="./work-card-light.js" defer></script>
   <script src="./caricature-folder.js" defer></script>
+  <script src="./digital-tools-folder.js" defer></script>
   <script src="./page-fade.js" defer></script>
   <script src="./background-symbols.js" defer></script>
   <noscript><style>.work-preview img { opacity: 1; }</style></noscript>
@@ -62,7 +63,18 @@
         <div class="design-item design-item--tools">
           <span class="design-item__arrow" aria-hidden="true">I<br>v</span>
           <h2 class="design-item__title">(Digital Tools)</h2>
-          <div class="design-placeholder-folder design-placeholder-folder--tools" aria-hidden="true"><span class="design-placeholder-folder__back"></span><span class="design-placeholder-folder__front"></span></div>
+          <div class="digital-tools-folder" data-digital-tools>
+            <span class="digital-tools-folder__back" aria-hidden="true"></span>
+            <a class="digital-tools-folder__card digital-tools-folder__card--wiki" href="./work/wikimedia-maker.html" tabindex="-1" aria-label="Open Wikimedia Maker">
+              <span class="digital-tools-folder__name">Wikimedia Maker</span>
+              <img src="./work/tools/wikimedia-maker.png" alt="Wikimedia Maker preview" loading="lazy">
+            </a>
+            <a class="digital-tools-folder__card digital-tools-folder__card--buttons" href="./work/freebuttons.html" tabindex="-1" aria-label="Open Buttons_Oasis">
+              <span class="digital-tools-folder__name">Buttons_Oasis</span>
+              <img src="./work/tools/buttons-oasis.png" alt="Buttons_Oasis preview" loading="lazy">
+            </a>
+            <button class="digital-tools-folder__front" type="button" aria-label="Open Digital Tools folder" aria-expanded="false"></button>
+          </div>
         </div>
       </div>
       <div class="bio-column work-column" tabindex="0" role="region" aria-labelledby="work-selected">
@@ -85,13 +97,6 @@
           <a href="./cloudy-land/index.html">
             <span class="work-caption">Cloudy Land</span>
             <span class="work-preview" aria-hidden="true"><img src="./work/previews/cloudy-land.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
-          </a>
-        </article>
-        <article class="work-card" data-media="web" data-filter-only hidden>
-          <span class="work-date">2024</span>
-          <a href="./work/freebuttons.html">
-            <span class="work-caption">Free_Buttons</span>
-            <span class="work-preview" aria-hidden="true"><img src="./work/previews/free-buttons.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
           </a>
         </article>
         <article class="work-card" data-media="web">

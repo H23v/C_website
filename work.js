@@ -9,21 +9,6 @@ const freelanceFolder = document.querySelector('.work-freelance-folder');
 const designGallery = document.querySelector('.design-gallery');
 const designReturn = document.querySelector('.design-return');
 const workHeading = document.querySelector('.work-index .bio-heading h1');
-const mediaFilterButtons = [...workFilters.querySelectorAll('button[data-filter]:not([data-filter="all"])')];
-
-function highlightCardFilters(card) {
-  const media = new Set(card?.dataset.media.split(' ').filter(Boolean) || []);
-  mediaFilterButtons.forEach(button => button.classList.toggle('is-card-match', media.has(button.dataset.filter)));
-}
-
-for (const card of document.querySelectorAll('.work-card')) {
-  card.addEventListener('pointerenter', () => highlightCardFilters(card));
-  card.addEventListener('pointerleave', () => highlightCardFilters(null));
-  card.addEventListener('focusin', () => highlightCardFilters(card));
-  card.addEventListener('focusout', event => {
-    if (!card.contains(event.relatedTarget)) highlightCardFilters(null);
-  });
-}
 
 for (const column of workColumns) {
   function updateFade() {
@@ -87,7 +72,6 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button || !filterButtons.includes(button)) return;
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
-  highlightCardFilters(null);
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);
   workHeading.textContent = isFreelance ? 'Design Archive' : 'Selected Work';
