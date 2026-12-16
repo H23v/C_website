@@ -14,11 +14,32 @@ credit.replaceChildren(...Array.from(label, (character, index) => {
 
 const statementToggle = document.querySelector('.hack-statement-toggle');
 const statement = document.querySelector('#hack-statement');
+const hackList = document.querySelector('#hack-list');
+let statementCloseTimer;
+
+function setStatementOpen(open) {
+  clearTimeout(statementCloseTimer);
+  statementToggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    statement.hidden = false;
+    void statement.offsetHeight;
+    statement.classList.add('is-visible');
+  } else {
+    statement.classList.remove('is-visible');
+    statementCloseTimer = setTimeout(() => { statement.hidden = true; }, 650);
+  }
+}
+
+credit.addEventListener('click', () => {
+  const open = credit.getAttribute('aria-expanded') !== 'true';
+  credit.setAttribute('aria-expanded', String(open));
+  hackList.hidden = !open;
+  if (!open) setStatementOpen(false);
+});
+
 if (statementToggle && statement) {
   statementToggle.addEventListener('click', () => {
-    const expanded = statement.hidden;
-    statement.hidden = !expanded;
-    statementToggle.setAttribute('aria-expanded', String(expanded));
+    setStatementOpen(statementToggle.getAttribute('aria-expanded') !== 'true');
   });
 }
 

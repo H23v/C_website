@@ -141,6 +141,8 @@ section p + p { margin-top: 1em; }
   content: "☞";
 }
 .interest h4, .interest h4 + p { margin-left: 1.65em; }
+.bio-intro { margin: 0 0 1.5em; line-height: 1.45; }
+.bio-intro__name { text-decoration: underline; text-underline-offset: .15em; }
 
 .hack-list {
   padding: 0;
@@ -155,6 +157,8 @@ section p + p { margin-top: 1em; }
   left: -2em;
   content: "⁀➷";
 }
+.hack-list:not([hidden]) { animation: hack-list-in .55s ease-out both; }
+@keyframes hack-list-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 .hack-statement-toggle {
   border: 0;
   padding: 0;
@@ -166,16 +170,26 @@ section p + p { margin-top: 1em; }
 }
 .hack-statement-toggle:hover { color: #fb7efb; }
 .hack-statement-toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+#hack-statement { max-height: 0; margin-block: 0; overflow: hidden; opacity: 0; filter: blur(7px); transition: max-height .65s ease, margin .65s ease, opacity .55s ease, filter .55s ease; }
+#hack-statement.is-visible { max-height: 450px; margin-block: .8em 1.3em; opacity: 1; filter: blur(0); }
 #hack-statement[hidden] { display: none; }
 .hack-stem { margin-bottom: 1em; text-align: center; }
 .hack-credit {
+  display: block;
+  width: 100%;
   margin-bottom: 1.4em;
+  padding: 0;
+  border: 0;
+  background: transparent;
   text-align: center;
-  color: #fb7efb;
-  text-shadow: 0 0 1px #fb7efb;
+  color: #aaa;
+  cursor: pointer;
   font-family: "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif;
-  font-weight: bold;
+  font-size: inherit;
+  animation: hack-credit-shade 3.8s ease-in-out infinite alternate;
 }
+@keyframes hack-credit-shade { from { color: #bcbcbc; } to { color: #666; } }
+.hack-credit:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 .gentium-book-plus-regular-italic {
   font-family: "Gentium Book Plus", "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif;
   font-weight: 400;

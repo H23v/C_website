@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nor/umbra | Macchina Rotante by HACK | /*Chiara_Bertasini</title>
+    <title>Nor/umbra by HACK | /*Chiara_Bertasini</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -772,8 +772,10 @@
     </style>
   <link rel="stylesheet" href="./detail.css">
   <link rel="stylesheet" href="./detail-carousel.css">
+  <link rel="stylesheet" href="./norumbra.css">
   <link rel="stylesheet" href="../e-ink.css">
   <script src="../background-symbols.js" defer></script>
+  <script src="./norumbra.js" defer></script>
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -789,20 +791,42 @@
     <section class="work-pointless__hero">
       <div class="work-pointless__content-width">
         <p class="work-pointless__year">2026</p>
-        <h1 class="work-pointless__title">Nor/umbra | Macchina Rotante</h1>
+        <h1 class="work-pointless__title">Nor/umbra</h1>
         <p class="work-pointless__meta">Opera Video · Animazione 2D · HACK</p>
       </div>
     </section>
     <section class="work-pointless__section">
       <div class="work-pointless__content-width">
         <div class="work-pointless__media-column">
-          <div class="work-pointless__hero-media">
-            <video class="work-pointless__video-player" poster="./previews/norumbra.webp" preload="metadata" playsinline controls>
-              <source src="./content/norumbra.mp4" type="video/mp4">
-            </video>
+          <nav class="nor-tags" aria-label="Filtra i contenuti di Nor/umbra">
+            <button type="button" data-nor-filter="all" aria-pressed="true">#Video</button>
+            <button type="button" data-nor-filter="motion" aria-pressed="false">#Motiongraphics</button>
+            <button type="button" data-nor-filter="render" aria-pressed="false">#3Drender</button>
+            <button type="button" data-nor-filter="final" aria-pressed="false">#Final result</button>
+            <button type="button" data-nor-filter="character" aria-pressed="false">#Character</button>
+          </nav>
+          <div class="work-pointless__hero-media nor-gallery" aria-label="Galleria Nor/umbra" tabindex="0">
+            <div class="nor-slide is-active" data-categories="motion final" data-caption="Film completo"><video class="work-pointless__video-player" poster="./previews/norumbra.webp" preload="metadata" playsinline controls><source src="./content/norumbra.mp4" type="video/mp4"></video></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Uomini · motion graphics"><video src="./content/norumbra/uomini-motion.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="motion character" data-caption="Creatura · motion graphics"><video src="./content/norumbra/creature-motion.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Corridoio · bozza"><video src="./content/norumbra/corridoio-bozza.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Motion graphics · composizione"><img src="./content/norumbra/screen-motion.png" loading="lazy" alt="Composizione motion graphics in lavorazione"></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Motion graphics · timeline"><img src="./content/norumbra/screen-motion-2.png" loading="lazy" alt="Timeline del progetto motion graphics"></div>
+            <div class="nor-slide" data-categories="render" data-caption="Render · corridoio"><video src="./content/norumbra/render-corridoio.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="render" data-caption="Render · talk show"><video src="./content/norumbra/render-talkshow.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="render" data-caption="Render · Virgilio"><video src="./content/norumbra/render-virgilio.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="final" data-caption="Final result"><img src="./content/norumbra/finalresult.png" loading="lazy" alt="Scena finale di Nor/umbra"></div>
+            <div class="nor-slide" data-categories="character" data-caption="Character"><img src="./content/norumbra/prsonaggio.png" loading="lazy" alt="Studio dei personaggi di Nor/umbra"></div>
           </div>
+          <nav class="nor-numbers" aria-label="Contenuti della categoria"></nav>
+          <p class="nor-caption" aria-live="polite">Film completo</p>
         </div>
       </div>
+    </section>
+    <section class="nor-description work-pointless__content-width">
+      <p>Progetto audiovisivo che combina animazione 3D, motion graphics 2D e illustrazione tradizionale. Interamente sviluppato dal duo, il progetto comprende tutte le fasi della pipeline produttiva: concept development, storytelling, storyboard, art direction, modellazione 3D, texturing, illuminazione, animazione, compositing, montaggio e post-produzione.</p>
+      <p>Addentrandosi nei meandri della paura antitecnologica, il progetto si articola in un viaggio immaginario attraverso i regni ultraterreni e i bassifondi ombrosi della macchina, popolati da anime dannate, creature enigmatiche e figure mitologiche.</p>
+      <p><strong>Software:</strong> Blender, Mixamo, After Effects, Illustrator, Polycam.</p>
     </section>
   </main>
 </body>

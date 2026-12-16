@@ -9,6 +9,21 @@ const freelanceFolder = document.querySelector('.work-freelance-folder');
 const designGallery = document.querySelector('.design-gallery');
 const designReturn = document.querySelector('.design-return');
 const workHeading = document.querySelector('.work-index .bio-heading h1');
+const mediaFilterButtons = [...workFilters.querySelectorAll('button[data-filter]:not([data-filter="all"])')];
+
+function highlightCardFilters(card) {
+  const media = new Set(card?.dataset.media.split(' ').filter(Boolean) || []);
+  mediaFilterButtons.forEach(button => button.classList.toggle('is-card-match', media.has(button.dataset.filter)));
+}
+
+for (const card of document.querySelectorAll('.work-card')) {
+  card.addEventListener('pointerenter', () => highlightCardFilters(card));
+  card.addEventListener('pointerleave', () => highlightCardFilters(null));
+  card.addEventListener('focusin', () => highlightCardFilters(card));
+  card.addEventListener('focusout', event => {
+    if (!card.contains(event.relatedTarget)) highlightCardFilters(null);
+  });
+}
 
 for (const column of workColumns) {
   function updateFade() {
@@ -72,6 +87,7 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button || !filterButtons.includes(button)) return;
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
+  highlightCardFilters(null);
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);
   workHeading.textContent = isFreelance ? 'Design Archive' : 'Selected Work';
@@ -117,6 +133,7 @@ document.addEventListener('click', event => {
 
   workStatus.textContent = total || isFreelance ? '' : 'Nessuna opera per questo filtro.';
   updateColumnFades.forEach(update => update());
+  requestMobileFocus();
 });
 
 workFilters.hidden = false;
@@ -135,27 +152,37 @@ for (const image of document.querySelectorAll('.work-preview img')) {
 }
 
 const mobileWork = matchMedia('(max-width: 640px)');
+const allWorkCards = [...document.querySelectorAll('.work-card')];
+let mobileFocusFrame = 0;
 
-if ('IntersectionObserver' in window) {
-  const unseenCards = new Set(document.querySelectorAll('.work-card'));
-  const workRevealObserver = new IntersectionObserver(entries => {
-    if (!mobileWork.matches || workReducedMotion.matches) return;
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.target.hidden) continue;
-      entry.target.classList.add('work-reveal');
-      unseenCards.delete(entry.target);
-      workRevealObserver.unobserve(entry.target);
-    }
-  });
-
-  function updateWorkReveal() {
-    workRevealObserver.disconnect();
-    if (mobileWork.matches && !workReducedMotion.matches) {
-      unseenCards.forEach(card => workRevealObserver.observe(card));
-    }
+function updateMobileFocus() {
+  mobileFocusFrame = 0;
+  if (!mobileWork.matches || document.body.classList.contains('is-freelance')) {
+    allWorkCards.forEach(card => card.classList.remove('is-in-focus'));
+    return;
   }
-
-  updateWorkReveal();
-  mobileWork.addEventListener('change', updateWorkReveal);
-  workReducedMotion.addEventListener('change', updateWorkReveal);
+  const center = window.innerHeight * .48;
+  const visible = allWorkCards.filter(card => {
+    if (card.hidden || !card.getClientRects().length) return false;
+    const rect = card.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  });
+  const closest = visible.reduce((best, card) => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs((rect.top + rect.bottom) / 2 - center);
+    return !best || distance < best.distance ? { card, distance } : best;
+  }, null)?.card;
+  allWorkCards.forEach(card => card.classList.toggle('is-in-focus', card === closest));
 }
+
+function requestMobileFocus() {
+  if (!mobileFocusFrame) mobileFocusFrame = requestAnimationFrame(updateMobileFocus);
+}
+
+requestAnimationFrame(() => {
+  allWorkCards.filter(card => !card.hidden).forEach(card => card.classList.add('work-reveal'));
+  requestMobileFocus();
+});
+window.addEventListener('scroll', requestMobileFocus, { passive: true });
+window.addEventListener('resize', requestMobileFocus);
+mobileWork.addEventListener('change', requestMobileFocus);

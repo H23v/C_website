@@ -427,8 +427,8 @@ async function init() {
 
     if (mixer && clips.length) {
       clips.forEach(action => {
-        action.setEffectiveWeight(reduced ? 0 : hoverStrength);
-        action.setEffectiveTimeScale(0.74 + hoverStrength * 0.36);
+        action.setEffectiveWeight(reduced ? 0 : isInfoModel ? 0.75 + hoverStrength * 0.25 : hoverStrength);
+        action.setEffectiveTimeScale(isInfoModel ? 0.85 : 0.74 + hoverStrength * 0.36);
       });
       mixer.update(delta);
     }
