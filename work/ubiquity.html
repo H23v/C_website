@@ -730,9 +730,10 @@
     </style>
   <link rel="stylesheet" href="./detail.css">
   <link rel="stylesheet" href="./detail-carousel.css">
+  <link rel="stylesheet" href="./project-featured.css">
   <link rel="stylesheet" href="../e-ink.css">
   <script src="../background-symbols.js" defer></script>
-  <script src="./detail-carousel.js" defer></script>
+  <script src="./ubiquity-carousel.js" defer></script>
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -741,7 +742,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 </head>
 
-<body class="work-detail-page">
+<body class="work-detail-page featured-project">
   <div class="eink-background" aria-hidden="true"></div>
   <a class="detail-back" href="../work.html" aria-label="(Work)"><span aria-hidden="true" style="--letter:0">(</span><span aria-hidden="true" style="--letter:1">W</span><span aria-hidden="true" style="--letter:2">o</span><span aria-hidden="true" style="--letter:3">r</span><span aria-hidden="true" style="--letter:4">k</span><span aria-hidden="true" style="--letter:5">)</span></a>
     <div class="work-page work-pointless">
@@ -759,19 +760,20 @@
         <section class="work-pointless__section" data-fade>
             <div class="work-pointless__content-width">
                 <div class="work-pointless__media-column">
+                    <nav class="ubiquity-tags" aria-label="Filtra i contenuti di Ubiquity"><button type="button" data-ubiquity-filter="exhibition" aria-pressed="true">#Exhibition</button><button type="button" data-ubiquity-filter="world" aria-pressed="false">#Virtual World</button></nav>
                     <div class="work-pointless__hero-media work-pointless__carousel" data-fade id="websiteTrigger" aria-label="Ubiquity image carousel">
                         <button class="work-pointless__carousel-zone work-pointless__carousel-zone--left" type="button" aria-label="Previous image"></button>
                         <button class="work-pointless__carousel-zone work-pointless__carousel-zone--right" type="button" aria-label="Next image"></button>
 
                         <div class="work-pointless__carousel-track">
-                            <img class="work-pointless__carousel-image is-active" src="content/ubiquity-gif1.gif" alt="Ubiquity visual 1">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-gif2.gif" alt="Ubiquity visual 2">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-docu.jpg" alt="Ubiquity documentation image 1">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-docu2.jpg" alt="Ubiquity documentation image 2">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-docu3.jpg" alt="Ubiquity documentation image 3">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-unity-a.jpg" alt="Ubiquity Unity screenshot A">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-unity-b.jpg" alt="Ubiquity Unity screenshot B">
-                            <img class="work-pointless__carousel-image" src="content/ubiquity-unity.jpg" alt="Ubiquity Unity screenshot">
+                            <img class="work-pointless__carousel-image" data-category="world" src="content/ubiquity-gif1.gif" alt="Ubiquity visual 1">
+                            <img class="work-pointless__carousel-image" data-category="world" src="content/ubiquity-gif2.gif" alt="Ubiquity visual 2">
+                            <img class="work-pointless__carousel-image is-active" data-category="exhibition" src="content/ubiquity-docu.jpg" alt="Ubiquity documentation image 1">
+                            <img class="work-pointless__carousel-image" data-category="exhibition" src="content/ubiquity-docu2.jpg" alt="Ubiquity documentation image 2">
+                            <img class="work-pointless__carousel-image" data-category="exhibition" src="content/ubiquity-docu3.jpg" alt="Ubiquity documentation image 3">
+                            <img class="work-pointless__carousel-image" data-category="world" src="content/ubiquity-unity-a.jpg" alt="Ubiquity Unity screenshot A">
+                            <img class="work-pointless__carousel-image" data-category="world" src="content/ubiquity-unity-b.jpg" alt="Ubiquity Unity screenshot B">
+                            <img class="work-pointless__carousel-image" data-category="world" src="content/ubiquity-unity.jpg" alt="Ubiquity Unity screenshot">
                         </div>
                     </div>
                 </div>

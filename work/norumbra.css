@@ -17,6 +17,11 @@
 .nor-tags button[aria-pressed="true"] { color: #3e3e3e; }
 .nor-tags button:hover, .nor-tags button:focus-visible { color: #c740b8; }
 .nor-gallery { background: #17141a; }
+.nor-zone { position: absolute; top: 0; bottom: 0; z-index: 4; width: 50%; padding: 0; border: 0; background: transparent; cursor: none; }
+.nor-zone--previous { left: 0; }
+.nor-zone--next { right: 0; }
+.nor-gallery.has-controls .nor-zone { display: none; }
+.nor-zone:focus-visible { outline: 1px solid rgba(255,255,255,.55); outline-offset: -2px; }
 .nor-slide { position: absolute; inset: 0; display: none; }
 .nor-slide.is-active { display: block; }
 .nor-slide img, .nor-slide video {
@@ -49,14 +54,21 @@
 .nor-numbers button[aria-current="true"] { color: #3e3e3e; }
 .nor-numbers button:hover, .nor-numbers button:focus-visible { color: #c740b8; }
 .nor-caption { margin: .25rem auto 0; color: #888; text-align: center; font: italic 11px/1.3 "Lyon Text", "Crimson Text", Georgia, serif; }
-.nor-description { margin-top: 3.2rem; color: #3e3e3e; font: 400 clamp(11px, .85vw, 12.5px)/1.55 "Lyon Text", "Crimson Text", Georgia, serif; }
+.nor-description { margin-top: 3.2rem; color: #3e3e3e; text-align: center; font: 400 clamp(11px, .85vw, 12.5px)/1.55 "Lyon Text", "Crimson Text", Georgia, serif; }
 .nor-description p { margin: 0 0 1.25rem; }
-.nor-description strong { font-weight: 600; }
+.nor-cursor { position: fixed; z-index: 6000; display: inline-flex; align-items: center; gap: .2rem; pointer-events: none; opacity: 0; transform: translate(18px,-50%); transition: opacity .25s ease; white-space: nowrap; }
+.nor-cursor.is-active { opacity: 1; }
+.nor-cursor .work-pointless__cursor-arrow { color: #fff; font: 1rem/1 "Crimson Text", Georgia, serif; }
+.nor-cursor .work-pointless__cursor-wave { display: inline-flex; align-items: center; color: #ffffffd2; text-shadow: 0 0 3px #fff; font: italic 1rem/3 "Crimson Text", Georgia, serif; }
+.nor-cursor .work-pointless__cursor-wave span { display: inline-block; animation: nor-cursor-wave 1.15s ease-in-out infinite; animation-delay: calc(var(--letter-index) * 50ms); }
+@keyframes nor-cursor-wave { 50% { transform: translateY(-2px); } }
 @media (max-width: 720px) {
   .nor-tags { gap: .3rem .6rem; }
   .nor-tags button { font-size: 11px; }
   .nor-description { margin-top: 2rem; }
 }
+@media (hover: none) { .nor-zone { cursor: pointer; } .nor-cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .nor-tags button, .nor-numbers button { transition: none; }
+  .nor-cursor .work-pointless__cursor-wave span { animation: none; }
 }
