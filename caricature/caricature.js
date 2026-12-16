@@ -16,36 +16,32 @@ const serviceImage = (file, alt) => ({ src: `../work/content/${file}`, alt });
 const services = [
   {
     title: 'Caricatura vettoriale singola',
-    initialImage: serviceImage('caricatura1-decomposta.png', 'Caricatura vettoriale scomposta'),
     image: serviceImage('caricatura1.png', 'Caricatura vettoriale di una persona'),
     details: ['Persona in versione cartoon', 'Vestiario preferenziale', 'Tre oggetti specifici da inserire', 'Alta definizione per la stampa', 'Dimensioni preferenziali e personalizzate', 'A colori o in bianco e nero'],
     time: '3 giorni lavorativi', priority: '2 giorni lavorativi',
   },
   {
     title: 'Caricatura vettoriale di coppia o più soggetti',
-    initialImage: serviceImage('caricatura2-decomposta.png', 'Caricatura vettoriale di coppia scomposta'),
     image: serviceImage('caricatura2.png', 'Caricatura vettoriale di coppia'),
     details: ['Una o più persone in versione cartoon', 'Vestiario preferenziale', 'Più di tre oggetti specifici da inserire', 'Alta definizione per la stampa', 'Dimensioni preferenziali e personalizzate', 'A colori o in bianco e nero'],
     time: '5 giorni lavorativi', priority: '3 giorni lavorativi',
   },
   {
     title: 'Caricatura disegnata a mano',
-    initialImage: serviceImage('caricatura3.png', 'Caricatura disegnata a mano'),
     image: serviceImage('caricatura8.png', 'Caricatura disegnata a mano completa'),
     details: ['Una o più persone in versione cartoon', 'Vestiario preferenziale', 'Tre o quattro oggetti specifici da inserire', 'Foglio in formato A3', 'A linea o con sfumature', 'In bianco e nero'],
     time: '2 giorni lavorativi', priority: '1 giorno lavorativo',
   },
 ];
 
-function ServiceFront({ initialImage, image, revealed }) {
+function ServiceFront({ image, revealed }) {
   return h('div', { className: `service__front${revealed ? ' is-revealed' : ''}` },
-    h('img', { className: 'service__front-start', src: initialImage.src, alt: initialImage.alt, loading: 'lazy' }),
-    h('img', { className: 'service__front-final', src: image.src, alt: '', 'aria-hidden': true, loading: 'eager' })
+    h('img', { className: 'service__front-final', src: image.src, alt: image.alt, loading: 'eager' })
   );
 }
 
 function ServiceCard({ service, index }) {
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(true);
   const firstTouch = useRef(null);
   const suppressClick = useRef(false);
 
@@ -93,7 +89,7 @@ function ServiceCard({ service, index }) {
     },
   },
     h(FlipCard, {
-      front: h(ServiceFront, { initialImage: service.initialImage, image: service.image, revealed }),
+      front: h(ServiceFront, { image: service.image, revealed }),
       back: h('div', { className: 'service__back' },
         h('h3', null, service.title),
         h('ul', null, service.details.map(detail => h('li', { key: detail }, detail))),
