@@ -32,18 +32,21 @@
         </div>
         <label class="field-label" for="captionInput">Enter caption</label>
         <textarea id="captionInput" rows="3" placeholder="Enter caption">Ragazze-pesce club, 2026 | [[©hiara]]</textarea>
+        <p class="field-tip">Use <code>[[text]]</code> to create blue text.</p>
+        <div class="width-control"><label class="field-label" for="widthSlider">Frame width</label><span><output id="widthValue">360</output> px</span></div>
+        <input id="widthSlider" type="range" min="200" max="650" value="360">
       </div>
 
       <div class="color-grid">
         <div class="color-control" data-color="background">
           <label for="backgroundHex">Background</label>
-          <div class="color-control__line"><input id="backgroundColor" type="color" value="#f7f8fa" aria-label="Background color"><input id="backgroundHex" class="hex-input" type="text" value="#F7F8FA" maxlength="7" spellcheck="false" aria-label="Background hex color"></div>
+          <div class="color-control__line"><input id="backgroundColor" type="color" value="#f8f9fa" aria-label="Background color"><input id="backgroundHex" class="hex-input" type="text" value="#F8F9FA" maxlength="7" spellcheck="false" aria-label="Background hex color"></div>
           <label class="hue-label" for="backgroundHue">Hue <span id="backgroundHueValue">0°</span></label>
           <input id="backgroundHue" type="range" min="0" max="360" value="0" aria-label="Background hue">
         </div>
         <div class="color-control" data-color="text">
           <label for="textHex">Text</label>
-          <div class="color-control__line"><input id="textColor" type="color" value="#202124" aria-label="Text color"><input id="textHex" class="hex-input" type="text" value="#202124" maxlength="7" spellcheck="false" aria-label="Text hex color"></div>
+          <div class="color-control__line"><input id="textColor" type="color" value="#202122" aria-label="Text color"><input id="textHex" class="hex-input" type="text" value="#202122" maxlength="7" spellcheck="false" aria-label="Text hex color"></div>
           <label class="hue-label" for="textHue">Hue <span id="textHueValue">0°</span></label>
           <input id="textHue" type="range" min="0" max="360" value="0" aria-label="Text hue">
         </div>
@@ -54,10 +57,12 @@
 
     <section class="preview-side" aria-labelledby="previewTitle">
       <div class="preview-top"><h2 id="previewTitle">Live preview</h2><span>[ output / 01 ]</span></div>
-      <figure id="artboard" class="wiki-card">
-        <div class="wiki-card__image"><img id="previewImage" src="./tools/wikimedia-maker.png" alt="Sample artwork"></div>
-        <figcaption id="previewCaption"></figcaption>
-      </figure>
+      <div class="preview-area">
+        <figure id="artboard" class="wiki-card">
+          <div class="image-border"><img id="previewImage" src="./tools/wikimedia-example.png" alt="Sample artwork"></div>
+          <figcaption class="caption-row"><span id="previewCaption" class="caption"></span><span class="expand-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="8" width="11" height="8" stroke="currentColor"/><rect x="8" y="3" width="10" height="9" fill="var(--board-bg)" stroke="currentColor"/></svg></span></figcaption>
+        </figure>
+      </div>
       <p class="preview-note">The downloaded image contains only the artwork and caption.</p>
     </section>
   </main>

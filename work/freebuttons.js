@@ -10,6 +10,9 @@ const themeButton = document.querySelector('#toggleBtn');
 const infoButton = document.querySelector('#infoBtn');
 const helpOverlay = document.querySelector('#helpOverlay');
 const cursorPrompt = document.querySelector('#cursorPrompt');
+const customCursor = document.querySelector('#customCursor');
+const palmDecor = document.querySelector('#palmDecor');
+const palmToggle = document.querySelector('#palmToggle');
 const modeStatus = document.querySelector('#modeStatus');
 const generatedButtons = () => [...buttonCanvas.querySelectorAll('.generated-button:not(#duckBtn)')];
 
@@ -36,11 +39,29 @@ let generationTimer = 0;
 let lastSpawnAt = -Infinity;
 let lastRandom = null;
 let mainClickCount = 0;
-let firstPlayWithMe = false;
 let randomClickEnabled = false;
 let duckState = 0;
 let activeEditor = null;
 const draggedButtons = new WeakSet();
+let promptTimer = 0;
+const promptLetters = cursorPrompt.textContent;
+cursorPrompt.replaceChildren(...[...promptLetters].map((letter, index) => {
+  const span = document.createElement('span');
+  span.textContent = letter === ' ' ? '\u00a0' : letter;
+  span.style.setProperty('--index', index);
+  return span;
+}));
+function hidePrompt() {
+  clearTimeout(promptTimer);
+  cursorPrompt.hidden = true;
+}
+function showPrompt(x, y) {
+  hidePrompt();
+  cursorPrompt.style.left = `${x}px`;
+  cursorPrompt.style.top = `${y}px`;
+  cursorPrompt.hidden = false;
+  promptTimer = setTimeout(hidePrompt, 3400);
+}
 
 function updateMode(nextMode) {
   mode = nextMode;
@@ -176,10 +197,7 @@ buttonCanvas.addEventListener('click', event => {
   const button = event.target.closest('.generated-button');
   if (!button) return;
   if (draggedButtons.has(button)) return;
-  if (!cursorPrompt.hidden) {
-    cursorPrompt.hidden = true;
-    document.body.classList.remove('prompt-active');
-  }
+  if (!cursorPrompt.hidden) hidePrompt();
   if (mode === 'edit') { editGeneratedButton(button); return; }
   if (button.id === 'duckBtn') { handleDuckClick(button); return; }
   if (randomClickEnabled && Math.random() < .2) randomizeButtons();
@@ -191,18 +209,25 @@ mainButton.addEventListener('click', event => {
   lastRandom = null;
   generatedButtons().forEach(button => { button.textContent = message; });
   randomClickEnabled = true;
-  if (!firstPlayWithMe) {
-    firstPlayWithMe = true;
-    cursorPrompt.hidden = false;
-    document.body.classList.add('prompt-active');
+  showPrompt(event.clientX, event.clientY);
+});
+document.addEventListener('pointermove', event => {
+  if (matchMedia('(pointer: fine)').matches && event.pointerType !== 'touch') {
+    document.body.classList.add('has-custom-cursor');
+    customCursor.style.left = `${event.clientX}px`;
+    customCursor.style.top = `${event.clientY}px`;
+  }
+  if (!cursorPrompt.hidden) {
     cursorPrompt.style.left = `${event.clientX}px`;
     cursorPrompt.style.top = `${event.clientY}px`;
   }
 });
-document.addEventListener('pointermove', event => {
-  if (cursorPrompt.hidden) return;
-  cursorPrompt.style.left = `${event.clientX}px`;
-  cursorPrompt.style.top = `${event.clientY}px`;
+document.documentElement.addEventListener('pointerleave', () => document.body.classList.remove('has-custom-cursor'));
+palmToggle.addEventListener('click', () => {
+  const visible = palmDecor.hidden;
+  palmDecor.hidden = !visible;
+  palmToggle.setAttribute('aria-pressed', String(visible));
+  palmToggle.setAttribute('aria-label', visible ? 'Nascondi le palme ASCII' : 'Mostra le palme ASCII');
 });
 playButton.addEventListener('click', () => updateMode('playing'));
 stopButton.addEventListener('click', () => updateMode('paused'));
