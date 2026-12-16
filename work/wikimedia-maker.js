@@ -81,12 +81,6 @@ imageUpload.addEventListener('change', () => {
 invertInput.addEventListener('change', () => {
   artboard.style.setProperty('--preview-filter', invertInput.checked ? 'invert(1)' : 'none');
 });
-document.querySelector('#themeToggle').addEventListener('click', event => {
-  const dark = document.body.classList.toggle('theme-dark');
-  event.currentTarget.textContent = dark ? '☀ / light' : '☾ / dark';
-  event.currentTarget.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#14151b' : '#f5f5f7';
-});
 document.querySelector('#resetButton').addEventListener('click', () => {
   if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
   uploadedImageUrl = null;

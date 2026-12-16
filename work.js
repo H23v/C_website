@@ -196,13 +196,15 @@ document.addEventListener('click', event => {
   const archiveChanges = (filter === 'freelance') !== document.body.classList.contains('is-freelance');
   clearTimeout(archiveSwitchTimer);
   if (archiveChanges && !workReducedMotion.matches) {
-    document.body.classList.add('is-switching-archive');
+    document.body.classList.add('is-archive-exiting');
     archiveSwitchTimer = setTimeout(() => {
+      document.body.classList.add('is-archive-entering');
       applyWorkFilter(filter, true);
-      document.body.classList.remove('is-switching-archive');
-    }, 280);
+      document.body.classList.remove('is-archive-exiting');
+      requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('is-archive-entering')));
+    }, 500);
   } else {
-    document.body.classList.remove('is-switching-archive');
+    document.body.classList.remove('is-archive-exiting', 'is-archive-entering');
     applyWorkFilter(filter);
   }
 });
