@@ -4,18 +4,18 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { drawSketchRing } from './sketch-ring.js';
 
-// Open the homepage with ?tune=1 to adjust these values and copy the result.
+const isInfoModel = document.body.classList.contains('bio-page');
+// Open the homepage with ?tune=1 to adjust its bouquet values and copy the result.
 const MODEL_DEFAULTS = Object.freeze({
   scale: 1,
   x: 0,
   y: 0,
   z: 0,
-  rotationX: 12,
-  rotationY: 126,
+  rotationX: isInfoModel ? -8 : 12,
+  rotationY: isInfoModel ? -28 : 126,
   rotationZ: 0,
   thickness: 0.46,
 });
-const isInfoModel = document.body.classList.contains('bio-page');
 const tuning = !isInfoModel && new URLSearchParams(window.location.search).has('tune');
 const modelSettings = { ...MODEL_DEFAULTS };
 if (tuning) {
@@ -132,7 +132,7 @@ async function init() {
     uExtent: { value: new THREE.Vector2(6.6, 6.6) },
     uTintStrength: { value: 0 },
     uTintColor: { value: new THREE.Color('#f08bb9') },
-    uStaticAlpha: { value: 0.16 },
+    uStaticAlpha: { value: isInfoModel ? 0.34 : 0.16 },
   };
 
   const header = `
@@ -189,13 +189,13 @@ async function init() {
 
   const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');
   const loader = new GLTFLoader(); loader.setDRACOLoader(draco); loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync('./assets/mybouquetforyou.glb?uv=3', event => {
+  const gltf = await loader.loadAsync(isInfoModel ? './assets/me.glb' : './assets/mybouquetforyou.glb?uv=3', event => {
     if (event.lengthComputable && event.total > 0) {
       transferPercent = Math.max(transferPercent, Math.min(94, event.loaded / event.total * 94));
     }
   });
   const root = new THREE.Group(); root.add(gltf.scene); scene.add(root);
-  root.rotation.set(THREE.MathUtils.degToRad(12), THREE.MathUtils.degToRad(126), 0, 'XYZ');
+  root.rotation.set(THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationX), THREE.MathUtils.degToRad(MODEL_DEFAULTS.rotationY), 0, 'XYZ');
   root.updateMatrixWorld(true);
 
   let bounds = new THREE.Box3().setFromObject(root);
@@ -399,8 +399,8 @@ async function init() {
     ctx.fillRect(0, 0, 256, 256);
 
     const hoverTarget = hovering || phantomActive ? 1 : 0;
-    hoverStrength += (hoverTarget - hoverStrength) * (1 - Math.exp(-delta * (hoverTarget ? 2.5 : 0.8)));
-    uniforms.uTintStrength.value += (hoverStrength * 0.92 - uniforms.uTintStrength.value) * (1 - Math.exp(-delta * 1.3));
+    hoverStrength += (hoverTarget - hoverStrength) * (1 - Math.exp(-delta * (hoverTarget ? (isInfoModel ? 2.5 : 3.1) : 0.8)));
+    uniforms.uTintStrength.value += (hoverStrength * 0.92 - uniforms.uTintStrength.value) * (1 - Math.exp(-delta * (!isInfoModel && hoverTarget ? 1.75 : 1.3)));
 
     if (pointer) {
       const distance = lastPointer ? Math.hypot(pointer.x - lastPointer.x, pointer.y - lastPointer.y) : 0;

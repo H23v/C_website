@@ -1,10 +1,10 @@
 [data-caricature-folder][hidden] { display: none !important; }
 
 .caricature-folder {
-  --folder-width: 244px;
+  --folder-width: 218px;
   position: relative;
-  width: min(100%, 580px);
-  height: 365px;
+  width: min(100%, 520px);
+  height: 330px;
   margin-inline: auto;
   perspective: 700px;
   isolation: isolate;
@@ -25,7 +25,7 @@
 .caricature-folder__back {
   z-index: 1;
   bottom: 28px;
-  height: 190px;
+  height: 172px;
   transform: translateX(-50%);
   border-radius: 12px;
 }
@@ -50,8 +50,8 @@
   left: 50%;
   bottom: 67px;
   z-index: 2;
-  width: 124px;
-  height: 164px;
+  width: 112px;
+  height: 148px;
   padding: 5px;
   border: 0;
   border-radius: 7px;
@@ -68,14 +68,14 @@
 
 .caricature-folder:not(.is-open) .caricature-folder__card { pointer-events: none; }
 .caricature-folder__card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.caricature-folder__card--1 { --rest-angle: -7deg; --spread-x: -138px; --spread-y: -18px; --spread-angle: -14deg; }
+.caricature-folder__card--1 { --rest-angle: -7deg; --spread-x: -120px; --spread-y: -18px; --spread-angle: -14deg; }
 .caricature-folder__card--2 { --rest-angle: 3deg; --spread-x: 0px; --spread-y: -62px; --spread-angle: 0deg; }
-.caricature-folder__card--3 { --rest-angle: 8deg; --spread-x: 138px; --spread-y: -18px; --spread-angle: 14deg; }
+.caricature-folder__card--3 { --rest-angle: 8deg; --spread-x: 120px; --spread-y: -18px; --spread-angle: 14deg; }
 
 .caricature-folder__front {
   z-index: 3;
   bottom: 28px;
-  height: 157px;
+  height: 140px;
   padding: 0;
   transform: translateX(-50%) rotateX(0);
   transform-origin: center top;
@@ -94,7 +94,7 @@
 
 .caricature-folder.is-open .caricature-folder__card {
   z-index: 4;
-  bottom: 145px;
+  bottom: 129px;
   transform: translate(calc(-50% + var(--spread-x) + var(--drag-x, 0px)), calc(var(--spread-y) + var(--drag-y, 0px))) rotate(var(--spread-angle));
 }
 

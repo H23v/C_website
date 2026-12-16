@@ -30,11 +30,10 @@
     <a href="./index.html"><span class="nav-label">(Index)</span></a>
     <a href="./bio.html"><span class="nav-label">Info</span></a>
     <a href="./work.html" aria-current="page"><span class="nav-label">Explore</span></a>
-    <button class="persistent-freelance-toggle" type="button" data-filter="freelance" aria-pressed="false"><span class="nav-label">Freelance</span></button>
+    <button class="persistent-freelance-toggle" type="button" data-filter="freelance" aria-pressed="false"><span class="nav-label">Design↗</span></button>
   </nav>
   <header class="bio-heading">
-    <h1>Selected Works</h1>
-    <p>Artistic &amp; professional</p>
+    <h1>Selected Work</h1>
   </header>
   <div class="work-filters" role="group" aria-label="Filtra le opere per disciplina" hidden>
     <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -43,13 +42,29 @@
     <button type="button" data-filter="animation" aria-pressed="false">Animation</button>
     <button type="button" data-filter="vr" aria-pressed="false">VR</button>
   </div>
+  <button class="design-return" type="button" data-filter="all" aria-pressed="false" hidden>My Work ↩</button>
   <main class="work-layout">
     <div class="work-branch" aria-hidden="true"></div>
     <section class="work-section" aria-labelledby="work-selected">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2 id="work-selected">(Selected)</h2>
-      <h2 class="work-freelance-title"><a href="./caricature/">(Caricature)</a></h2>
-      <div class="work-freelance-folder" data-caricature-folder hidden></div>
+      <div class="design-gallery" hidden>
+        <div class="design-item design-item--caricature">
+          <span class="design-item__arrow" aria-hidden="true">I<br>v</span>
+          <h2 class="work-freelance-title">(Caricature)</h2>
+          <div class="work-freelance-folder" data-caricature-folder hidden></div>
+        </div>
+        <div class="design-item design-item--graphic">
+          <span class="design-item__arrow" aria-hidden="true">I<br>v</span>
+          <h2 class="design-item__title">(Graphic Design)</h2>
+          <div class="design-placeholder-folder design-placeholder-folder--graphic" aria-hidden="true"><span class="design-placeholder-folder__back"></span><span class="design-placeholder-folder__front"></span></div>
+        </div>
+        <div class="design-item design-item--tools">
+          <span class="design-item__arrow" aria-hidden="true">I<br>v</span>
+          <h2 class="design-item__title">(Digital Tools)</h2>
+          <div class="design-placeholder-folder design-placeholder-folder--tools" aria-hidden="true"><span class="design-placeholder-folder__back"></span><span class="design-placeholder-folder__front"></span></div>
+        </div>
+      </div>
       <div class="bio-column work-column" tabindex="0" role="region" aria-labelledby="work-selected">
         <article class="work-card" data-media="graphics vr">
           <span class="work-date">in progress</span>

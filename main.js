@@ -32,6 +32,32 @@ function splitLineToChars(element) {
 }
 contactLines.forEach(splitLineToChars);
 
+function positionContactLines() {
+  const line = name => contactPanel.querySelector(`.contact-line--${name}`);
+  const artist = line('artist');
+  const designer = line('designer');
+  const year = line('year');
+  const vr = line('vr');
+  const hack = line('hack');
+  const hackPartner = line('hack-partner');
+  const email = line('email');
+  const instagram = line('instagram');
+  const linkedin = line('linkedin');
+  const github = line('github');
+  const gap = 4;
+  designer.style.left = `${artist.offsetLeft + artist.offsetWidth + gap}px`;
+  year.style.left = `${designer.offsetLeft + designer.offsetWidth + gap}px`;
+  vr.style.left = year.style.left;
+  hack.style.left = `${Math.max(year.offsetLeft + year.offsetWidth, vr.offsetLeft + vr.offsetWidth) + gap}px`;
+  hackPartner.style.left = hack.style.left;
+  email.style.left = `${Math.round(contactPanel.clientWidth * .44)}px`;
+  instagram.style.left = `${email.offsetLeft - instagram.offsetWidth - gap}px`;
+  linkedin.style.left = `${instagram.offsetLeft - linkedin.offsetWidth - gap}px`;
+  github.style.left = `${linkedin.offsetLeft - github.offsetWidth - gap}px`;
+}
+document.fonts.ready.then(positionContactLines);
+window.addEventListener('resize', positionContactLines);
+
 function setCardOpen(open) {
   card.hidden = !open;
   toggle.setAttribute('aria-expanded', String(open));
@@ -55,6 +81,7 @@ function setContactOpen(open) {
       line.dataset.text = old;
       splitLineToChars(line);
     });
+    positionContactLines();
     void contactPanel.offsetWidth;
     contactPanel.classList.add('is-visible');
     contactPanel.setAttribute('aria-hidden', 'false');

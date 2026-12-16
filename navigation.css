@@ -70,11 +70,11 @@
 .persistent-nav {
   position: fixed; top: 18px; left: 14px; right: 14px; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
-  color: #5f4f58; font: 14px/1 "Times New Roman", Times, serif; isolation: isolate;
+  color: #5f4f58; font: 12px/1 "Times New Roman", Times, serif; isolation: isolate;
 }
 .persistent-nav::before {
-  content: ""; position: absolute; inset: -18px -14px -28px; z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255,211,255,.92), rgba(255,211,255,.88) 45%, transparent);
+  content: ""; position: absolute; inset: -18px -14px -44px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,211,255,.7), rgba(255,211,255,.43) 36%, rgba(255,211,255,.16) 68%, transparent);
 }
 .persistent-nav :is(a, button) {
   padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
@@ -91,5 +91,5 @@
 .persistent-nav [data-filter="freelance"][aria-pressed="true"] { font-style: italic; }
 @media (max-width: 640px) {
   .has-persistent-nav { padding-top: 62px; }
-  .persistent-nav { top: 14px; left: 6px; right: 6px; font-size: 12px; }
+  .persistent-nav { top: 14px; left: 6px; right: 6px; font-size: 10px; }
 }

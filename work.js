@@ -6,6 +6,9 @@ const updateColumnFades = [];
 const resetColumnScroll = [];
 const workReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const freelanceFolder = document.querySelector('.work-freelance-folder');
+const designGallery = document.querySelector('.design-gallery');
+const designReturn = document.querySelector('.design-return');
+const workHeading = document.querySelector('.work-index .bio-heading h1');
 
 for (const column of workColumns) {
   function updateFade() {
@@ -71,7 +74,11 @@ document.addEventListener('click', event => {
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);
+  workHeading.textContent = isFreelance ? 'Design Archive' : 'Selected Work';
   freelanceFolder.hidden = !isFreelance;
+  designGallery.hidden = !isFreelance;
+  workFilters.hidden = isFreelance;
+  designReturn.hidden = !isFreelance;
   freelanceFolder.classList.remove('work-filter-reveal');
   for (const control of filterButtons) {
     control.setAttribute('aria-pressed', String(control.dataset.filter === filter));
