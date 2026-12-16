@@ -1,221 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buttons_Oasis | /*Chiara_Bertasini</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            background-color: white;
-            color: black;
-            overflow: hidden;
-        }
-        button {
-            position: absolute;
-            opacity: 1;
-            cursor: pointer;
-        }
-        /* Posizionamento input e mainBtn */
-        #inputTesto {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            z-index: 1000;
-        }
-        #mainBtn {
-            top: 10px;
-            left: 200px;
-            z-index: 1000;
-            background-color: rgb(252, 215, 243);
-            border-radius: 3px;
-            border: 1px solid #333;
-        }
-        #toggleBtn {
-            top: 10px;
-            right: 10px;
-            z-index: 1000;
-        }
-        /* Stili per duckBtn centrato */
-        #duckBtn {
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1000;
-        }
-    </style>
-  <link rel="stylesheet" href="./detail.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buttons_Oasis | /*Chiara_Bertasini</title>
   <link rel="stylesheet" href="../e-ink.css">
+  <link rel="stylesheet" href="./freebuttons.css">
   <script src="../background-symbols.js" defer></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="©_WebSite" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <script src="./freebuttons.js" defer></script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
 </head>
-<body class="work-detail-page">
+<body class="freebuttons-page">
   <div class="eink-background" aria-hidden="true"></div>
-  <a class="detail-back" href="../work.html" aria-label="(Work)"><span aria-hidden="true" style="--letter:0">(</span><span aria-hidden="true" style="--letter:1">W</span><span aria-hidden="true" style="--letter:2">o</span><span aria-hidden="true" style="--letter:3">r</span><span aria-hidden="true" style="--letter:4">k</span><span aria-hidden="true" style="--letter:5">)</span></a>
-    <input type="text" id="inputTesto" placeholder="type here">
-    <button id="mainBtn"> ⋆｡˚ insert word ˚｡⋆</button>
-    <button id="toggleBtn">☾⋆⁺₊✧</button>
+  <main id="buttonCanvas" aria-label="Area dei bottoni"></main>
 
-    <script>
-        // Lista di 10 possibili messaggi per il cambio casuale
-        const randomMessages = [
-            "ദ്ദ☕（• ˕ •マ", "ก็็็็็็็็็็็็็็็็็็", "🕯", "relax ☕︎", 
-            "You have entered a cyber oasis, inhabited only by wandering buttons. No guardians needed, no spies anywhere: here nothing can threaten your freedom or take your digital existence.",
-            "Oh look! a duck", "⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖", "𖠋", "bla bla bla", "⊹₊⋆"
-        ];
+  <div id="toolUi">
+    <div class="freebuttons-top">
+      <textarea id="inputTesto" placeholder="type here" aria-label="Testo dei bottoni" rows="1"></textarea>
+      <button id="mainBtn" type="button">⋆｡˚ play with me ˚｡⋆</button>
+    </div>
+    <div class="freebuttons-top-right">
+      <button id="infoBtn" type="button" aria-label="Come funziona FreeButtons">ⓘ</button>
+      <button id="toggleBtn" type="button" aria-label="Passa al tema scuro">☾⋆⁺₊✧</button>
+    </div>
 
-        // Mappatura dei testi personalizzati per i nuovi bottoni
-        const mapping = {
-            "ദ്ദ☕（• ˕ •マ": "©",
-            "ก็็็็็็็็็็็็็็็็็็": "ก็็็็็็็็็็็็็็็็็็",
-            "🕯": ["🕯","⋆.˚"],
-            "relax ☕︎": ["☕︎","₊˚♬˚.","༄"],
-            "You have entered a cyber oasis, inhabited only by wandering buttons. No guardians needed, no spies anywhere: here nothing can threaten your freedom or take your digital existence.": "✦",
-            "Oh look! a duck": "♡",
-            "⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖": ["💣","𓊝","🦈"],
-            "𖠋": "𖠋",
-            "bla bla bla": "💬",
-            "⊹₊⋆": ["⋆","⋆˚☆˖°⋆｡° ✮˖ ࣪ ⊹⋆.˚"]
-        };
+    <section class="freebuttons-dashboard" aria-label="Comandi FreeButtons">
+      <span class="freebuttons-dashboard__title">[ BUTTONS_OASIS ]</span>
+      <div class="freebuttons-dashboard__buttons">
+        <button id="playBtn" type="button" aria-pressed="true" aria-label="Avvia la generazione">▷</button>
+        <button id="stopBtn" type="button" aria-pressed="false" aria-label="Ferma la generazione">||</button>
+        <button id="editBtn" type="button" aria-pressed="false" aria-label="Modifica il testo dei bottoni">✐ᝰ.ᐟ</button>
+        <button id="screenshotBtn" type="button" aria-label="Scarica un PNG senza comandi">[¯◉°]</button>
+        <button id="refreshBtn" type="button" aria-label="Ricarica la pagina">⭮</button>
+      </div>
+      <span id="modeStatus" class="freebuttons-dashboard__status" role="status">[ auto : on ]</span>
+    </section>
 
-        let lastRandom = null;
-        let duckState = 0;
+    <button id="backgroundPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="backgroundPalette" aria-label="Colori RGB dello sfondo">🏻</button>
+    <button id="buttonPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="buttonPalette" aria-label="Colori RGB dei bottoni">🏿</button>
 
-        // Funzione per gestione click del duckBtn
-        function handleDuckClick() {
-            const duckBtn = document.getElementById('duckBtn');
-            if (!duckBtn) return;
-            if (duckState === 0) {
-                duckState = 1;
-                duckBtn.textContent = '𓅷';
-                document.querySelectorAll('button:not(#mainBtn):not(#toggleBtn):not(#duckBtn)').forEach(btn => {
-                    if (btn.textContent === 'Oh look! a duck') btn.textContent = '( ˶°ㅁ°) !!';
-                });
-            } else if (duckState === 1) {
-                duckState = 2;
-                duckBtn.textContent = '˗ˏˋ𓅭ˎˊ˗';
-                document.querySelectorAll('button:not(#mainBtn):not(#toggleBtn):not(#duckBtn)').forEach(btn => {
-                    if (btn.textContent === '( ˶°ㅁ°) !!') btn.textContent = 'Oh look! a duck';
-                });
-            } else {
-                duckBtn.textContent = duckBtn.textContent === '˗ˏˋ𓅭ˎˊ˗' ? '˗ˏˋ 𓅰ˎˊ˗' : '˗ˏˋ𓅭ˎˊ˗';
-            }
-        }
+    <section id="backgroundPalette" class="palette-panel" aria-label="Colori dello sfondo" hidden>
+      <header><span>[ BACKGROUND / RGB ]</span><output>#FFFFFF</output></header>
+      <label>R <input type="range" min="0" max="255" value="255" aria-label="Rosso sfondo"><span class="channel-value">255</span></label>
+      <label>G <input type="range" min="0" max="255" value="255" aria-label="Verde sfondo"><span class="channel-value">255</span></label>
+      <label>B <input type="range" min="0" max="255" value="255" aria-label="Blu sfondo"><span class="channel-value">255</span></label>
+    </section>
+    <section id="buttonPalette" class="palette-panel" aria-label="Colori dei bottoni" hidden>
+      <header><span>[ BUTTONS / RGB ]</span><output>#EFEFEF</output></header>
+      <label>R <input type="range" min="0" max="255" value="239" aria-label="Rosso bottoni"><span class="channel-value">239</span></label>
+      <label>G <input type="range" min="0" max="255" value="239" aria-label="Verde bottoni"><span class="channel-value">239</span></label>
+      <label>B <input type="range" min="0" max="255" value="239" aria-label="Blu bottoni"><span class="channel-value">239</span></label>
+    </section>
+    <span id="cursorPrompt" hidden>push the bottun</span>
+  </div>
 
-        // Handle random click 20% di probabilità
-        function handleRandomClick(e) {
-            e.stopPropagation();
-            if (Math.random() < 0.2) {
-                const msg = randomMessages[Math.floor(Math.random() * randomMessages.length)];
-                lastRandom = msg;
-
-                // Se il duckBtn esiste e il nuovo msg non è 'Oh look! a duck', rimuovi il duckBtn
-                const existingDuck = document.getElementById('duckBtn');
-                if (existingDuck && msg !== 'Oh look! a duck') {
-                    existingDuck.remove();
-                    duckState = 0;
-                }
-
-                // Aggiorna testo bottoni esistenti
-                document.querySelectorAll('button:not(#mainBtn):not(#toggleBtn):not(#duckBtn)').forEach(btn => btn.textContent = msg);
-
-                // Creazione duckBtn se necessario
-                if (msg === 'Oh look! a duck' && !document.getElementById('duckBtn')) {
-                    const duckBtn = document.createElement('button');
-                    duckBtn.id = 'duckBtn';
-                    duckBtn.textContent = '🥚';
-                    document.body.appendChild(duckBtn);
-                    duckBtn.addEventListener('click', handleDuckClick);
-                }
-            }
-        }
-
-        // Crea nuovo bottone su mouseover
-        function mostraBottone() {
-            const nuovoBottone = document.createElement('button');
-            const inputVal = document.getElementById('inputTesto').value.trim();
-            let text;
-            if (inputVal) {
-                text = inputVal;
-            } else if (lastRandom != null && mapping.hasOwnProperty(lastRandom)) {
-                const mapVal = mapping[lastRandom];
-                if (Array.isArray(mapVal)) text = mapVal[Math.floor(Math.random() * mapVal.length)];
-                else text = mapVal;
-            } else {
-                text = '𝓯𝓻𝓮𝓮 button';
-            }
-            nuovoBottone.textContent = text;
-            nuovoBottone.style.position = 'absolute';
-            const W = window.innerWidth;
-            const H = window.innerHeight;
-            nuovoBottone.style.left = Math.floor(Math.random() * (W - 100)) + 'px';
-            nuovoBottone.style.top = Math.floor(Math.random() * (H - 30)) + 'px';
-            document.body.appendChild(nuovoBottone);
-            // Gestori
-            nuovoBottone.addEventListener('mouseover', mostraBottone);
-            nuovoBottone.addEventListener('click', handleRandomClick);
-
-            // Se bottone bomba, click esplosione
-            if (lastRandom === '⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖') {
-                nuovoBottone.addEventListener('click', function(ev) {
-                    ev.stopImmediatePropagation();
-                    nuovoBottone.textContent = '💥';
-                }, { capture: true, once: true });
-            }
-        }
-
-        // Applica testo da input
-        function applicaTesto() {
-            lastRandom = null;
-            const t = document.getElementById('inputTesto').value.trim() || "PLEAS DON'T TOUCH!";
-            document.querySelectorAll('button:not(#mainBtn):not(#toggleBtn):not(#duckBtn)').forEach(btn => btn.textContent = t);
-        }
-
-        // Creazione ricorsiva
-        function creaBottoneAutomaticamente() {
-            mostraBottone();
-            setTimeout(creaBottoneAutomaticamente, 5000);
-        }
-
-        // Toggle sfondo
-        function toggleBackground() {
-            const body = document.body;
-            const toggleBtn = document.getElementById('toggleBtn');
-            if (body.style.backgroundColor === 'black') {
-                body.style.backgroundColor = 'white';
-                body.style.color = 'black';
-                toggleBtn.textContent = '☾⋆⁺₊✧';
-            } else {
-                body.style.backgroundColor = 'black';
-                body.style.color = 'white';
-                toggleBtn.textContent = '☀︎.ೃ࿔*:･';
-            }
-        }
-
-        // Contatore mainBtn
-        let mainClickCount = 0;
-        const mainMessages = [
-            "Opss", "Sorry.. °◠°", "okay, stop now ⚠︎", "DO NOT TOUCH!", "ᶠᶸᶜᵏᵏᵧₒᵤ! I'm leaving", ""
-        ];
-        const mainBtn = document.getElementById('mainBtn');
-        mainBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            mainClickCount = Math.min(mainClickCount + 1, mainMessages.length);
-            const txt = mainMessages[mainClickCount - 1];
-            mainBtn.textContent = txt;
-            document.querySelectorAll('button:not(#mainBtn):not(#toggleBtn):not(#duckBtn)').forEach(btn => btn.textContent = txt);
-        });
-
-        // Event listeners
-        document.getElementById('toggleBtn').addEventListener('click', toggleBackground);
-        mainBtn.addEventListener('click', handleRandomClick);
-        creaBottoneAutomaticamente();
-    </script>
+  <div id="helpOverlay">
+    <div class="freebuttons-parchment" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button id="closeHelp" class="help-close" type="button" aria-label="Chiudi le istruzioni">X</button>
+      <h1 id="helpTitle">[ BUTTONS_OASIS / how to play ]</h1>
+      <p>Un piccolo tool per comporre pattern di bottoni vecchio stile. Lascia che si moltiplichino, poi fermali e crea la tua grafica.</p>
+      <ul>
+        <li><b>▷</b> genera nuovi bottoni · <b>||</b> ferma tutto e trascina i bottoni.</li>
+        <li><b>✐ᝰ.ᐟ</b> ferma la generazione; clicca un bottone per cambiare il suo testo. Invio salva, Shift+Invio va a capo.</li>
+        <li><b>type here</b> + <b>play with me</b> applica la tua parola a tutti i bottoni. La casella si può allargare trascinandone l'angolo.</li>
+        <li>Alla prima pressione di <b>play with me</b>, premi un bottone per avviare le sue sorprese casuali.</li>
+        <li><b>🏻 / 🏿</b> aprono i colori RGB di sfondo e bottoni; <b>☾</b> cambia tema.</li>
+        <li><b>[¯◉°]</b> salva il pattern in PNG senza comandi · <b>⭮</b> ricomincia.</li>
+      </ul>
+      <p class="help-end">└─ chiudi con [ X ] e gioca ─┘</p>
+    </div>
+  </div>
 </body>
 </html>
