@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#434343">
   <title>Selected Works | /*Chiara_Bertasini</title>
   <link rel="stylesheet" href="./bio.css">
   <link rel="stylesheet" href="./navigation.css">
@@ -22,9 +23,15 @@
   <meta name="apple-mobile-web-app-title" content="©_WebSite" />
   <link rel="manifest" href="/site.webmanifest" />
 </head>
-<body class="work-index">
+<body class="work-index has-persistent-nav">
   <div class="eink-background" aria-hidden="true"></div>
   <div class="page-fade" aria-hidden="true"></div>
+  <nav class="persistent-nav" aria-label="Sezioni">
+    <a href="./index.html"><span class="nav-label">(Index)</span></a>
+    <a href="./bio.html"><span class="nav-label">Info</span></a>
+    <a href="./work.html" aria-current="page"><span class="nav-label">Explore</span></a>
+    <button class="persistent-freelance-toggle" type="button" data-filter="freelance" aria-pressed="false"><span class="nav-label">Freelance</span></button>
+  </nav>
   <header class="bio-heading">
     <h1>Selected Works</h1>
     <p>Artistic &amp; professional</p>
@@ -35,7 +42,6 @@
     <button type="button" data-filter="graphics" aria-pressed="false">Graphics</button>
     <button type="button" data-filter="animation" aria-pressed="false">Animation</button>
     <button type="button" data-filter="vr" aria-pressed="false">VR</button>
-    <button type="button" data-filter="freelance" aria-pressed="false" class="work-filter-freelance">Freelance</button>
   </div>
   <main class="work-layout">
     <div class="work-branch" aria-hidden="true"></div>

@@ -29,8 +29,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--pc-image-width, min(calc(100vw - 48px), 50svh, 440px));
-  height: var(--pc-image-height, min(calc(100vw - 48px), 50svh, 440px));
+  width: var(--pc-image-width, min(calc(100vw - 48px), 65svh, 460px));
+  height: var(--pc-image-height, min(calc(100vw - 48px), 65svh, 460px));
   object-fit: contain;
   clip-path: inset(2px round 8px);
   transform: translate(-50%, -50%);
@@ -69,8 +69,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--pc-image-width, min(calc(100vw - 48px), 50svh, 440px));
-  height: var(--pc-image-height, min(calc(100vw - 48px), 50svh, 440px));
+  width: var(--pc-image-width, min(calc(100vw - 48px), 65svh, 460px));
+  height: var(--pc-image-height, min(calc(100vw - 48px), 65svh, 460px));
   transform: translate(-50%, -50%);
   pointer-events: none;
   container-type: inline-size;
@@ -82,7 +82,7 @@
   inset: 0;
   z-index: -1;
   border-radius: 8px;
-  box-shadow: 0 8px 26px 4px rgba(206, 117, 189, .12);
+  box-shadow: 0 22px 42px 10px rgba(70, 43, 61, .22), 0 8px 26px 4px rgba(206, 117, 189, .16);
   pointer-events: none;
 }
 
@@ -114,12 +114,13 @@
   width: 85%;
   height: auto;
   min-height: 1.45em;
-  max-height: 42%;
+  max-height: 56%;
   overflow: auto;
+  scrollbar-width: none;
   background: transparent;
   color: #303030;
   font: 15px/1.45 Arial, sans-serif;
-  font-size: clamp(12px, 3cqw, 14px);
+  font-size: clamp(13px, 3.4cqw, 16px);
   white-space: pre-wrap;
   overflow-wrap: break-word;
   user-select: text;
@@ -128,6 +129,7 @@
 }
 
 .paper-letter-text:focus-visible { outline: none; }
+.paper-letter-text::-webkit-scrollbar { display: none; }
 
 .paper-letter-glyph {
   animation: paper-letter-appear .55s ease-out both;

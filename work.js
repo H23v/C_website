@@ -1,5 +1,5 @@
 const workFilters = document.querySelector('.work-filters');
-const filterButtons = [...workFilters.querySelectorAll('button[data-filter]')];
+const filterButtons = [...document.querySelectorAll('button[data-filter]')];
 const workColumns = [...document.querySelectorAll('.work-column')];
 const workStatus = document.querySelector('.work-status');
 const updateColumnFades = [];
@@ -65,9 +65,9 @@ for (const column of workColumns) {
   });
 }
 
-workFilters.addEventListener('click', event => {
+document.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
-  if (!button) return;
+  if (!button || !filterButtons.includes(button)) return;
   const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);

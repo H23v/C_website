@@ -41,6 +41,7 @@ document.addEventListener('click', async (event) => {
 window.addEventListener('pageshow', (event) => {
   if (!event.persisted || typeof displayFade.animate !== 'function') return;
 
+  displayFade.style.removeProperty('opacity');
   for (const animation of displayFade.getAnimations()) animation.cancel();
   exitFade = undefined;
   if (!reduceFadeMotion.matches) {
