@@ -19,8 +19,10 @@ for (let number = 3; number <= 49; number++) {
   image.style.setProperty('--decor-rotation', `${(index * 17) % 35 - 17}deg`);
   image.style.setProperty('--decor-delay', `${-(index % 9) * .75}s`);
   image.addEventListener('load', () => {
-    const scale = number >= 48 ? .58 : number <= 11 ? 1.1 : 1.5;
-    image.style.width = `${Math.min(110, Math.max(12, Math.round(image.naturalWidth * scale)))}px`;
+    // Many supplied fragments are only a few pixels wide; keep them at native size.
+    const scale = image.naturalWidth > 100 ? .62 : 1;
+    image.style.width = `${Math.round(image.naturalWidth * scale)}px`;
+    if (image.naturalWidth < 12) image.style.opacity = '.25';
   }, { once: true });
   decorLayer.append(image);
 }

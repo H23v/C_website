@@ -17,6 +17,8 @@ let norNumbersHovered = false;
 function scheduleNorAutoplay() {
   clearTimeout(norAutoplayTimer);
   if (norReducedMotion.matches) return;
+  const playthrough = norVisibleSlides[norIndex]?.querySelector('video[data-playthrough]');
+  const delay = playthrough ? Math.max(4600, (Number.isFinite(playthrough.duration) ? playthrough.duration : 66) * 1000) : 4600;
   norAutoplayTimer = setTimeout(() => {
     const film = norVisibleSlides[norIndex]?.querySelector('video[controls]');
     if (document.hidden || norGalleryHovered || norNumbersHovered || (film && !film.paused && !film.ended)) {
@@ -24,7 +26,7 @@ function scheduleNorAutoplay() {
       return;
     }
     showNorSlide(norIndex + 1);
-  }, 4600);
+  }, delay);
 }
 
 function showNorSlide(index) {

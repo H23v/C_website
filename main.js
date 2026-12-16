@@ -54,6 +54,10 @@ function positionContactLines() {
   instagram.style.left = `${email.offsetLeft - instagram.offsetWidth - gap}px`;
   linkedin.style.left = `${instagram.offsetLeft - linkedin.offsetWidth - gap}px`;
   github.style.left = `${linkedin.offsetLeft - github.offsetWidth - gap}px`;
+  const leftEdge = Math.min(...contactLines.map(item => item.offsetLeft));
+  const rightEdge = Math.max(...contactLines.map(item => item.offsetLeft + item.offsetWidth));
+  const shift = (contactPanel.clientWidth - (rightEdge - leftEdge)) / 2 - leftEdge;
+  contactLines.forEach(item => { item.style.translate = `${Math.round(shift)}px 0`; });
 }
 document.fonts.ready.then(positionContactLines);
 window.addEventListener('resize', positionContactLines);

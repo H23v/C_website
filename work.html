@@ -43,10 +43,15 @@
     <button type="button" data-filter="animation" aria-pressed="false">Animation</button>
     <button type="button" data-filter="vr" aria-pressed="false">VR</button>
   </div>
+  <div class="work-topics" role="group" aria-label="Filtra le opere per tema">
+    <button type="button" data-topic="personal" aria-pressed="false">Personal</button>
+    <button type="button" data-topic="duo" aria-pressed="false">duo hack</button>
+    <button type="button" data-topic="research" aria-pressed="false">Research</button>
+  </div>
   <button class="design-return" type="button" data-filter="all" aria-pressed="false" hidden>My Work ↩</button>
   <main class="work-layout">
     <div class="work-branch" aria-hidden="true"></div>
-    <section class="work-section" aria-labelledby="work-selected">
+    <section class="work-section" data-topic-section="personal" aria-labelledby="work-selected">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2 id="work-selected"><em>(Personal Projects)</em></h2>
       <div class="design-gallery" hidden>
@@ -108,7 +113,7 @@
         </article>
       </div>
     </section>
-    <section class="work-section" aria-labelledby="work-duo">
+    <section class="work-section" data-topic-section="duo" aria-labelledby="work-duo">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2 id="work-duo">(duo hack)</h2>
       <div class="bio-column work-column" tabindex="0" role="region" aria-labelledby="work-duo">
@@ -156,7 +161,7 @@
         </article>
       </div>
     </section>
-    <section class="work-section" aria-labelledby="work-research">
+    <section class="work-section" data-topic-section="research" aria-labelledby="work-research">
       <div class="ascii-stem" aria-hidden="true">I<br>I<br>v</div>
       <h2 id="work-research">(Artistic Research)</h2>
       <div class="bio-column work-column" tabindex="0" role="region" aria-labelledby="work-research">

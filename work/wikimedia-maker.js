@@ -3,6 +3,7 @@ const defaults = {
   background: '#f8f9fa',
   text: '#202122',
   width: 360,
+  fontSize: 19,
 };
 const artboard = document.querySelector('#artboard');
 const previewImage = document.querySelector('#previewImage');
@@ -13,6 +14,8 @@ const imageName = document.querySelector('#imageName');
 const invertInput = document.querySelector('#invertColors');
 const widthSlider = document.querySelector('#widthSlider');
 const widthValue = document.querySelector('#widthValue');
+const fontSizeSlider = document.querySelector('#fontSizeSlider');
+const fontSizeValue = document.querySelector('#fontSizeValue');
 const colorControls = {
   background: { picker: document.querySelector('#backgroundColor'), hex: document.querySelector('#backgroundHex') },
   text: { picker: document.querySelector('#textColor'), hex: document.querySelector('#textHex') },
@@ -59,6 +62,12 @@ function updateWidth() {
 }
 widthSlider.addEventListener('input', updateWidth);
 updateWidth();
+function updateFontSize() {
+  artboard.style.setProperty('--caption-size', `${fontSizeSlider.value}px`);
+  fontSizeValue.value = fontSizeSlider.value;
+}
+fontSizeSlider.addEventListener('input', updateFontSize);
+updateFontSize();
 
 imageUpload.addEventListener('change', () => {
   const file = imageUpload.files?.[0];
@@ -84,11 +93,13 @@ document.querySelector('#resetButton').addEventListener('click', () => {
   imageUpload.value = '';
   previewImage.src = './tools/wikimedia-example.png';
   previewImage.alt = 'Sample artwork';
-  imageName.textContent = 'sample image';
+  imageName.textContent = '';
   captionInput.value = defaults.caption;
   renderCaption();
   widthSlider.value = defaults.width;
   updateWidth();
+  fontSizeSlider.value = defaults.fontSize;
+  updateFontSize();
   setColor('background', defaults.background);
   setColor('text', defaults.text);
   invertInput.checked = false;
@@ -134,8 +145,8 @@ async function downloadImage() {
     const width = Number(widthSlider.value);
     const padX = 6;
     const padTop = 5;
-    const captionFont = 19;
-    const lineHeight = 25;
+    const captionFont = Number(fontSizeSlider.value);
+    const lineHeight = Math.round(captionFont * 1.32);
     const innerWidth = width - 2 - 2 * padX;
     const imageHeight = innerWidth * previewImage.naturalHeight / previewImage.naturalWidth;
     const measure = document.createElement('canvas').getContext('2d');

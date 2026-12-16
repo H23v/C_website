@@ -17,7 +17,7 @@
   <main class="maker-layout">
     <section class="maker-panel" aria-labelledby="makerTitle">
       <div class="panel-top">
-        <p class="eyebrow">image generator</p>
+        <p class="eyebrow">Image generator</p>
         <img class="maker-logo" src="./tools/wikimedia-logo.png" alt="Wikimedia Maker" width="64" height="85">
       </div>
       <h1 id="makerTitle" class="sr-only">Wikimedia Maker</h1>
@@ -26,13 +26,15 @@
         <div class="upload-row">
           <label class="upload-button" for="imageUpload">↑ Choose image</label>
           <input id="imageUpload" type="file" accept="image/*">
-          <span id="imageName" class="file-name">sample image</span>
+          <span id="imageName" class="file-name"></span>
         </div>
         <label class="field-label" for="captionInput">Enter caption</label>
         <textarea id="captionInput" rows="3" placeholder="Enter caption">Ragazze-pesce club, 2026 | [[©hiara]]</textarea>
         <p class="field-tip">Use <code>[[text]]</code> to create blue text.</p>
         <div class="width-control"><label class="field-label" for="widthSlider">Frame width</label><span><output id="widthValue">360</output> px</span></div>
         <input id="widthSlider" type="range" min="200" max="650" value="360">
+        <div class="width-control"><label class="field-label" for="fontSizeSlider">Caption size</label><span><output id="fontSizeValue">19</output> px</span></div>
+        <input id="fontSizeSlider" type="range" min="12" max="34" value="19">
       </div>
 
       <div class="color-grid">
@@ -50,7 +52,7 @@
     </section>
 
     <section class="preview-side" aria-labelledby="previewTitle">
-      <div class="preview-top"><h2 id="previewTitle">live preview</h2></div>
+      <div class="preview-top"><h2 id="previewTitle">Live preview</h2></div>
       <div class="preview-area">
         <figure id="artboard" class="wiki-card">
           <div class="image-border"><img id="previewImage" src="./tools/wikimedia-example.png" alt="Sample artwork"></div>

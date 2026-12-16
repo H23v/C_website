@@ -14,16 +14,17 @@ const filterReleaseTimers = new WeakMap();
 
 function cancelFilterRelease(button) {
   clearTimeout(filterReleaseTimers.get(button));
-  button.classList.remove('is-flash-white');
+  button.classList.remove('is-releasing');
 }
-function flashFilterWhite(button) {
+function releaseFilterColor(button) {
   cancelFilterRelease(button);
-  button.classList.add('is-flash-white');
-  filterReleaseTimers.set(button, setTimeout(() => button.classList.remove('is-flash-white'), 280));
+  void button.offsetWidth;
+  button.classList.add('is-releasing');
+  filterReleaseTimers.set(button, setTimeout(() => button.classList.remove('is-releasing'), 1550));
 }
 for (const button of workFilters.querySelectorAll('button[data-filter]')) {
   button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') cancelFilterRelease(button); });
-  button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !button.classList.contains('is-card-match')) flashFilterWhite(button); });
+  button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !button.classList.contains('is-card-match')) releaseFilterColor(button); });
 }
 
 function highlightCardFilters(card) {
@@ -36,7 +37,7 @@ function highlightCardFilters(card) {
       button.classList.add('is-card-match');
     } else if (matchedBefore) {
       button.classList.remove('is-card-match');
-      flashFilterWhite(button);
+      releaseFilterColor(button);
     }
   });
 }
@@ -112,14 +113,37 @@ for (const column of workColumns) {
   });
 }
 
-document.addEventListener('click', event => {
-  const button = event.target.closest('button[data-filter]');
-  if (!button || !filterButtons.includes(button)) return;
-  const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
+let archiveSwitchTimer = 0;
+const writingTimers = [];
+function rewriteText(element, value, delay = 0) {
+  element.textContent = '';
+  let index = 0;
+  const timer = setInterval(() => {
+    element.textContent = value.slice(0, ++index);
+    if (index >= value.length) clearInterval(timer);
+  }, 35 + delay);
+  writingTimers.push(timer);
+}
+function applyWorkFilter(filter, rewrite = false) {
+  writingTimers.splice(0).forEach(clearInterval);
   highlightCardFilters(null);
   const isFreelance = filter === 'freelance';
   document.body.classList.toggle('is-freelance', isFreelance);
-  workHeading.textContent = isFreelance ? 'Design Archive' : 'Selected Work';
+  if (isFreelance) {
+    topicButtons.forEach(control => control.setAttribute('aria-pressed', 'false'));
+    topicSections.forEach(section => section.classList.remove('is-topic-hidden'));
+  }
+  const nextHeading = isFreelance ? 'Design Archive' : 'Selected Work';
+  if (rewrite) {
+    rewriteText(workHeading, nextHeading);
+    const titles = isFreelance
+      ? document.querySelectorAll('.design-item > h2')
+      : document.querySelectorAll('.work-section > h2');
+    titles.forEach((heading, index) => {
+      const target = heading.querySelector('em') || heading;
+      rewriteText(target, target.textContent, index * 6);
+    });
+  } else workHeading.textContent = nextHeading;
   freelanceFolder.hidden = !isFreelance;
   designGallery.hidden = !isFreelance;
   workFilters.hidden = isFreelance;
@@ -163,10 +187,39 @@ document.addEventListener('click', event => {
   workStatus.textContent = total || isFreelance ? '' : 'Nessuna opera per questo filtro.';
   updateColumnFades.forEach(update => update());
   requestMobileFocus();
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (!button || !filterButtons.includes(button)) return;
+  const filter = button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.filter;
+  const archiveChanges = (filter === 'freelance') !== document.body.classList.contains('is-freelance');
+  clearTimeout(archiveSwitchTimer);
+  if (archiveChanges && !workReducedMotion.matches) {
+    document.body.classList.add('is-switching-archive');
+    archiveSwitchTimer = setTimeout(() => {
+      applyWorkFilter(filter, true);
+      document.body.classList.remove('is-switching-archive');
+    }, 280);
+  } else {
+    document.body.classList.remove('is-switching-archive');
+    applyWorkFilter(filter);
+  }
 });
 
 workFilters.hidden = false;
 updateColumnFades.forEach(update => update());
+
+const topicButtons = [...document.querySelectorAll('.work-topics button[data-topic]')];
+const topicSections = [...document.querySelectorAll('.work-section[data-topic-section]')];
+for (const button of topicButtons) {
+  button.addEventListener('click', () => {
+    const topic = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.topic;
+    topicButtons.forEach(control => control.setAttribute('aria-pressed', String(control.dataset.topic === topic)));
+    topicSections.forEach(section => section.classList.toggle('is-topic-hidden', Boolean(topic && section.dataset.topicSection !== topic)));
+    requestMobileFocus();
+  });
+}
 
 for (const image of document.querySelectorAll('.work-preview img')) {
   const preview = image.closest('.work-preview');

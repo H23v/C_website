@@ -156,7 +156,7 @@ main { position: fixed; inset: 0; z-index: 1; }
   filter: blur(12px); color: #e2dce0;
 }
 .contact-panel.is-visible { opacity: 1; visibility: visible; pointer-events: auto; filter: blur(0); transition-delay: 0s; }
-.contact-panel.is-exiting { opacity: 0; filter: blur(7px); transform: translate(-50%, -49%); pointer-events: none; }
+.contact-panel.is-exiting { opacity: 0; filter: none; transform: translate(-50%, -50%); pointer-events: none; }
 .contact-line { position: absolute; margin: 0; min-height: 1.1em; font-size: clamp(8px, .82vw, 11px); line-height: 1.15; white-space: nowrap; }
 .contact-line--name { left: 20%; top: 0; color: #fff; }
 .contact-line--artist { left: 0; top: 9%; opacity: .88; }
@@ -175,7 +175,7 @@ main { position: fixed; inset: 0; z-index: 1; }
 }
 .contact-panel .contact-link:is(:hover, :focus-visible) { color: #111; opacity: 1; background-size: 100% 100%; transition-duration: .3s; }
 .contact-char { display: inline-block; opacity: 0; filter: blur(7px); transform: translateY(3px); animation: char-in .62s cubic-bezier(.18,.7,.24,1) forwards; animation-delay: calc(var(--char-index) * 28ms + var(--line-delay, 0ms)); will-change: opacity, transform, filter; }
-.contact-panel.is-exiting .contact-char { animation: char-out 1.08s ease-in-out forwards; animation-delay: calc(var(--char-index) * 7ms); }
+.contact-panel.is-exiting .contact-char { animation: none; opacity: 1; filter: none; transform: none; }
 @keyframes char-in { 0% { opacity: 0; filter: blur(8px); transform: translateY(4px); } 65% { opacity: .92; filter: blur(2px); transform: translateY(0); } 100% { opacity: 1; filter: blur(0); transform: translateY(0); } }
 @keyframes char-out { 0% { opacity: 1; filter: blur(0); transform: translateY(0); } 100% { opacity: 0; filter: blur(6px); transform: translateY(4px); } }
 .contact-line--name .contact-char { --line-delay: 0ms; }
@@ -192,7 +192,7 @@ main { position: fixed; inset: 0; z-index: 1; }
 
 .portfolio-toggle {
   position: fixed; left: 50%; bottom: 22px; z-index: 25; display: inline-grid; place-items: center;
-  width: min(136px, calc(100vw - 36px)); height: 32px; transform: translateX(-50%);
+  width: min(102px, calc(100vw - 36px)); height: 30px; transform: translateX(-50%);
   overflow: hidden; padding: 0; cursor: pointer; border: 1px solid rgba(255,255,255,.65); border-radius: 999px;
   background: linear-gradient(180deg, #ffd3ff 0%, #f9a4f3 44%, #fff8ff 100%);
   box-shadow: 0 3px 4px rgba(67,67,67,.25); color: #434343;
@@ -213,10 +213,9 @@ main { position: fixed; inset: 0; z-index: 1; }
   animation: glass-glide 3s ease-in-out infinite;
 }
 .portfolio-toggle.is-expanded .portfolio-toggle__short { opacity: 0; transform: translateY(-10px); }
-.portfolio-toggle.is-expanded .portfolio-toggle__ascii { opacity: 1; transform: translateY(0); animation: ascii-drift 3s ease-in-out infinite; }
+.portfolio-toggle.is-expanded .portfolio-toggle__ascii { opacity: 1; transform: translateY(0); }
 .ascii-character::before { content: "ദ്ദ☕︎（• ˕ •マ"; animation: ascii-cycle 2s steps(1,end) infinite; }
 @keyframes ascii-cycle { 0%, 29%, 40%, 100% { content: "ദ്ദ☕︎（• ˕ •マ"; } 30%, 39% { content: "ദ്ദ☕︎（- ˕ -マ"; } }
-@keyframes ascii-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
 @keyframes glass-glide { 0% { left: -40%; } 55%, 100% { left: 120%; } }
 
 #index-card { position: fixed; inset: 0; width: 100vw; height: 100svh; z-index: 28; transform: none; }
@@ -229,7 +228,7 @@ main { position: fixed; inset: 0; z-index: 1; }
   .contact-panel { height: 190px; }
   .contact-line { font-size: clamp(7px, 2vw, 8px); }
   .contact-line--hack,.contact-line--hack-partner { left: 63%; }
-  .portfolio-toggle { bottom: 18px; width: min(118px, calc(100vw - 36px)); height: 28px; font-size: 11px; }
+  .portfolio-toggle { bottom: 18px; width: min(94px, calc(100vw - 36px)); height: 27px; font-size: 11px; }
   .portfolio-toggle__ascii { font-size: 9px; }
   .cursor-sigil { display: none; }
   .model-loading__figure { left: 50% !important; top: 50% !important; }
@@ -237,5 +236,5 @@ main { position: fixed; inset: 0; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .contact-panel,.contact-inversion,.cursor-sigil,.top-nav :is(a, button),.contact-link,.portfolio-toggle { transition: none; }
   .contact-char { animation: none; opacity: 1; filter: none; transform: none; }
-  .portfolio-toggle.is-expanded::before,.portfolio-toggle.is-expanded .portfolio-toggle__ascii,.ascii-character::before { animation: none; }
+  .portfolio-toggle.is-expanded::before,.ascii-character::before { animation: none; }
 }

@@ -13,7 +13,10 @@
 
 :root { color-scheme: light; background: #fff9fd; color: #242025; font-family: Unbounded, sans-serif; font-weight: 400; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-color: #c98bb9 #fff9fd; scrollbar-width: thin; }
+html::-webkit-scrollbar { width: 9px; }
+html::-webkit-scrollbar-track { background: #fff9fd; }
+html::-webkit-scrollbar-thumb { border: 2px solid #fff9fd; border-radius: 999px; background: linear-gradient(#e9b5d8, #a874a0); }
 body { position: relative; isolation: isolate; margin: 0; overflow-x: hidden; background: #fff9fd; }
 .symbol-layer { position: fixed; z-index: 0; inset: 0; pointer-events: none; overflow: hidden; }
 .caricature-decor { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
