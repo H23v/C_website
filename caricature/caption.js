@@ -13,6 +13,6 @@ caption.addEventListener('click', () => {
     });
   } else {
     deliveryNote.classList.remove('is-open');
-    hideNoteTimer = setTimeout(() => { deliveryNote.hidden = true; }, 350);
+    hideNoteTimer = setTimeout(() => { deliveryNote.hidden = true; }, 700);
   }
 });

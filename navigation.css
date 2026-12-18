@@ -93,3 +93,4 @@
   .has-persistent-nav { padding-top: 62px; }
   .persistent-nav { top: 14px; left: 6px; right: 6px; font-size: 10px; }
 }
+@media (hover: none) { button, a { -webkit-tap-highlight-color: transparent; } }
