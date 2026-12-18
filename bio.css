@@ -452,8 +452,9 @@ section p + p { margin-top: 1em; }
   to { opacity: 1; filter: blur(0); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .info-reveal { animation: info-focus 680ms ease-out both; }
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .bio-page .bio-layout section:first-of-type > h2,
+  .bio-page .bio-layout section:first-of-type .bio-column > * { animation: info-focus 680ms ease-out both; }
 }
 
 @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
@@ -499,6 +500,7 @@ section p + p { margin-top: 1em; }
   .bio-page .bio-mobile-line { color: #a0a0a0; }
   .bio-page .bio-layout { gap: 0; }
   .bio-page .bio-layout section { flex-basis: 100%; padding-inline: 5vw; }
+  .bio-page .bio-layout .bio-column { padding-inline: 3vw; }
 }
 @media (prefers-reduced-motion: reduce) { .bio-page #relief-canvas { transition: none; } }
 

@@ -130,28 +130,3 @@ window.addEventListener('resize', () => {
   cancelAnimationFrame(infoResizeFrame);
   infoResizeFrame = requestAnimationFrame(() => showInfoPanel(activeInfoPanel, false));
 });
-
-if ('IntersectionObserver' in window) {
-  const blocks = document.querySelectorAll('.bio-layout section > h2, .bio-column > *');
-  const unseen = new Set(blocks);
-  const revealObserver = new IntersectionObserver(entries => {
-    if (!mobileInfo.matches || !motionAllowed.matches) return;
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('info-reveal');
-      unseen.delete(entry.target);
-      revealObserver.unobserve(entry.target);
-    }
-  });
-
-  function updateReveal() {
-    revealObserver.disconnect();
-    if (mobileInfo.matches && motionAllowed.matches) {
-      for (const block of unseen) revealObserver.observe(block);
-    }
-  }
-
-  updateReveal();
-  mobileInfo.addEventListener('change', updateReveal);
-  motionAllowed.addEventListener('change', updateReveal);
-}
