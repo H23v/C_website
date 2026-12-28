@@ -63,7 +63,7 @@ function animateLoading(now) {
   loadingPercent.textContent = `${percent}%`;
   loadingFigure.setAttribute('aria-valuenow', String(percent));
   loadingProgress.forEach((stroke, index) => { stroke.style.strokeDashoffset = String(100 - Math.max(0, percent - index * 3)); });
-  if (now - lastLoadingRingDraw > 30) {
+  if (loadingProgress.length && now - lastLoadingRingDraw > 30) {
     drawSketchRing(loadingProgress, now);
     loadingTracks.forEach((track, index) => track.setAttribute('d', loadingProgress[index].getAttribute('d')));
     lastLoadingRingDraw = now;
