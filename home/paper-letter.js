@@ -3,7 +3,7 @@ const paper = card.querySelector('.paper-crumple');
 const fallback = paper.querySelector('.paper-crumple-fallback');
 const editor = paper.querySelector('.paper-letter-text');
 const languageButton = paper.querySelector('.paper-letter-language');
-const letterImage = './assets/notepad-inner.webp';
+const letterImage = './assets/illustrations/notepad-inner.webp';
 
 const drafts = {
   it: 'Io e il mio sito non raccogliamo alcun dato personale. Non distribuiamo cookie, nessun tracker o pubblicità mirata 🙂‍↕️.\n\n© 2026 | Chiara Bertasini - Prendi pure ciò che ti serve, ma per favore, lasciami almeno il merito.',

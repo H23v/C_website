@@ -13,7 +13,7 @@ const cursorPrompt = document.querySelector('#cursorPrompt');
 const customCursor = document.querySelector('#customCursor');
 const palmDecor = document.querySelector('#palmDecor');
 const palmToggle = document.querySelector('#palmToggle');
-fetch('./ascii-palm.txt')
+fetch('./assets/ascii-palm.txt')
   .then(response => { if (!response.ok) throw new Error('Palm artwork unavailable'); return response.text(); })
   .then(art => palmDecor.querySelectorAll('.ascii-palm').forEach(palm => { palm.textContent = art.trimEnd(); }))
   .catch(error => console.warn(error));

@@ -1,5 +1,5 @@
 const caricatureImages = [1, 2, 3].map(number => ({
-  src: `./work/content/mignatura${number}.png`,
+  src: `../work/content/mignatura${number}.png`,
   alt: `Caricatura ${number}`,
 }));
 
@@ -15,7 +15,7 @@ for (const mount of document.querySelectorAll('[data-caricature-folder]')) {
   const cards = caricatureImages.map(({ src, alt }, index) => {
     const card = document.createElement('a');
     card.className = `caricature-folder__card caricature-folder__card--${index + 1}`;
-    card.href = './caricature/';
+    card.href = '../caricature/';
     card.setAttribute('aria-label', `Vai alla pagina Caricature dalla ${alt.toLowerCase()}`);
     card.tabIndex = -1;
 

@@ -10,28 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./bio.css">
-  <link rel="stylesheet" href="./navigation.css">
-  <link rel="stylesheet" href="./relief.css">
+  <link rel="stylesheet" href="../shared/navigation.css">
+  <link rel="stylesheet" href="../home/relief.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script src="./bio.js" defer></script>
   <script src="./bio-translation.js" defer></script>
-  <link rel="stylesheet" href="./e-ink.css">
-  <script src="./page-fade.js" defer></script>
-  <script src="./background-symbols.js" defer></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../shared/e-ink.css">
+  <script src="../shared/page-fade.js" defer></script>
+  <script src="../shared/background-symbols.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="©_WebSite" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/assets/icons/site.webmanifest" />
 </head>
 <body class="bio-page has-persistent-nav">
   <div class="eink-background" aria-hidden="true"></div>
   <div class="page-fade" aria-hidden="true"></div>
   <nav class="persistent-nav" aria-label="Sezioni">
-    <a href="./index.html"><span class="nav-label">(Index)</span></a>
-    <a href="./bio.html" aria-current="page"><span class="nav-label">Info</span></a>
-    <a href="./work.html"><span class="nav-label">Explore</span></a>
+    <a href="../index.html"><span class="nav-label">(Index)</span></a>
+    <a href="./index.html" aria-current="page"><span class="nav-label">Info</span></a>
+    <a href="../explore/index.html"><span class="nav-label">Explore</span></a>
     <button id="language-toggle" type="button" aria-pressed="false" lang="en"><span class="nav-label">English</span></button>
   </nav>
   <header class="bio-heading">
@@ -152,8 +152,8 @@
   </main>
 
   <footer class="bio-footer">
-    <a href="./index.html">(Index)</a>
-    <nav class="site-nav" aria-label="Sezioni"><a href="./bio.html" aria-current="page">Info</a><span aria-hidden="true"> | </span><a href="./work.html">work</a></nav>
+    <a href="../index.html">(Index)</a>
+    <nav class="site-nav" aria-label="Sezioni"><a href="./index.html" aria-current="page">Info</a><span aria-hidden="true"> | </span><a href="../explore/index.html">work</a></nav>
   </footer>
 </body>
 </html>

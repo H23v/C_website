@@ -57,7 +57,7 @@ aboutModelToggle.addEventListener('click', () => {
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
   if (open && !bioModelLoading) {
-    bioModelLoading = import('./relief.js').catch(error => {
+    bioModelLoading = import('../home/relief.js').catch(error => {
       console.error(error);
       bioModelStage.querySelector('.model-loading').classList.add('is-hidden');
       bioModelStage.querySelector('.relief-error').hidden = false;

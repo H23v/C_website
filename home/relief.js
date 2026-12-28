@@ -5,22 +5,25 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { drawSketchRing } from './sketch-ring.js';
 
 const isInfoModel = document.body.classList.contains('bio-page');
-// Open the homepage with ?tune=1 to adjust its bouquet values and copy the result.
+const desktopHome = !isInfoModel && matchMedia('(min-width: 641px)').matches;
+// Open the homepage with ?modello to adjust its bouquet values and copy the result.
 const MODEL_DEFAULTS = Object.freeze({
-  scale: 1,
-  x: 0,
-  y: 0,
+  scale: desktopHome ? 1.43 : 1,
+  x: desktopHome ? -0.18 : 0,
+  y: desktopHome ? -0.5 : 0,
   z: 0,
   rotationX: isInfoModel ? -20 : 12,
-  rotationY: isInfoModel ? -52 : 126,
-  rotationZ: isInfoModel ? -25 : 0,
-  thickness: 0.46,
+  rotationY: isInfoModel ? -52 : desktopHome ? 92 : 126,
+  rotationZ: isInfoModel ? -25 : desktopHome ? -1 : 0,
+  flattenX: desktopHome ? 0.6 : 1,
+  flattenY: desktopHome ? 1.09 : 1,
+  thickness: desktopHome ? 0.95 : 0.46,
 });
-const tuning = !isInfoModel && new URLSearchParams(window.location.search).has('tune');
+const tuning = !isInfoModel && ['modello', 'tune'].some(key => new URLSearchParams(window.location.search).has(key));
 const modelSettings = { ...MODEL_DEFAULTS };
 if (tuning) {
   try {
-    const saved = JSON.parse(localStorage.getItem('website2-model-settings') || '{}');
+    const saved = JSON.parse(localStorage.getItem('bouquet-model-settings-v2') || '{}');
     for (const key of Object.keys(MODEL_DEFAULTS)) {
       if (Number.isFinite(saved[key])) modelSettings[key] = saved[key];
     }
@@ -102,7 +105,7 @@ async function init() {
 
   const hemi = new THREE.HemisphereLight(0xfffdfd, 0xd8bec9, 1.55); scene.add(hemi);
   const keyLight = new THREE.DirectionalLight(0xfffaf6, 1.68);
-  keyLight.position.set(-2.6, 3.1, 4.5);
+  keyLight.position.set(-0.9, 1.1, 7.5);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   Object.assign(keyLight.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.1, far: 18 });
@@ -112,8 +115,12 @@ async function init() {
   const fillLight = new THREE.DirectionalLight(0xffd7e8, 0.78);
   fillLight.position.set(2.2, -1.4, 3.6);
   scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0);
+  rimLight.position.set(2.4, 1.8, -2.6);
+  scene.add(rimLight);
 
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshStandardMaterial({ color: 0xefe2e6, roughness: 1, metalness: 0, transparent: true, opacity: 0.01 }));
+  const shadowMaterial = new THREE.ShadowMaterial({ color: 0x756b74, opacity: 0 });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), shadowMaterial);
   plane.position.z = -0.028;
   plane.receiveShadow = true;
   scene.add(plane);
@@ -133,6 +140,7 @@ async function init() {
     uTintStrength: { value: 0 },
     uTintColor: { value: new THREE.Color('#f08bb9') },
     uStaticAlpha: { value: isInfoModel ? 0.22 : 0.16 },
+    uHoverLift: { value: 0 },
   };
 
   const header = `
@@ -143,6 +151,7 @@ async function init() {
     uniform float uTintStrength;
     uniform vec3 uTintColor;
     uniform float uStaticAlpha;
+    uniform float uHoverLift;
     varying float vLift;
   `;
   const projectReplacement = `
@@ -151,6 +160,7 @@ async function init() {
     float lift = texture2D(uField, clamp(uvRelief, 0.0, 1.0)).r;
     float emergence = mix(uBase, 1.0, smoothstep(0.02, 0.90, lift));
     reliefWorld.z = 0.014 + max(reliefWorld.z, 0.0) * emergence * uDepth;
+    reliefWorld.z += uHoverLift * smoothstep(0.16, 0.72, lift);
     vLift = lift;
     vec4 mvPosition = viewMatrix * reliefWorld;
     gl_Position = projectionMatrix * mvPosition;
@@ -164,9 +174,9 @@ async function init() {
       shader.vertexShader = shader.vertexShader.replace('#include <worldpos_vertex>', `#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0\nvec4 worldPosition = reliefWorld;\n#endif`);
       shader.fragmentShader = 'varying float vLift;\nuniform float uTintStrength;\nuniform vec3 uTintColor;\nuniform float uStaticAlpha;\n' + shader.fragmentShader;
       shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\nfloat revealOpacity = max(uStaticAlpha, smoothstep(0.045, 0.46, vLift));\ndiffuseColor.a *= revealOpacity;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\nfloat tintMask = smoothstep(0.10, 0.96, vLift) * uTintStrength;\ndiffuseColor.rgb = mix(diffuseColor.rgb, uTintColor, tintMask * 0.68);`);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\nfloat tintMask = smoothstep(0.10, 0.96, vLift) * uTintStrength;\ndiffuseColor.rgb = mix(diffuseColor.rgb, uTintColor, tintMask * 0.68);\nfloat edgeSheen = smoothstep(0.12, 0.32, vLift) * (1.0 - smoothstep(0.55, 0.90, vLift)) * uTintStrength;\ndiffuseColor.rgb = min(vec3(1.0), diffuseColor.rgb + vec3(0.018) * edgeSheen);`);
     };
-    material.customProgramCacheKey = () => 'chiara-relief-v7';
+    material.customProgramCacheKey = () => 'chiara-relief-v9';
     return material;
   }
 
@@ -184,12 +194,19 @@ async function init() {
     shader.vertexShader = header + '\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', projectReplacement);
     shader.vertexShader = shader.vertexShader.replace('#include <worldpos_vertex>', `#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0\nvec4 worldPosition = reliefWorld;\n#endif`);
+    shader.fragmentShader = 'varying float vLift;\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\nif (vLift < 0.12) discard;');
   };
-  depthMaterial.customProgramCacheKey = () => 'chiara-relief-depth-v7';
+  depthMaterial.customProgramCacheKey = () => 'chiara-relief-depth-v9';
 
   const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');
   const loader = new GLTFLoader(); loader.setDRACOLoader(draco); loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync(isInfoModel ? './assets/me.glb' : './assets/mybouquetforyou.glb?uv=3', event => {
+  const modelUrl = isInfoModel
+    ? '../assets/models/me.glb'
+    : desktopHome
+      ? './assets/models/mybigbouquetforyou.glb'
+      : './assets/models/mybouquetforyou.glb?uv=3';
+  const gltf = await loader.loadAsync(modelUrl, event => {
     if (event.lengthComputable && event.total > 0) {
       transferPercent = Math.max(transferPercent, Math.min(94, event.loaded / event.total * 94));
     }
@@ -212,7 +229,11 @@ async function init() {
   root.updateMatrixWorld(true);
 
   function applyModelSettings() {
-    root.scale.set(scale * modelSettings.scale, scale * modelSettings.scale, scale * modelSettings.scale * modelSettings.thickness);
+    root.scale.set(
+      scale * modelSettings.scale * modelSettings.flattenX,
+      scale * modelSettings.scale * modelSettings.flattenY,
+      scale * modelSettings.scale * modelSettings.thickness
+    );
     root.position.set(basePosition.x + modelSettings.x, basePosition.y + modelSettings.y, basePosition.z + modelSettings.z);
     root.rotation.set(
       THREE.MathUtils.degToRad(modelSettings.rotationX),
@@ -221,8 +242,8 @@ async function init() {
       'XYZ'
     );
     uniforms.uExtent.value.set(
-      6.6 * Math.max(1, modelSettings.scale) + Math.abs(modelSettings.x) * 2,
-      6.6 * Math.max(1, modelSettings.scale) + Math.abs(modelSettings.y) * 2
+      6.6 * Math.max(1, modelSettings.scale * modelSettings.flattenX) + Math.abs(modelSettings.x) * 2,
+      6.6 * Math.max(1, modelSettings.scale * modelSettings.flattenY) + Math.abs(modelSettings.y) * 2
     );
     root.updateMatrixWorld(true);
   }
@@ -230,21 +251,24 @@ async function init() {
 
   if (tuning) {
     const controls = [
-      ['scale', 'Scala', 0.5, 1.5, 0.01],
-      ['x', 'Posizione X', -2, 2, 0.01],
-      ['y', 'Posizione Y', -2, 2, 0.01],
+      ['scale', 'Scala', 0.3, 2.5, 0.01],
+      ['x', 'Posizione X', -4, 4, 0.01],
+      ['y', 'Posizione Y', -4, 4, 0.01],
       ['z', 'Posizione Z', -2, 2, 0.01],
       ['rotationX', 'Rotazione X', -180, 180, 1],
       ['rotationY', 'Rotazione Y', -180, 180, 1],
       ['rotationZ', 'Rotazione Z', -180, 180, 1],
-      ['thickness', 'Spessore', 0.1, 1, 0.01],
+      ['flattenX', 'Appiattimento X', 0.1, 1.5, 0.01],
+      ['flattenY', 'Appiattimento Y', 0.1, 1.5, 0.01],
+      ['thickness', 'Appiattimento Z', 0.1, 1.5, 0.01],
     ];
     const panel = document.createElement('aside');
     panel.className = 'model-controls';
     panel.setAttribute('aria-label', 'Regolazione modello 3D');
     const title = document.createElement('strong');
-    title.textContent = 'Regola modello';
+    title.textContent = 'Posizione modello · anteprima';
     panel.append(title);
+    const inputs = new Map();
     for (const [key, label, min, max, step] of controls) {
       const row = document.createElement('label');
       row.className = 'model-controls__row';
@@ -254,12 +278,13 @@ async function init() {
       input.type = 'range'; input.min = min; input.max = max; input.step = step; input.value = modelSettings[key];
       const value = document.createElement('output');
       value.textContent = String(modelSettings[key]);
+      inputs.set(key, { input, value });
       row.append(name, input, value);
       input.addEventListener('input', () => {
         modelSettings[key] = Number(input.value);
         value.textContent = input.value;
         applyModelSettings();
-        try { localStorage.setItem('website2-model-settings', JSON.stringify(modelSettings)); }
+        try { localStorage.setItem('bouquet-model-settings-v2', JSON.stringify(modelSettings)); }
         catch { /* The controls still work if storage is disabled. */ }
         result.value = JSON.stringify(modelSettings, null, 2);
       });
@@ -278,6 +303,21 @@ async function init() {
       catch { result.select(); copy.textContent = 'Selezionati: copia con Ctrl+C'; }
     });
     panel.append(copy);
+    const reset = document.createElement('button');
+    reset.type = 'button'; reset.textContent = 'Ripristina';
+    reset.addEventListener('click', () => {
+      Object.assign(modelSettings, MODEL_DEFAULTS);
+      for (const [key, { input, value }] of inputs) {
+        input.value = modelSettings[key];
+        value.textContent = String(modelSettings[key]);
+      }
+      applyModelSettings();
+      result.value = JSON.stringify(modelSettings, null, 2);
+      copy.textContent = 'Copia parametri';
+      try { localStorage.removeItem('bouquet-model-settings-v2'); }
+      catch { /* The controls still work if storage is disabled. */ }
+    });
+    panel.append(reset);
     document.body.append(panel);
   }
 
@@ -304,9 +344,8 @@ async function init() {
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hovering = false, cursor = null, pointer = null, lastPointer = null, lastHitCheck = -Infinity, lastHitAt = -Infinity;
-  let hoverStrength = 0, idleTime = 0, lastDabAt = -Infinity, lastAutoDabAt = -Infinity;
-  let nextAutoAt = Infinity, autoStart = 0, autoEnd = 0, introStart = 0, introEnd = 0;
+  let hovering = false, cursor = null, pointer = null, smoothPointer = null, lastPointer = null, lastHitCheck = -Infinity, lastHitAt = -Infinity;
+  let hoverStrength = 0, idleTime = 0, lastDabAt = -Infinity;
 
   function resize() {
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -324,7 +363,7 @@ async function init() {
     return { x: (worldX / uniforms.uExtent.value.x + 0.5) * 256, y: (0.5 - worldY / uniforms.uExtent.value.y) * 256 };
   }
   function checkProximity(now, force = false) {
-    if (!cursor || (!force && now - lastHitCheck < 100)) return;
+    if (!cursor || (!force && now - lastHitCheck < 32)) return;
     lastHitCheck = now;
     const rect = canvas.getBoundingClientRect();
     ndc.set((cursor.clientX - rect.left) / rect.width * 2 - 1, 1 - (cursor.clientY - rect.top) / rect.height * 2);
@@ -339,7 +378,7 @@ async function init() {
     if (event.pointerType === 'touch' && event.type === 'pointermove' && !canvas.hasPointerCapture(event.pointerId)) return;
     cursor = { clientX: event.clientX, clientY: event.clientY };
   }
-  function clearPointer() { cursor = null; hovering = false; pointer = null; lastPointer = null; lastHitAt = -Infinity; }
+  function clearPointer() { cursor = null; hovering = false; pointer = null; smoothPointer = null; lastPointer = null; lastHitAt = -Infinity; }
   canvas.addEventListener('pointerenter', updatePointer);
   canvas.addEventListener('pointermove', updatePointer);
   canvas.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse') canvas.setPointerCapture(event.pointerId); cursor = { clientX: event.clientX, clientY: event.clientY }; checkProximity(performance.now(), true); });
@@ -381,46 +420,43 @@ async function init() {
     const delta = Math.min(0.05, (now - previous) / 1000); previous = now;
     if (isInfoModel && !canvas.clientWidth) { requestAnimationFrame(frame); return; }
     idleTime += delta;
-    if (isInfoModel || introStart > 0) checkProximity(now);
-    else { hovering = false; pointer = null; lastPointer = null; }
-    if (hovering) {
-      autoEnd = 0;
-      nextAutoAt = now + 5000;
-    } else if (!isInfoModel && !reduced && document.visibilityState === 'visible' && now >= nextAutoAt && now >= introEnd) {
-      autoStart = now;
-      autoEnd = now + 1700;
-      nextAutoAt = now + 8000;
-    }
-    const introActive = introEnd > 0 && now < introEnd;
-    const phantomActive = !isInfoModel && (introActive || (!hovering && now < autoEnd));
-
-    const fadeRate = hovering || phantomActive ? 0.85 : 0.62;
+    checkProximity(now);
+    const fadeRate = hovering ? 0.85 : 0.62;
     ctx.fillStyle = `rgba(0,0,0,${1 - Math.exp(-delta * fadeRate)})`;
     ctx.fillRect(0, 0, 256, 256);
 
-    const hoverTarget = hovering || phantomActive ? 1 : 0;
+    const hoverTarget = hovering ? 1 : 0;
     hoverStrength += (hoverTarget - hoverStrength) * (1 - Math.exp(-delta * (hoverTarget ? (isInfoModel ? 2.5 : 3.1) : 0.8)));
     uniforms.uTintStrength.value += (hoverStrength * 0.92 - uniforms.uTintStrength.value) * (1 - Math.exp(-delta * (!isInfoModel && hoverTarget ? 1.75 : 1.3)));
+    if (desktopHome) {
+      uniforms.uHoverLift.value = hoverStrength * 0.075;
+      shadowMaterial.opacity = hoverStrength * 0.08;
+      rimLight.intensity = hoverStrength * 0.16;
+      surfaceMaterial.roughness = 0.93 - hoverStrength * 0.035;
+    }
 
     if (pointer) {
-      const distance = lastPointer ? Math.hypot(pointer.x - lastPointer.x, pointer.y - lastPointer.y) : 0;
-      if (distance > 2 || now - lastDabAt > 90) {
-        const origin = distance < 95 && lastPointer ? lastPointer : pointer;
-        const steps = Math.min(8, Math.max(1, Math.ceil(Math.hypot(pointer.x - origin.x, pointer.y - origin.y) / 11)));
+      if (!smoothPointer) smoothPointer = { ...pointer };
+      const follow = 1 - Math.exp(-delta * 15);
+      smoothPointer.x += (pointer.x - smoothPointer.x) * follow;
+      smoothPointer.y += (pointer.y - smoothPointer.y) * follow;
+      const distance = lastPointer ? Math.hypot(smoothPointer.x - lastPointer.x, smoothPointer.y - lastPointer.y) : 0;
+      if (distance > 1 || now - lastDabAt > 55) {
+        const origin = distance < 95 && lastPointer ? lastPointer : smoothPointer;
+        const steps = Math.min(8, Math.max(1, Math.ceil(Math.hypot(smoothPointer.x - origin.x, smoothPointer.y - origin.y) / 9)));
         for (let i = 1; i <= steps; i++) {
-          blobDab(origin.x + (pointer.x - origin.x) * i / steps, origin.y + (pointer.y - origin.y) * i / steps, 40 + hoverStrength * 9, 0.26);
+          blobDab(origin.x + (smoothPointer.x - origin.x) * i / steps, origin.y + (smoothPointer.y - origin.y) * i / steps, 27 + hoverStrength * 5, 0.26);
         }
         lastDabAt = now;
-        lastPointer = { ...pointer };
+        lastPointer = { ...smoothPointer };
       }
-    } else if (phantomActive && now - lastAutoDabAt > 90) {
-      const ghostStart = introActive ? introStart : autoStart;
-      const ghostEnd = introActive ? introEnd : autoEnd;
-      const phase = (now - ghostStart) / (ghostEnd - ghostStart);
-      const centerX = 128 + modelSettings.x / uniforms.uExtent.value.x * 256;
-      const centerY = 128 - modelSettings.y / uniforms.uExtent.value.y * 256;
-      blobDab(centerX + Math.cos(phase * Math.PI * 1.3) * 27, centerY + Math.sin(phase * Math.PI * 1.5) * 22, 38, 0.18);
-      lastAutoDabAt = now;
+    } else {
+      smoothPointer = null;
+    }
+
+    if (desktopHome) {
+      root.scale.x = scale * modelSettings.scale * (modelSettings.flattenX + (1 - modelSettings.flattenX) * hoverStrength);
+      root.updateMatrixWorld(true);
     }
 
     fieldTexture.needsUpdate = true;
@@ -434,7 +470,7 @@ async function init() {
       if (animationActive && !reduced) mixer.update(delta);
     }
 
-    if (!reduced) {
+    if (!reduced && !tuning) {
       const motion = hoverStrength;
       root.position.y = THREE.MathUtils.lerp(root.position.y, basePosition.y + modelSettings.y + Math.sin(idleTime * 1.42) * 0.05 * motion, Math.min(1, delta * 2.4));
       root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, THREE.MathUtils.degToRad(modelSettings.rotationX) + Math.sin(idleTime * 1.26) * 0.028 * motion, Math.min(1, delta * 2.2));
@@ -449,14 +485,6 @@ async function init() {
   renderer.render(scene, camera);
   modelReady = true;
   setTimeout(() => {
-    const now = performance.now();
-    if (!isInfoModel) {
-      introStart = now;
-      introEnd = reduced ? now : now + 1900;
-      autoStart = now;
-      autoEnd = introEnd;
-      nextAutoAt = now + 9000;
-    }
     loading.classList.add('is-hidden');
     canvas.classList.add('is-visible');
     document.body.classList.add('is-model-ready');

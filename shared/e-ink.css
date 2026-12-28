@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Great Vibes";
-  src: url("./assets/great-vibes-latin-400-normal.woff2") format("woff2");
+  src: url("../assets/fonts/great-vibes-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -87,7 +87,7 @@ body { isolation: isolate; }
   height: 100lvh;
   overflow: hidden;
 }
-.eink-grain { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .22; background: url('./assets/grainient-noise.svg') repeat; background-size: 128px 128px; animation: grainient-grain 1.2s steps(2) infinite; }
+.eink-grain { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .22; background: url('../assets/illustrations/grainient-noise.svg') repeat; background-size: 128px 128px; animation: grainient-grain 1.2s steps(2) infinite; }
 @keyframes grainient-grain { to { background-position: 64px 32px; } }
 @media (prefers-reduced-motion: reduce) { .eink-grain { animation: none; } }
 

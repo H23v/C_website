@@ -1,4 +1,4 @@
-import { drawSketchRing } from './sketch-ring.js';
+import { drawSketchRing } from './home/sketch-ring.js';
 
 const toggle = document.querySelector('#index-toggle');
 const card = document.querySelector('#index-card');
@@ -155,11 +155,11 @@ function animateCursor(now) {
   const dt = Math.min(50, now - (previousFrame || now));
   previousFrame = now;
   if (cursorVisible) {
-    const stopped = now - lastMove > 220;
-    const ease = 1 - Math.exp(-dt / (stopped ? 80 : 115));
+    const stopped = now - lastMove > 280;
+    const ease = 1 - Math.exp(-dt / 105);
     currentX += (targetX - currentX) * ease;
     currentY += (targetY - currentY) * ease;
-    if (Math.hypot(targetX - currentX, targetY - currentY) < .35) { currentX = targetX; currentY = targetY; }
+    if (Math.hypot(targetX - currentX, targetY - currentY) < .1) { currentX = targetX; currentY = targetY; }
     cursorSigil.style.transform = `translate3d(${currentX - 27}px,${currentY - 27}px,0)`;
     cursorSigil.classList.toggle('is-resting', stopped && Math.hypot(targetX - currentX, targetY - currentY) < 1.2);
     if (cursorSigil.classList.contains('is-resting') && now - lastRingDraw > 30) {

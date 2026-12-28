@@ -3,39 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>if (matchMedia('(max-width: 680px)').matches && scrollY < 2) document.documentElement.classList.add('wait-first-scroll');</script>
   <meta name="description" content="Caricature personalizzate, vettoriali o disegnate a mano da Chiara Bertasini.">
   <title>Caricature | Chiara Bertasini</title>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="©_WebSite" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="./caricature.bundle.css">
+  <link rel="manifest" href="/assets/icons/site.webmanifest" />
+  <link rel="stylesheet" href="./dist/caricature.bundle.css">
   <link rel="stylesheet" href="./caricature.css">
-  <script type="module" src="./caricature.bundle.js"></script>
-  <script src="../background-symbols.js" defer></script>
-  <script src="./decor.js" defer></script>
-  <script src="./caption.js" defer></script>
-  <script src="./reveal.js" defer></script>
+  <script type="module" src="./dist/caricature.bundle.js"></script>
+  <script src="./scripts/caption.js" defer></script>
+  <script src="./scripts/reveal.js" defer></script>
+  <script src="./scripts/scroll-scene.js" defer></script>
 </head>
 <body>
-  <div id="caricature-symbols" class="symbol-layer" aria-hidden="true"></div>
-  <div class="caricature-decor" aria-hidden="true"></div>
   <header class="page-header">
-    <a class="back-link" href="../bio.html">About Me</a>
-    <span><a class="home-link" href="../index.html">chiarabertasini.it</a> / <em>Freelance</em></span>
+    <a class="about-link" href="../info/index.html" aria-label="About Me"><img src="./art/AboutMe.png" alt="About Me"></a>
+    <a class="site-symbol" href="../index.html" aria-label="Vai al sito di Chiara Bertasini"><img src="./art/logo-ilmiosito.png" alt=""></a>
   </header>
   <main>
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title" class="intro__logo"><img src="./logo-caricature.png" alt="Caricature" width="2138" height="632"></h1>
+      <div class="intro__hero">
+      <h1 id="page-title" class="intro__logo"><img src="./art/titolo-caricature.png" alt="Caricature"></h1>
       <p class="intro__rotating" aria-label="Ritratti personalizzati, caricature digitali, caricature handmade, caricature del tuo cucciolo e file pronti per la stampa">
-        <span aria-hidden="true">Ritratti personalizzati</span>
-        <span aria-hidden="true">Caricature Digitali</span>
-        <span aria-hidden="true">Caricature handmade</span>
-        <span aria-hidden="true">Caricature del tuo cucciolo!</span>
-        <span aria-hidden="true">File pronti per la stampa</span>
+        <span aria-hidden="true">Ritratti personalizzati👨🏻‍🎨</span>
+        <span aria-hidden="true">Caricature Digitali🤖</span>
+        <span aria-hidden="true">Caricature handmade✍🏼</span>
+        <span aria-hidden="true">Caricature del tuo cucciolo!🐶😻</span>
+        <span aria-hidden="true">File pronti per la stampa📄</span>
       </p>
       <div id="caricature-gallery" class="gallery" aria-label="Esempi di caricature">
         <div class="gallery__fallback">
@@ -46,6 +43,8 @@
           <img src="../work/content/mignatura1.png" alt="Miniatura di caricatura 1">
         </div>
       </div>
+      <img class="intro__color-band" src="./art/banda-colorata.png" alt="" aria-hidden="true">
+      </div>
       <span class="caption-index intro__caption-title" data-reveal>01/Il mio lavoro</span>
       <button class="intro__caption" type="button" aria-expanded="false" aria-controls="delivery-note" data-reveal>
         <span class="frame-handle frame-handle--tl" aria-hidden="true"></span><span class="frame-handle frame-handle--tm" aria-hidden="true"></span><span class="frame-handle frame-handle--tr" aria-hidden="true"></span>
@@ -54,12 +53,12 @@
         <span class="intro__caption-copy">Realizzo caricature personalizzate, disegnate a mano o in formato vettoriale, curando espressioni, abbigliamento, accessori e dettagli che raccontano la personalità di ogni soggetto. Ogni illustrazione è progettata su misura, seguendo le richieste e le preferenze del cliente.</span>
       </button>
       <div id="delivery-note" class="delivery-note" hidden><span class="frame-handle frame-handle--tl" aria-hidden="true"></span><span class="frame-handle frame-handle--tr" aria-hidden="true"></span><span class="frame-handle frame-handle--bl" aria-hidden="true"></span><span class="frame-handle frame-handle--br" aria-hidden="true"></span>Tempi di consegna rapidi, con possibilità di usufruire di un servizio prioritario.</div>
+      <div class="scroll-hands"><div class="scroll-hands__sticky"><h2 id="services-title" class="scroll-hands__title" aria-label="Come la immagini?"><span class="frame-handle frame-handle--tl" aria-hidden="true"></span><span class="frame-handle frame-handle--tm" aria-hidden="true"></span><span class="frame-handle frame-handle--tr" aria-hidden="true"></span><span class="frame-handle frame-handle--ml" aria-hidden="true"></span><span class="frame-handle frame-handle--mr" aria-hidden="true"></span><span class="frame-handle frame-handle--bl" aria-hidden="true"></span><span class="frame-handle frame-handle--bm" aria-hidden="true"></span><span class="frame-handle frame-handle--br" aria-hidden="true"></span><img class="scroll-hands__word scroll-hands__word--come" src="./art/come-txt.png" alt=""><img class="scroll-hands__word scroll-hands__word--la" src="./art/la-txt.png" alt=""><img class="scroll-hands__word scroll-hands__word--immagini" src="./art/immagini-txt.png" alt=""></h2><img class="scroll-hands__graphic" src="./art/mano-grafica.png" alt="" aria-hidden="true"><img class="scroll-hands__mesh" src="./art/mano-mesh.png" alt="" aria-hidden="true"></div></div>
     </section>
     <section class="services" aria-labelledby="services-title">
       <div class="section-heading" data-reveal>
         <span class="caption-index">02/Scegli la tua caricatura</span>
-        <h2 id="services-title">Come la immagini?</h2>
-        <p>Gira le card per scoprire cosa include ogni servizio e i relativi tempi di realizzazione.</p>
+        <p class="services__description-frame"><span class="frame-handle frame-handle--tl" aria-hidden="true"></span><span class="frame-handle frame-handle--tm" aria-hidden="true"></span><span class="frame-handle frame-handle--tr" aria-hidden="true"></span><span class="frame-handle frame-handle--ml" aria-hidden="true"></span><span class="frame-handle frame-handle--mr" aria-hidden="true"></span><span class="frame-handle frame-handle--bl" aria-hidden="true"></span><span class="frame-handle frame-handle--bm" aria-hidden="true"></span><span class="frame-handle frame-handle--br" aria-hidden="true"></span>Gira le card per scoprire cosa include ogni servizio e i relativi tempi di realizzazione.</p>
       </div>
       <div id="caricature-services" class="services__grid" data-reveal>
         <details class="service-fallback"><summary><img src="../work/content/caricatura1.png" alt=""><span>Caricatura vettoriale singola</span></summary><div><p>Persona in versione cartoon, vestiario preferenziale, tre oggetti specifici, alta definizione per la stampa, dimensioni personalizzate, a colori o in bianco e nero.</p><p>Tempo: 3 giorni lavorativi<br>Prioritario: 2 giorni lavorativi</p></div></details>

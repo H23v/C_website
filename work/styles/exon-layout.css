@@ -17,7 +17,7 @@ body::before, body::after {
 
 body::before {
   inset: -18px;
-  background: linear-gradient(#00000024, #00000024), url("./content/exon-forest.webp") center / cover no-repeat;
+  background: linear-gradient(#00000024, #00000024), url("../content/exon-forest.webp") center / cover no-repeat;
   translate: var(--forest-x, 0px) var(--forest-y, 0px);
   transition: translate 850ms ease-out;
 }
