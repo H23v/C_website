@@ -41,8 +41,22 @@ const galleryGroups = {
 };
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const inlineExpansion = document.body.classList.contains('art-page--3d');
 const isVideo = file => /\.mp4$/i.test(file);
 const mediaUrl = file => new URL(`./opere/${file}`, document.baseURI).href;
+
+function updateExpandedAspect(figure, media) {
+  if (!inlineExpansion || !figure.classList.contains('is-expanded')) return;
+  const width = media instanceof HTMLVideoElement ? media.videoWidth : media.naturalWidth;
+  const height = media instanceof HTMLVideoElement ? media.videoHeight : media.naturalHeight;
+  if (!width || !height) {
+    media.addEventListener(media instanceof HTMLVideoElement ? 'loadedmetadata' : 'load', () => updateExpandedAspect(figure, media), { once: true });
+    return;
+  }
+  const ratio = width / height;
+  figure.style.setProperty('--expanded-ratio', String(ratio));
+  figure.style.setProperty('--expanded-width', `${Math.min(width, 1200, Math.max(300, window.innerHeight * .78 * ratio))}px`);
+}
 
 for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
   const files = galleryGroups[tile.dataset.gallery];
@@ -102,10 +116,12 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
   function show(index) {
     active = (index + files.length) % files.length;
     const newMedia = getMedia(active);
-    tile.setAttribute('aria-label', `Apri ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length} in una nuova scheda`);
+    tile.setAttribute('aria-label', inlineExpansion
+      ? `${figure.classList.contains('is-expanded') ? 'Riduci' : 'Espandi'} ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length}`
+      : `Apri ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length} in una nuova scheda`);
     buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === active)));
     const request = ++requestId;
-    if (displayedMedia === newMedia) return;
+    if (displayedMedia === newMedia) { updateExpandedAspect(figure, newMedia); return; }
     const transition = () => {
       if (request !== requestId) return;
       const oldMedia = displayedMedia;
@@ -116,6 +132,7 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
       newMedia.classList.remove('is-visible');
       tile.insertBefore(newMedia, zoom);
       displayedMedia = newMedia;
+      updateExpandedAspect(figure, newMedia);
       if (oldMedia instanceof HTMLVideoElement) oldMedia.pause();
       if (newMedia instanceof HTMLVideoElement) newMedia.play().catch(() => {});
       requestAnimationFrame(() => {
@@ -130,11 +147,51 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
   }
 
   tile.addEventListener('click', () => {
+    if (inlineExpansion) {
+      const positions = reducedMotion.matches ? null : new Map(
+        [...artFeed.querySelectorAll('.art-tile')].map(item => [item, item.getBoundingClientRect()])
+      );
+      const wasExpanded = figure.classList.contains('is-expanded');
+      artFeed.querySelectorAll('.art-tile.is-expanded').forEach(item => {
+        item.classList.remove('is-expanded');
+        item.querySelector('.art-tile__button')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasExpanded) {
+        figure.classList.add('is-expanded');
+        tile.setAttribute('aria-expanded', 'true');
+        locked = true;
+        clearTimeout(autoplayTimer);
+        if (displayedMedia instanceof HTMLVideoElement && displayedMedia.src !== mediaUrl(files[active])) {
+          displayedMedia.src = mediaUrl(files[active]);
+          displayedMedia.load();
+          displayedMedia.addEventListener('loadedmetadata', () => updateExpandedAspect(figure, displayedMedia), { once: true });
+          displayedMedia.play().catch(() => {});
+        }
+        updateExpandedAspect(figure, displayedMedia);
+      }
+      tile.setAttribute('aria-label', `${wasExpanded ? 'Espandi' : 'Riduci'} ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length}`);
+      if (positions) {
+        for (const [item, before] of positions) {
+          if (item === figure) continue;
+          const after = item.getBoundingClientRect();
+          const dx = before.left - after.left;
+          const dy = before.top - after.top;
+          if (dx || dy) item.animate([
+            { transform: `translate(${dx}px, ${dy}px)` },
+            { transform: 'translate(0, 0)' }
+          ], { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        }
+      }
+      updateGradualBlur();
+      return;
+    }
     const viewer = new URL('./media-viewer.html', document.baseURI);
     viewer.searchParams.set('file', files[active]);
     viewer.searchParams.set('title', tile.dataset.title || 'Opera');
     window.open(viewer.href, '_blank', 'noopener');
   });
+
+  if (inlineExpansion) tile.setAttribute('aria-expanded', 'false');
 
   show(0);
   const imageIndexes = files.map((file, index) => !isVideo(file) ? index : -1).filter(index => index >= 0);

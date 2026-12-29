@@ -48,15 +48,18 @@ function syncProjectVideoControls(host) {
       if (video.paused && !video.ended && video.dataset.userPaused !== 'true' && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
     }
   }
-  state.controls.hidden = !video;
+  state.controls.hidden = !video || Boolean(host.closest('.art-page--3d .art-tile:not(.is-expanded)'));
   if (!video) return;
-  const playSymbol = video.paused || video.ended ? '▶' : 'Ⅱ';
-  const volumeSymbol = video.muted ? '◖×' : '◖))';
+  const playSymbol = video.paused || video.ended ? '\u25b6' : 'I I';
+  const volumeSymbol = video.muted ? '\ud83d\udc64' : '\ud83d\udde3';
   if (state.play.textContent !== playSymbol) state.play.textContent = playSymbol;
   state.play.setAttribute('aria-label', video.paused || video.ended ? 'Riproduci video' : 'Metti in pausa');
   if (state.volume.textContent !== volumeSymbol) state.volume.textContent = volumeSymbol;
   state.volume.setAttribute('aria-label', video.muted ? 'Attiva audio' : 'Disattiva audio');
-  state.fullscreen.setAttribute('aria-label', document.fullscreenElement === host ? 'Esci da schermo intero' : 'Schermo intero');
+  const expanded = document.fullscreenElement === host;
+  state.fullscreen.dataset.expanded = String(expanded);
+  state.fullscreen.setAttribute('aria-label', expanded ? 'Esci da schermo intero' : 'Schermo intero');
+  if (state.fullscreen.textContent !== (expanded ? '' : '\u26f6')) state.fullscreen.textContent = expanded ? '' : '\u26f6';
 }
 
 function attachProjectVideoControls(host) {
@@ -73,7 +76,7 @@ function attachProjectVideoControls(host) {
   play.className = 'project-video-play';
   volume.className = 'project-video-volume';
   fullscreen.className = 'project-video-fullscreen';
-  fullscreen.textContent = '⛶';
+  fullscreen.textContent = '\u26f6';
   controls.append(play, volume, fullscreen);
   host.append(controls);
   const state = { controls, play, volume, fullscreen, video: null, sync: () => syncProjectVideoControls(host) };

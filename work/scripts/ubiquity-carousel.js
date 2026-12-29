@@ -8,6 +8,7 @@ const ubiquityReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let ubiquityVisible = [];
 let ubiquityButtons = [];
 let ubiquityIndex = 0;
+let ubiquityCategory = null;
 let ubiquityHovering = false;
 let ubiquityLocked = false;
 let ubiquityTimer = 0;
@@ -42,8 +43,9 @@ function scheduleUbiquityAutoplay() {
 }
 
 function selectUbiquityCategory(category) {
-  ubiquityTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.ubiquityFilter === category)));
-  ubiquityVisible = ubiquityImages.filter(image => image.dataset.category === category);
+  ubiquityCategory = category === ubiquityCategory ? null : category;
+  ubiquityTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.ubiquityFilter === ubiquityCategory)));
+  ubiquityVisible = ubiquityImages.filter(image => !ubiquityCategory || image.dataset.category === ubiquityCategory);
   ubiquityLocked = false;
   ubiquityButtons = ubiquityVisible.map((image, index) => {
     const button = document.createElement('button');
@@ -88,4 +90,4 @@ ubiquityCarousel.addEventListener('keydown', event => {
   showUbiquity(ubiquityIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
 window.addEventListener('pagehide', () => clearTimeout(ubiquityTimer));
-selectUbiquityCategory('exhibition');
+selectUbiquityCategory(null);

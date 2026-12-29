@@ -7,7 +7,7 @@ const norReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const norZones = [...norGallery.querySelectorAll('.nor-zone')];
 const norCursor = document.querySelector('#norCursor');
 const norCursorLabel = document.querySelector('#norCursorLabel');
-let norCategory = 'all';
+let norCategory = null;
 let norVisibleSlides = [];
 let norIndex = 0;
 let norAutoplayTimer = 0;
@@ -118,9 +118,9 @@ function showNorSlide(index) {
 }
 
 function selectNorCategory(category) {
-  norCategory = category;
-  norTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.norFilter === category)));
-  norVisibleSlides = norSlides.filter(slide => category === 'all' || slide.dataset.categories.split(' ').includes(category));
+  norCategory = category === norCategory ? null : category;
+  norTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.norFilter === norCategory)));
+  norVisibleSlides = norSlides.filter(slide => !norCategory || norCategory === 'all' || slide.dataset.categories.split(' ').includes(norCategory));
   norNumbers.replaceChildren(...norVisibleSlides.map((slide, index) => {
     const button = document.createElement('button');
     button.type = 'button';

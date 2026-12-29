@@ -59,6 +59,15 @@ html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: n
   background-repeat: no-repeat;
 }
 .art-page--3d .art-tile__zoom { display: none; }
+.art-page--3d .art-tile:not(.is-expanded) .project-video-controls { display: none; }
+.art-page--3d .art-tile.is-expanded { grid-column: 1 / -1; }
+.art-page--3d .art-tile.is-expanded .art-tile__stage,
+.art-page--3d .art-tile.is-expanded > .art-tile__button {
+  width: min(100%, var(--expanded-width, 1000px));
+  margin-inline: auto;
+}
+.art-page--3d .art-tile.is-expanded .art-tile__button { aspect-ratio: var(--expanded-ratio, 1); cursor: zoom-out; }
+.art-page--3d .art-tile.is-expanded .art-tile__media { object-fit: contain; transform: none !important; }
 .art-tile figcaption { display: flex; justify-content: space-between; gap: .75rem; margin-top: .5rem; color: #575154; font: 1.15rem/1.2 "Crimson Text", Georgia, serif; }
 .art-tile figcaption span { color: #8b8588; white-space: nowrap; }
 .art-tile__numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .35rem; margin-top: .55rem; font: 15px/1.2 "Lyon Text", "Crimson Text", Georgia, serif; }
