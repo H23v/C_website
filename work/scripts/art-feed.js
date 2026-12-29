@@ -45,6 +45,26 @@ const inlineExpansion = document.body.classList.contains('art-page--3d');
 const isVideo = file => /\.mp4$/i.test(file);
 const mediaUrl = file => new URL(`./opere/${file}`, document.baseURI).href;
 
+function layoutArtGrid() {
+  if (!inlineExpansion) return;
+  const tiles = artFeed.querySelectorAll('.art-tile');
+  if (!matchMedia('(min-width: 641px)').matches) {
+    tiles.forEach(item => { item.style.gridRowEnd = ''; });
+    return;
+  }
+  const grid = artFeed.querySelector('.art-feed__grid');
+  const styles = getComputedStyle(grid);
+  const row = parseFloat(styles.gridAutoRows) || 8;
+  const gap = parseFloat(styles.rowGap) || 0;
+  tiles.forEach(item => {
+    const button = item.querySelector('.art-tile__button');
+    const numbers = item.querySelector('.art-tile__numbers');
+    const numbersHeight = numbers ? numbers.offsetHeight + (parseFloat(getComputedStyle(numbers).marginTop) || 0) : 0;
+    const contentHeight = button.offsetHeight + numbersHeight;
+    item.style.gridRowEnd = `span ${Math.max(1, Math.ceil((contentHeight + gap) / (row + gap)))}`;
+  });
+}
+
 function updateExpandedAspect(figure, media) {
   if (!inlineExpansion || !figure.classList.contains('is-expanded')) return;
   const width = media instanceof HTMLVideoElement ? media.videoWidth : media.naturalWidth;
@@ -55,7 +75,9 @@ function updateExpandedAspect(figure, media) {
   }
   const ratio = width / height;
   figure.style.setProperty('--expanded-ratio', String(ratio));
+  figure.style.setProperty('--expanded-columns', String(ratio < .95 ? 1 : ratio > 2.4 ? 3 : 2));
   figure.style.setProperty('--expanded-width', `${Math.min(width, 1200, Math.max(300, window.innerHeight * .78 * ratio))}px`);
+  layoutArtGrid();
 }
 
 for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
@@ -148,41 +170,51 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
 
   tile.addEventListener('click', () => {
     if (inlineExpansion) {
+      const desktopExpansion = matchMedia('(min-width: 641px)').matches;
       const positions = reducedMotion.matches ? null : new Map(
         [...artFeed.querySelectorAll('.art-tile')].map(item => [item, item.getBoundingClientRect()])
       );
+      if (desktopExpansion && positions) {
+        for (const item of positions.keys()) item.getAnimations().forEach(animation => animation.cancel());
+      }
       const wasExpanded = figure.classList.contains('is-expanded');
-      artFeed.querySelectorAll('.art-tile.is-expanded').forEach(item => {
-        item.classList.remove('is-expanded');
-        item.querySelector('.art-tile__button')?.setAttribute('aria-expanded', 'false');
-      });
-      if (!wasExpanded) {
-        figure.classList.add('is-expanded');
-        tile.setAttribute('aria-expanded', 'true');
-        locked = true;
-        clearTimeout(autoplayTimer);
-        if (displayedMedia instanceof HTMLVideoElement && displayedMedia.src !== mediaUrl(files[active])) {
-          displayedMedia.src = mediaUrl(files[active]);
-          displayedMedia.load();
-          displayedMedia.addEventListener('loadedmetadata', () => updateExpandedAspect(figure, displayedMedia), { once: true });
-          displayedMedia.play().catch(() => {});
+      const applyExpansion = () => {
+        artFeed.querySelectorAll('.art-tile.is-expanded').forEach(item => {
+          item.classList.remove('is-expanded');
+          item.querySelector('.art-tile__button')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasExpanded) {
+          figure.classList.add('is-expanded');
+          tile.setAttribute('aria-expanded', 'true');
+          locked = true;
+          clearTimeout(autoplayTimer);
+          if (displayedMedia instanceof HTMLVideoElement && displayedMedia.src !== mediaUrl(files[active])) {
+            displayedMedia.src = mediaUrl(files[active]);
+            displayedMedia.load();
+            displayedMedia.addEventListener('loadedmetadata', () => updateExpandedAspect(figure, displayedMedia), { once: true });
+            displayedMedia.play().catch(() => {});
+          }
+          updateExpandedAspect(figure, displayedMedia);
         }
-        updateExpandedAspect(figure, displayedMedia);
-      }
-      tile.setAttribute('aria-label', `${wasExpanded ? 'Espandi' : 'Riduci'} ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length}`);
-      if (positions) {
-        for (const [item, before] of positions) {
-          if (item === figure) continue;
-          const after = item.getBoundingClientRect();
-          const dx = before.left - after.left;
-          const dy = before.top - after.top;
-          if (dx || dy) item.animate([
-            { transform: `translate(${dx}px, ${dy}px)` },
-            { transform: 'translate(0, 0)' }
-          ], { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        tile.setAttribute('aria-label', `${wasExpanded ? 'Espandi' : 'Riduci'} ${isVideo(files[active]) ? 'video' : 'immagine'} ${active + 1} di ${files.length}`);
+        layoutArtGrid();
+        if (positions) {
+          for (const [item, before] of positions) {
+            if (item === figure && !desktopExpansion) continue;
+            const after = item.getBoundingClientRect();
+            const dx = before.left - after.left;
+            const dy = before.top - after.top;
+            const sx = desktopExpansion ? before.width / after.width : 1;
+            const sy = desktopExpansion ? before.height / after.height : 1;
+            if (dx || dy || sx !== 1 || sy !== 1) item.animate([
+              { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, transformOrigin: 'top left' },
+              { transform: 'translate(0, 0)' }
+            ], { duration: desktopExpansion ? 720 : 480, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+          }
         }
-      }
-      updateGradualBlur();
+        updateGradualBlur();
+      };
+      applyExpansion();
       return;
     }
     const viewer = new URL('./media-viewer.html', document.baseURI);
@@ -212,3 +244,5 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
     window.addEventListener('pagehide', () => clearTimeout(autoplayTimer), { once: true });
   }
 }
+layoutArtGrid();
+window.addEventListener('resize', layoutArtGrid);

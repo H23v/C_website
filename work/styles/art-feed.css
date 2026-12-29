@@ -78,6 +78,14 @@ html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: n
 .art-tile__numbers button[aria-current="true"]:hover,
 .art-tile__numbers button[aria-current="true"]:focus-visible { color: #b94cab; }
 
+@media (min-width: 641px) {
+  .art-page--3d .art-feed__grid { grid-auto-flow: row dense; grid-auto-rows: 8px; }
+  .art-page--3d .art-tile { align-self: start; }
+  .art-page--3d .art-tile.is-expanded { grid-column: span var(--expanded-columns, 2); }
+  .art-page--3d .art-tile.is-expanded .art-tile__stage,
+  .art-page--3d .art-tile.is-expanded > .art-tile__button { width: 100%; }
+}
+
 .art-description { max-width: 38rem; margin: 2.5rem auto 0; color: #4b484a; font: 400 .78rem/1.5 "Lyon Text", "Crimson Text", Georgia, serif; text-align: center; }
 
 .gradual-blur { position: fixed; inset: auto 0 0; z-index: 5; height: 6rem; pointer-events: none; opacity: var(--gradual-blur-reveal, 1); transition: opacity .3s ease-out; }
