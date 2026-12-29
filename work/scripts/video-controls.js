@@ -48,7 +48,7 @@ function syncProjectVideoControls(host) {
       if (video.paused && !video.ended && video.dataset.userPaused !== 'true' && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
     }
   }
-  state.controls.hidden = !video || Boolean(host.closest('.art-page--3d .art-tile:not(.is-expanded)'));
+  state.controls.hidden = !video || video.loop || Boolean(video.closest('[data-gif-like]')) || Boolean(host.closest('.art-page--3d .art-tile:not(.is-expanded)'));
   if (!video) return;
   const playSymbol = video.paused || video.ended ? '\u25b6' : 'I I';
   const volumeSymbol = video.muted ? '\ud83d\udc64' : '\ud83d\udde3';

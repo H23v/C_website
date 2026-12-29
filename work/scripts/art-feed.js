@@ -190,6 +190,7 @@ for (const tile of artFeed.querySelectorAll('.art-tile__button')) {
           clearTimeout(autoplayTimer);
           if (displayedMedia instanceof HTMLVideoElement && displayedMedia.src !== mediaUrl(files[active])) {
             displayedMedia.src = mediaUrl(files[active]);
+            displayedMedia.loop = false;
             displayedMedia.load();
             displayedMedia.addEventListener('loadedmetadata', () => updateExpandedAspect(figure, displayedMedia), { once: true });
             displayedMedia.play().catch(() => {});
