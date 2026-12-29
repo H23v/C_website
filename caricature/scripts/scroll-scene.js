@@ -108,11 +108,17 @@ function showTitleForCard(card) {
   const source = titleImages[index % titleImages.length].src;
   if (galleryTitleImage.getAttribute('src') !== source) galleryTitleImage.src = source;
 }
-gallery.addEventListener('pointermove', event => showTitleForCard(event.target.closest('.bounce-cards__card')));
 gallery.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') {
+    event.stopPropagation();
+    return;
+  }
+  showTitleForCard(event.target.closest('.bounce-cards__card'));
+}, { capture: true, passive: true });
+gallery.addEventListener('pointerdown', event => {
+  showTitleForCard(event.target.closest('.bounce-cards__card'));
   if (event.pointerType === 'touch') event.stopPropagation();
 }, { capture: true, passive: true });
-gallery.addEventListener('pointerdown', event => showTitleForCard(event.target.closest('.bounce-cards__card')));
 gallery.addEventListener('focusin', event => showTitleForCard(event.target.closest('.bounce-cards__card')));
 gallery.addEventListener('pointerleave', event => {
   if (event.pointerType === 'mouse') galleryTitleImage.src = defaultTitle;
