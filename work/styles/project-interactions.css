@@ -1,0 +1,25 @@
+.work-pointless__carousel-numbers button { --project-rest-color: #8e898e; }
+.work-pointless__carousel-numbers button[aria-current="true"] { --project-rest-color: #3d393d; }
+.nor-numbers button { --project-rest-color: #969096; }
+.nor-numbers button[aria-current="true"] { --project-rest-color: #3e3e3e; }
+.art-tile__numbers button { --project-rest-color: #8e898e; }
+.art-tile__numbers button[aria-current="true"] { --project-rest-color: #383438; }
+.nor-tags button, .ubiquity-tags button { --project-rest-color: #888; }
+.nor-tags button[aria-pressed="true"], .ubiquity-tags button[aria-pressed="true"] { --project-rest-color: #3e3e3e; }
+
+.project-hover-ink.is-hovering { animation: project-ink-in .8s ease-in-out both; }
+.project-hover-ink.is-leaving { animation: project-ink-out 1.05s ease-in-out both; }
+@keyframes project-ink-in {
+  0% { color: var(--project-rest-color); }
+  55% { color: #ffd3ff; }
+  100% { color: #ff00ff; }
+}
+@keyframes project-ink-out {
+  0% { color: var(--project-leave-color, #ff00ff); }
+  45% { color: #ffd3ff; }
+  100% { color: var(--project-rest-color); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-hover-ink.is-hovering, .project-hover-ink.is-leaving { animation: none; }
+  .project-hover-ink:is(:hover, :focus-visible) { color: #ff00ff; }
+}

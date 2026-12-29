@@ -16,11 +16,10 @@
 }
 .nor-tags button[aria-pressed="true"] { color: #3e3e3e; }
 .nor-tags button:hover, .nor-tags button:focus-visible { color: #c740b8; }
-.nor-gallery { background: #17141a; }
+.nor-gallery { border: 0; background: #ebe8e9; }
 .nor-zone { position: absolute; top: 0; bottom: 0; z-index: 4; width: 50%; padding: 0; border: 0; background: transparent; cursor: none; }
 .nor-zone--previous { left: 0; }
 .nor-zone--next { right: 0; }
-.nor-gallery.has-controls .nor-zone { display: none; }
 .nor-zone:focus-visible { outline: 1px solid rgba(255,255,255,.55); outline-offset: -2px; }
 .nor-slide { position: absolute; inset: 0; display: none; }
 .nor-slide.is-active { display: block; }
@@ -30,8 +29,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #17141a;
+  object-fit: cover;
+  object-position: center;
+  background: #ebe8e9;
 }
 .nor-numbers {
   display: flex;

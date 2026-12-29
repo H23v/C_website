@@ -774,6 +774,10 @@
   <link rel="stylesheet" href="./styles/detail-carousel.css">
   <link rel="stylesheet" href="./styles/norumbra.css">
   <link rel="stylesheet" href="./styles/project-featured.css">
+  <link rel="stylesheet" href="./styles/project-interactions.css">
+  <link rel="stylesheet" href="./styles/video-controls.css">
+  <script src="./scripts/project-interactions.js" defer></script>
+  <script src="./scripts/video-controls.js" defer></script>
   <link rel="stylesheet" href="../shared/e-ink.css">
   <script src="../shared/background-symbols.js" defer></script>
   <script src="./scripts/norumbra.js" defer></script>
@@ -793,7 +797,7 @@
       <div class="work-pointless__content-width">
         <p class="work-pointless__year">2026</p>
         <h1 class="work-pointless__title">Nor/umbra</h1>
-        <p class="work-pointless__meta">Opera Video · Animazione 2D · HACK</p>
+        <p class="work-pointless__meta">Opera Video · Animazione 3D · Motion Graphics · HACK</p>
       </div>
     </section>
     <section class="work-pointless__section">
@@ -809,16 +813,16 @@
           <div class="work-pointless__hero-media nor-gallery" aria-label="Galleria Nor/umbra" tabindex="0">
             <button class="nor-zone nor-zone--previous" type="button" aria-label="Previous slide"></button>
             <button class="nor-zone nor-zone--next" type="button" aria-label="Next slide"></button>
-            <div class="nor-slide is-active" data-categories="render" data-caption="Render · corridoio"><video src="./content/norumbra/render-corridoio.mp4" muted loop playsinline preload="metadata"></video></div>
-            <div class="nor-slide" data-categories="motion" data-caption="Macchina rotante · motion graphics"><video class="work-pointless__video-player" poster="./previews/norumbra.webp" preload="metadata" playsinline controls><source src="./content/norumbra.mp4" type="video/mp4"></video></div>
-            <div class="nor-slide" data-categories="motion" data-caption="Uomini · motion graphics"><video src="./content/norumbra/uomini-motion.mp4" muted loop playsinline preload="metadata"></video></div>
-            <div class="nor-slide" data-categories="motion character" data-caption="Creatura · motion graphics"><video src="./content/norumbra/creature-motion.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide is-active" data-categories="render" data-caption="Render · corridoio"><video src="./content/norumbra/render-corridoio.mp4" autoplay muted playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Macchina rotante · motion graphics"><video class="work-pointless__video-player" poster="./previews/norumbra.webp" autoplay muted playsinline preload="metadata"><source src="./content/norumbra.mp4" type="video/mp4"></video></div>
+            <div class="nor-slide" data-categories="motion" data-caption="Uomini · motion graphics"><video src="./content/norumbra/uomini-motion.mp4" autoplay muted playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="motion character" data-caption="Creatura · motion graphics"><video src="./content/norumbra/creature-motion.mp4" autoplay muted playsinline preload="metadata"></video></div>
             <div class="nor-slide" data-categories="motion" data-caption="Motion graphics · composizione"><img src="./content/norumbra/screen-motion.png" loading="lazy" alt="Composizione motion graphics in lavorazione"></div>
             <div class="nor-slide" data-categories="motion" data-caption="Motion graphics · timeline"><img src="./content/norumbra/screen-motion-2.png" loading="lazy" alt="Timeline del progetto motion graphics"></div>
-            <div class="nor-slide" data-categories="render" data-caption="Render · talk show"><video src="./content/norumbra/render-talkshow.mp4" muted loop playsinline preload="metadata"></video></div>
-            <div class="nor-slide" data-categories="render" data-caption="Render · Virgilio"><video src="./content/norumbra/render-virgilio.mp4" muted loop playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="render" data-caption="Render · talk show"><video src="./content/norumbra/render-talkshow.mp4" autoplay muted playsinline preload="metadata"></video></div>
+            <div class="nor-slide" data-categories="render" data-caption="Render · Virgilio"><video src="./content/norumbra/render-virgilio.mp4" autoplay muted playsinline preload="metadata"></video></div>
             <div class="nor-slide" data-categories="final" data-caption="Final result"><img src="./content/norumbra/finalresult.png" loading="lazy" alt="Scena finale di Nor/umbra"></div>
-            <div class="nor-slide" data-categories="final" data-caption="Titoli di coda · video finale"><video src="./content/norumbra/finalresult-titoli.mp4" data-playthrough muted loop playsinline preload="metadata" aria-label="Titoli di coda di Nor/umbra"></video></div>
+            <div class="nor-slide" data-categories="final" data-caption="Titoli di coda · video finale"><video src="./content/norumbra/finalresult-titoli.mp4" autoplay muted playsinline preload="metadata" aria-label="Titoli di coda di Nor/umbra"></video></div>
             <div class="nor-slide" data-categories="character" data-caption="Character"><img src="./content/norumbra/prsonaggio.png" loading="lazy" alt="Studio dei personaggi di Nor/umbra"></div>
           </div>
           <nav class="nor-numbers" aria-label="Contenuti della categoria"></nav>

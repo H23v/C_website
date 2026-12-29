@@ -13,7 +13,7 @@ html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: n
 }
 
 .art-heading { margin: 0 auto 2.2rem; text-align: center; font-family: "Crimson Text", Georgia, serif; }
-.art-heading__year { margin: 0 0 .25rem; color: #777; font-size: .95rem; }
+.art-heading__year { margin: 0 0 .25rem; color: #777; font-size: .95rem; text-align: left; }
 .art-heading h1 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.08; }
 .art-heading__meta { margin: .35rem 0 0; color: #747071; font-size: 1rem; font-style: italic; }
 
@@ -58,6 +58,7 @@ html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: n
     linear-gradient(currentColor 0 0) bottom right / 1.5px 6px;
   background-repeat: no-repeat;
 }
+.art-page--3d .art-tile__zoom { display: none; }
 .art-tile figcaption { display: flex; justify-content: space-between; gap: .75rem; margin-top: .5rem; color: #575154; font: 1.15rem/1.2 "Crimson Text", Georgia, serif; }
 .art-tile figcaption span { color: #8b8588; white-space: nowrap; }
 .art-tile__numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .35rem; margin-top: .55rem; font: 15px/1.2 "Lyon Text", "Crimson Text", Georgia, serif; }

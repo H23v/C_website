@@ -46,7 +46,7 @@ html:root::-webkit-scrollbar, html:root::-webkit-scrollbar:vertical { display: n
   box-shadow: none;
   color: #666;
   font: 400 1rem/1 "Crimson Text", Georgia, serif;
-  text-align: center;
+  text-align: left;
 }
 .featured-project .work-pointless__title,
 .featured-project .work-pointless__meta { text-align: center; }

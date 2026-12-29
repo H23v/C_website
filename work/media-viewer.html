@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Opera | Chiara Bertasini</title>
+  <link rel="stylesheet" href="./styles/video-controls.css">
+  <script src="./scripts/video-controls.js" defer></script>
   <style>
     html, body { width: 100%; min-height: 100%; margin: 0; }
     body { display: grid; place-items: center; min-height: 100dvh; padding: 2rem; box-sizing: border-box; background: #e8e8e6; color: #4e4d4d; font-family: "Times New Roman", Times, serif; }
@@ -23,7 +25,7 @@
       const video = /\.mp4$/i.test(file);
       const media = document.createElement(video ? 'video' : 'img');
       media.src = new URL(`./opere/${file}`, location.href).href;
-      if (video) { media.controls = true; media.autoplay = true; media.playsInline = true; }
+      if (video) { media.autoplay = true; media.muted = true; media.playsInline = true; }
       else media.alt = title;
       document.title = `${title} | Chiara Bertasini`;
       mount.replaceChildren(media);

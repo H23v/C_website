@@ -1,0 +1,42 @@
+.project-video-host { position: relative; }
+.art-tile__stage { position: relative; }
+.project-video-controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #221d25b8;
+  color: #fff;
+  box-shadow: 0 3px 12px #0004;
+  backdrop-filter: blur(7px);
+}
+.project-video-controls[hidden] { display: none; }
+.project-video-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 20px/1 Arial, sans-serif;
+}
+.project-video-controls button:hover,
+.project-video-controls button:focus-visible { background: #ffd3ff; color: #302333; }
+.project-video-controls button:focus-visible { outline: 2px solid #ff00ff; outline-offset: 2px; }
+.project-video-controls .project-video-volume { font-size: 19px; }
+.project-video-controls .project-video-fullscreen { font-size: 23px; }
+#media.project-video-host .project-video-controls { left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  .project-video-controls { left: 8px; bottom: 8px; padding: 3px; }
+  .project-video-controls button { width: 34px; height: 34px; }
+}

@@ -13,38 +13,107 @@ let norIndex = 0;
 let norAutoplayTimer = 0;
 let norGalleryHovered = false;
 let norNumbersHovered = false;
+let norAutoplayVersion = 0;
+let norVideoEndListener = null;
+
+function stopNorAutoplay() {
+  clearTimeout(norAutoplayTimer);
+  norAutoplayVersion += 1;
+  norVideoEndListener?.();
+  norVideoEndListener = null;
+}
+
+async function gifCycleDuration(image) {
+  const response = await fetch(image.currentSrc || image.src);
+  if (!response.ok) throw new Error('GIF not available');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (String.fromCharCode(...bytes.slice(0, 3)) !== 'GIF') throw new Error('Not a GIF');
+  let position = 13;
+  if (bytes[10] & 0x80) position += 3 * (2 ** ((bytes[10] & 7) + 1));
+  let frameDelay = 10;
+  let duration = 0;
+  const skipBlocks = () => {
+    while (position < bytes.length) {
+      const size = bytes[position++];
+      if (!size) break;
+      position += size;
+    }
+  };
+  while (position < bytes.length) {
+    const marker = bytes[position++];
+    if (marker === 0x3b) break;
+    if (marker === 0x21) {
+      const label = bytes[position++];
+      if (label === 0xf9) {
+        const size = bytes[position++];
+        frameDelay = bytes[position + 1] + (bytes[position + 2] << 8);
+        position += size + 1;
+      } else skipBlocks();
+    } else if (marker === 0x2c) {
+      const flags = bytes[position + 8];
+      position += 9;
+      if (flags & 0x80) position += 3 * (2 ** ((flags & 7) + 1));
+      position += 1;
+      skipBlocks();
+      duration += Math.max(2, frameDelay) * 10;
+      frameDelay = 10;
+    } else break;
+  }
+  return Math.max(1200, Math.min(120000, duration || 4600));
+}
 
 function scheduleNorAutoplay() {
-  clearTimeout(norAutoplayTimer);
-  if (norReducedMotion.matches) return;
-  const playthrough = norVisibleSlides[norIndex]?.querySelector('video[data-playthrough]');
-  const delay = playthrough ? Math.max(4600, (Number.isFinite(playthrough.duration) ? playthrough.duration : 66) * 1000) : 4600;
-  norAutoplayTimer = setTimeout(() => {
-    const film = norVisibleSlides[norIndex]?.querySelector('video[controls]');
-    if (document.hidden || norGalleryHovered || norNumbersHovered || (film && !film.paused && !film.ended)) {
-      scheduleNorAutoplay();
-      return;
-    }
+  stopNorAutoplay();
+  if (norReducedMotion.matches || document.hidden || norGalleryHovered || norNumbersHovered) return;
+  const slide = norVisibleSlides[norIndex];
+  if (!slide) return;
+  const version = norAutoplayVersion;
+  const advance = () => {
+    if (version !== norAutoplayVersion) return;
+    if (document.hidden || norGalleryHovered || norNumbersHovered) return;
     showNorSlide(norIndex + 1);
-  }, delay);
+  };
+  const video = slide.querySelector('video');
+  if (video) {
+    if (video.ended) { advance(); return; }
+    if (video.dataset.userPaused === 'true') return;
+    video.addEventListener('ended', advance, { once: true });
+    norVideoEndListener = () => video.removeEventListener('ended', advance);
+    return;
+  }
+  const image = slide.querySelector('img');
+  if (image && /\.gif(?:$|[?#])/i.test(image.currentSrc || image.src)) {
+    gifCycleDuration(image).then(delay => {
+      if (version === norAutoplayVersion) norAutoplayTimer = setTimeout(advance, delay);
+    }).catch(() => {
+      if (version === norAutoplayVersion) norAutoplayTimer = setTimeout(advance, 4600);
+    });
+    return;
+  }
+  norAutoplayTimer = setTimeout(advance, 4600);
 }
 
 function showNorSlide(index) {
   if (!norVisibleSlides.length) return;
+  stopNorAutoplay();
   norIndex = (index + norVisibleSlides.length) % norVisibleSlides.length;
   const activeSlide = norVisibleSlides[norIndex];
   norSlides.forEach(slide => {
     slide.classList.toggle('is-active', slide === activeSlide);
     slide.querySelector('video')?.pause();
   });
-  norGallery.classList.toggle('has-controls', Boolean(activeSlide.querySelector('video[controls]')));
   norCursor.classList.remove('is-active');
   [...norNumbers.children].forEach((button, buttonIndex) => {
     button.setAttribute('aria-current', String(buttonIndex === norIndex));
   });
   norCaption.textContent = activeSlide.dataset.caption;
-  const video = activeSlide.querySelector('video[loop]');
-  if (video && !norReducedMotion.matches) video.play().catch(() => {});
+  const video = activeSlide.querySelector('video');
+  if (video) {
+    video.loop = false;
+    delete video.dataset.userPaused;
+    video.currentTime = 0;
+    if (!norReducedMotion.matches) video.play().catch(() => {});
+  }
   scheduleNorAutoplay();
 }
 
@@ -93,5 +162,9 @@ norGallery.addEventListener('keydown', event => {
   showNorSlide(norIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
 norReducedMotion.addEventListener('change', () => showNorSlide(norIndex));
-window.addEventListener('pagehide', () => clearTimeout(norAutoplayTimer));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopNorAutoplay();
+  else scheduleNorAutoplay();
+});
+window.addEventListener('pagehide', stopNorAutoplay);
 selectNorCategory(norCategory);
