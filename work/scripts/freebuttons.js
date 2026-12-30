@@ -76,7 +76,7 @@ function updateMode(nextMode) {
   stopButton.setAttribute('aria-pressed', String(mode === 'paused'));
   editButton.setAttribute('aria-pressed', String(mode === 'edit'));
   modeStatus.textContent = mode === 'playing' ? '[ auto : on ]' : mode === 'edit' ? '[ edit : on ]' : '[ auto : off ]';
-  if (mode === 'playing') generationTimer = setInterval(spawnButton, 5000);
+  if (mode === 'playing') generationTimer = setInterval(spawnButton, 420);
   if (mode !== 'edit') finishEditing(true);
 }
 
@@ -99,7 +99,9 @@ function spawnButton() {
   const rect = button.getBoundingClientRect();
   button.style.left = `${Math.round(Math.random() * Math.max(0, innerWidth - rect.width - 16) + 8)}px`;
   button.style.top = `${Math.round(Math.random() * Math.max(0, innerHeight - rect.height - 16) + 8)}px`;
-  if (generatedButtons().length > 140) generatedButtons()[0].remove();
+  // Keep the pattern growing beyond the first full screen. Recycle only at a
+  // generous safety limit so a page left open for hours remains responsive.
+  if (buttonCanvas.childElementCount > 2400) buttonCanvas.firstElementChild?.remove();
 }
 
 function finishEditing(save) {
@@ -238,23 +240,29 @@ stopButton.addEventListener('click', () => updateMode('paused'));
 editButton.addEventListener('click', () => updateMode(mode === 'edit' ? 'paused' : 'edit'));
 refreshButton.addEventListener('click', () => location.reload());
 
-function channelHex(value) { return Number(value).toString(16).padStart(2, '0'); }
-function setPalette(kind, values, custom = true) {
-  const [red, green, blue] = values.map(Number);
-  const hex = `#${channelHex(red)}${channelHex(green)}${channelHex(blue)}`;
+function normalizedHex(value) {
+  const raw = value.trim().replace(/^#/, '');
+  if (/^[\da-f]{3}$/i.test(raw)) return `#${[...raw].map(char => char + char).join('').toUpperCase()}`;
+  return /^[\da-f]{6}$/i.test(raw) ? `#${raw.toUpperCase()}` : null;
+}
+function setPalette(kind, property, value) {
+  const hex = normalizedHex(value);
+  if (!hex) return false;
   const panel = document.querySelector(kind === 'background' ? '#backgroundPalette' : '#buttonPalette');
-  panel.querySelector('output').textContent = hex.toUpperCase();
-  panel.querySelectorAll('input').forEach((input, index) => {
-    input.value = values[index];
-    input.nextElementSibling.textContent = values[index];
-  });
-  if (kind === 'background') {
-    document.body.style.setProperty('--canvas-bg', hex);
-    document.body.classList.toggle('has-custom-background', custom);
-  } else {
-    document.body.style.setProperty('--button-bg', hex);
-    document.body.style.setProperty('--button-fg', red * .299 + green * .587 + blue * .114 < 135 ? '#fff' : '#111');
+  const row = panel.querySelectorAll('label')[property === 'fill' ? 0 : 1];
+  row.querySelector('input[type="color"]').value = hex;
+  row.querySelector('.hex-input').value = hex.slice(1);
+  const variable = kind === 'background'
+    ? '--canvas-bg'
+    : property === 'fill' ? '--button-bg' : '--button-stroke';
+  document.body.style.setProperty(variable, hex);
+  if (kind === 'background' && property === 'fill') document.body.classList.add('has-custom-background');
+  if (kind === 'button') {
+    const fill = getComputedStyle(document.body).getPropertyValue('--button-bg').trim();
+    const rgb = [1, 3, 5].map(index => parseInt(fill.slice(index, index + 2), 16));
+    document.body.style.setProperty('--button-fg', rgb[0] * .299 + rgb[1] * .587 + rgb[2] * .114 < 135 ? '#fff' : '#111');
   }
+  return true;
 }
 for (const kind of ['background', 'button']) {
   const panel = document.querySelector(kind === 'background' ? '#backgroundPalette' : '#buttonPalette');
@@ -266,7 +274,20 @@ for (const kind of ['background', 'button']) {
     panel.hidden = !opening;
     trigger.setAttribute('aria-expanded', String(opening));
   });
-  panel.addEventListener('input', () => setPalette(kind, [...panel.querySelectorAll('input')].map(input => input.value)));
+  panel.querySelectorAll('label').forEach((row, index) => {
+    const property = index === 0 ? 'fill' : 'stroke';
+    const picker = row.querySelector('input[type="color"]');
+    const field = row.querySelector('.hex-input');
+    picker.addEventListener('input', () => setPalette(kind, property, picker.value));
+    field.addEventListener('input', () => {
+      field.setCustomValidity(normalizedHex(field.value) ? '' : 'Inserisci 3 o 6 cifre HEX');
+      if (field.validity.valid) setPalette(kind, property, field.value);
+    });
+    field.addEventListener('change', () => {
+      if (!normalizedHex(field.value)) field.value = picker.value.slice(1).toUpperCase();
+      field.setCustomValidity('');
+    });
+  });
 }
 
 themeButton.addEventListener('click', () => {
@@ -274,14 +295,34 @@ themeButton.addEventListener('click', () => {
   document.body.classList.toggle('theme-dark', dark);
   themeButton.textContent = dark ? '☀︎.ೃ࿔*:･' : '☾⋆⁺₊✧';
   themeButton.setAttribute('aria-label', dark ? 'Passa al tema chiaro' : 'Passa al tema scuro');
-  setPalette('background', dark ? [17, 17, 17] : [255, 255, 255], dark);
+  setPalette('background', 'fill', dark ? '#111111' : '#FFFFFF');
 });
 
+function positionHelp() {
+  if (helpOverlay.hidden) return;
+  const dialog = helpOverlay.querySelector('.freebuttons-parchment');
+  dialog.style.transform = '';
+  const lastLine = dialog.querySelector('.help-copy:not([hidden]) .help-end');
+  const gap = Math.max(18, Math.min(28, innerHeight * .025));
+  const shift = Math.max(0, innerHeight - gap - lastLine.getBoundingClientRect().bottom);
+  dialog.style.transform = `translateY(${Math.round(shift)}px)`;
+}
 function closeHelp() { helpOverlay.hidden = true; infoButton.focus(); }
-infoButton.addEventListener('click', () => { helpOverlay.hidden = false; document.querySelector('#closeHelp').focus(); });
+infoButton.addEventListener('click', () => { helpOverlay.hidden = false; positionHelp(); document.querySelector('#closeHelp').focus(); });
 document.querySelector('#closeHelp').addEventListener('click', closeHelp);
 helpOverlay.addEventListener('click', event => { if (event.target === helpOverlay) closeHelp(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !helpOverlay.hidden) closeHelp(); });
+document.querySelector('#languageBtn').addEventListener('click', event => {
+  const english = event.currentTarget.textContent === 'ITA';
+  event.currentTarget.textContent = english ? 'ENG' : 'ITA';
+  event.currentTarget.setAttribute('aria-label', english ? 'Mostra le istruzioni in italiano' : 'Switch instructions to English');
+  document.querySelector('.help-copy[data-language="it"]').hidden = english;
+  document.querySelector('.help-copy[data-language="en"]').hidden = !english;
+  document.querySelector('.freebuttons-parchment').setAttribute('lang', english ? 'en' : 'it');
+  document.querySelector('.freebuttons-parchment').setAttribute('aria-label', english ? 'Buttons Oasis instructions' : 'Istruzioni Buttons Oasis');
+  positionHelp();
+});
+window.addEventListener('resize', positionHelp);
 
 function wrappedLines(context, text, maxWidth) {
   const lines = [];
@@ -312,7 +353,7 @@ function downloadPattern() {
     const style = getComputedStyle(button);
     context.fillStyle = style.backgroundColor;
     context.fillRect(rect.x, rect.y, rect.width, rect.height);
-    context.strokeStyle = '#777';
+    context.strokeStyle = style.borderTopColor;
     context.lineWidth = 1;
     context.strokeRect(rect.x + .5, rect.y + .5, rect.width - 1, rect.height - 1);
     context.font = style.font;
@@ -328,15 +369,17 @@ function downloadPattern() {
     if (!blob) return;
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `freebuttons-pattern-${new Date().toISOString().slice(0, 19).replaceAll(':', '-')}.png`;
+    link.download = `buttons-oasis-pattern-${new Date().toISOString().slice(0, 19).replaceAll(':', '-')}.png`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 5000);
   }, 'image/png');
 }
 screenshotButton.addEventListener('click', downloadPattern);
 
-setPalette('background', [255, 255, 255], false);
-setPalette('button', [239, 239, 239]);
+setPalette('background', 'fill', '#FFFFFF');
+setPalette('button', 'fill', '#F5F5F5');
+setPalette('button', 'stroke', '#000000');
 spawnButton();
 updateMode('playing');
 document.querySelector('#closeHelp').focus();
+positionHelp();

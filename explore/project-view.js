@@ -145,6 +145,9 @@ function embedCurrentProject() {
         #exon-depth { margin-bottom: 36px; }
         .exon-footer { align-self: center; }
         @media (max-width: 640px) {
+          html, body { background: #fff !important; }
+          .eink-background { display: none !important; }
+          .art-page .art-heading, .art-page .art-description { display: block !important; }
           .art-page .art-layout,
           .art-page:not(.art-page--3d) .art-layout {
             display: block;
@@ -166,6 +169,18 @@ function embedCurrentProject() {
     }
     const links = projectShell.querySelector('.project-shell__links');
     links.replaceChildren();
+    if (projectShell.dataset.projectLayout === 'art') {
+      const heading = frameDocument.querySelector('.art-heading');
+      if (heading) {
+        let year = heading.querySelector('.art-heading__year');
+        if (!year) {
+          year = frameDocument.createElement('p');
+          year.className = 'art-heading__year';
+          heading.prepend(year);
+        }
+        year.textContent = currentProject.year;
+      }
+    }
     for (const source of frameDocument.querySelectorAll('.work-pointless__side-actions a, .exon-play')) {
       const link = document.createElement('a');
       link.href = source.href;
@@ -235,6 +250,7 @@ function openProject(project, updateHistory = true) {
     setProjectListOpen(false);
   }
   projectShell.dataset.projectFont = project.descriptionKey === 'exon.html' ? 'exon' : 'art';
+  projectShell.dataset.projectLayout = ['vrdrawing.html', 'love_internet_story.html'].includes(project.descriptionKey) ? 'art' : 'standard';
   renderProjectInfo();
   projectShell.querySelector('.project-shell__links').replaceChildren();
   projectFrame.title = project.title;

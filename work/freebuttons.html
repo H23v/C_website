@@ -26,57 +26,74 @@
       <button id="mainBtn" type="button">⋆｡˚ play with me ˚｡⋆</button>
     </div>
     <div class="freebuttons-top-right">
-      <button id="infoBtn" type="button" aria-label="Come funziona FreeButtons">ⓘ</button>
+      <button id="infoBtn" type="button" aria-label="Come funziona Buttons Oasis">ⓘ</button>
       <button id="toggleBtn" type="button" aria-label="Passa al tema scuro">☾⋆⁺₊✧</button>
     </div>
 
-    <section class="freebuttons-dashboard" aria-label="Comandi FreeButtons">
-      <span class="freebuttons-dashboard__title">[ BUTTONS_OASIS ]</span>
+    <section class="freebuttons-dashboard" aria-label="Comandi Buttons Oasis">
+      <span class="freebuttons-dashboard__title">Buttons_Menu</span>
       <div class="freebuttons-dashboard__buttons">
         <button id="playBtn" type="button" aria-pressed="true" aria-label="Avvia la generazione">▷</button>
         <button id="stopBtn" type="button" aria-pressed="false" aria-label="Ferma la generazione">||</button>
         <button id="editBtn" type="button" aria-pressed="false" aria-label="Modifica il testo dei bottoni">✐ᝰ.ᐟ</button>
-        <button id="backgroundPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="backgroundPalette" aria-label="Colori RGB dello sfondo">🏻</button>
-        <button id="buttonPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="buttonPalette" aria-label="Colori RGB dei bottoni">🏿</button>
+        <button id="backgroundPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="backgroundPalette" aria-label="Colori HEX dello sfondo">▦</button>
+        <button id="buttonPaletteTrigger" class="palette-trigger" type="button" aria-expanded="false" aria-controls="buttonPalette" aria-label="Colori HEX dei bottoni">▤</button>
         <button id="palmToggle" type="button" aria-pressed="true" aria-label="Nascondi le palme ASCII">🌴</button>
         <button id="screenshotBtn" type="button" aria-label="Scarica un PNG senza comandi">[¯◉°]</button>
         <button id="refreshBtn" type="button" aria-label="Ricarica la pagina">⭮</button>
       </div>
-      <span id="modeStatus" class="freebuttons-dashboard__status" role="status">[ auto : on ]</span>
+      <span id="modeStatus" class="sr-only" role="status">[ auto : on ]</span>
     </section>
 
     <a class="freebuttons-credit" href="https://chiarabertasini.it/" aria-label="Vai al sito di Chiara Bertasini">©hiara</a>
 
     <section id="backgroundPalette" class="palette-panel" aria-label="Colori dello sfondo" hidden>
-      <header><span>[ BACKGROUND / RGB ]</span><output>#FFFFFF</output></header>
-      <label>R <input type="range" min="0" max="255" value="255" aria-label="Rosso sfondo"><span class="channel-value">255</span></label>
-      <label>G <input type="range" min="0" max="255" value="255" aria-label="Verde sfondo"><span class="channel-value">255</span></label>
-      <label>B <input type="range" min="0" max="255" value="255" aria-label="Blu sfondo"><span class="channel-value">255</span></label>
+      <span class="palette-panel__title">[ Background / HEX ]</span>
+      <label>Fill <span class="palette-panel__field"><input type="color" value="#ffffff" aria-label="Scegli il colore di sfondo"><input class="hex-input" type="text" value="FFFFFF" maxlength="7" inputmode="text" spellcheck="false" aria-label="Codice HEX dello sfondo"></span></label>
     </section>
     <section id="buttonPalette" class="palette-panel" aria-label="Colori dei bottoni" hidden>
-      <header><span>[ BUTTONS / RGB ]</span><output>#EFEFEF</output></header>
-      <label>R <input type="range" min="0" max="255" value="239" aria-label="Rosso bottoni"><span class="channel-value">239</span></label>
-      <label>G <input type="range" min="0" max="255" value="239" aria-label="Verde bottoni"><span class="channel-value">239</span></label>
-      <label>B <input type="range" min="0" max="255" value="239" aria-label="Blu bottoni"><span class="channel-value">239</span></label>
+      <span class="palette-panel__title">[ Button / HEX ]</span>
+      <label>Fill <span class="palette-panel__field"><input type="color" value="#f5f5f5" aria-label="Scegli il colore dei bottoni"><input class="hex-input" type="text" value="F5F5F5" maxlength="7" inputmode="text" spellcheck="false" aria-label="Codice HEX dei bottoni"></span></label>
+      <label>Stroke <span class="palette-panel__field"><input type="color" value="#000000" aria-label="Scegli il colore del bordo dei bottoni"><input class="hex-input" type="text" value="000000" maxlength="7" inputmode="text" spellcheck="false" aria-label="Codice HEX del bordo dei bottoni"></span></label>
     </section>
     <span id="cursorPrompt" hidden>push the bottun</span>
   </div>
   <span id="customCursor" aria-hidden="true">👆🏻</span>
 
   <div id="helpOverlay">
-    <div class="freebuttons-parchment" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="freebuttons-parchment" role="dialog" aria-modal="true" aria-label="Istruzioni Buttons Oasis">
+      <div class="help-tabs"><span>Buttons_Oasis</span><button id="languageBtn" type="button" aria-label="Switch instructions to English">ITA</button></div>
       <button id="closeHelp" class="help-close" type="button" aria-label="Chiudi le istruzioni">X</button>
-      <h1 id="helpTitle">[ BUTTONS_OASIS / how to play ]</h1>
-      <p>Un piccolo tool per comporre pattern di bottoni vecchio stile. Lascia che si moltiplichino, poi fermali e crea la tua grafica.</p>
-      <ul>
-        <li><b>▷</b> genera nuovi bottoni · <b>||</b> ferma tutto e trascina i bottoni.</li>
-        <li><b>✐ᝰ.ᐟ</b> ferma la generazione; clicca un bottone per cambiare il suo testo. Invio salva, Shift+Invio va a capo.</li>
-        <li><b>type here</b> + <b>play with me</b> applica la tua parola a tutti i bottoni. La casella si può allargare trascinandone l'angolo.</li>
-        <li>Dopo <b>play with me</b>, una frase accompagna il cursore per pochi secondi; premi un bottone per le sue sorprese casuali.</li>
-        <li><b>🏻 / 🏿</b> aprono i colori RGB di sfondo e bottoni; <b>🌴</b> nasconde o mostra le palme; <b>☾</b> cambia tema.</li>
-        <li><b>[¯◉°]</b> salva il pattern in PNG senza comandi · <b>⭮</b> ricomincia.</li>
-      </ul>
-      <p class="help-end">└─ chiudi con [ X ] e gioca ─┘</p>
+      <div class="help-copy" data-language="it">
+        <h1 id="helpTitle">[ BUTTONS_OASIS ]</h1>
+        <p><b>Buttons_Oasis</b> è uno strumento creativo basato su browser che esplora le possibilità espressive delle interfacce digitali rétro attraverso la moltiplicazione casuale di pulsanti.<br>Un ambiente di composizione interattivo, permette di modificare, riorganizzare e distribuire i bottoni, generando configurazioni grafiche sempre nuove, che possono essere scaricate e condivise.<br><i>Gioca con me</i> e permetti ai pulsanti di diventare elementi narrativi: i loro contenuti testuali si trasformano dando vita a brevi storie, giochi di parole e composizioni in ASCII art.<br>Lasciati alle spalle il deserto del Web e trova la tua oasi tra i &lt;button&gt;.</p>
+        <h2>[ how to play ]</h2>
+        <p>Per comporre un pattern di bottoni, lascia che si moltiplichino in autonomia o aiutali a crescere di numero indicandoli; poi fermali e crea la tua grafica.</p>
+        <ul>
+          <li>▷ genera nuovi bottoni · || ferma tutto e trascina i bottoni.</li>
+          <li>✐ᝰ.ᐟ ferma la generazione; clicca un bottone per cambiare il suo testo. Invio salva, Shift+Invio va a capo.</li>
+          <li><b>type here</b> + <b>play with me</b> applica la tua parola a tutti i bottoni. La casella si può allargare trascinandone l’angolo.</li>
+          <li>Dopo <b>play with me</b>, una frase accompagna il cursore per pochi secondi; premi un bottone per le sue sorprese casuali.</li>
+          <li>▦ / ▤ aprono i colori HEX di sfondo e bottoni; 🌴 nasconde o mostra le palme; ☾ cambia tema.</li>
+          <li>[¯◉°] salva il pattern in PNG senza comandi · ⭮ ricomincia.</li>
+        </ul>
+        <p class="help-end">└─ chiudi con [ X ] e gioca ─┘</p>
+      </div>
+      <div class="help-copy" data-language="en" hidden>
+        <h1>[ BUTTONS_OASIS ]</h1>
+        <p><b>Buttons_Oasis</b> is a browser-based creative tool exploring the expressive possibilities of retro digital interfaces through the random multiplication of buttons.<br>This interactive space lets you edit, rearrange and distribute buttons, creating graphic patterns that you can download and share.<br><i>Play with me</i> and let the buttons become storytelling elements: their text turns into short stories, word games and ASCII art.<br>Leave the Web desert behind and find your oasis among the &lt;button&gt; elements.</p>
+        <h2>[ how to play ]</h2>
+        <p>To make a button pattern, let the buttons multiply on their own or hover over them to help them grow. Then pause them and compose your graphic.</p>
+        <ul>
+          <li>▷ creates new buttons · || pauses generation and lets you drag them.</li>
+          <li>✐ᝰ.ᐟ pauses generation; click a button to edit its text. Enter saves, Shift+Enter adds a line.</li>
+          <li><b>type here</b> + <b>play with me</b> applies your words to all buttons. Drag the input corner to resize it.</li>
+          <li>After <b>play with me</b>, a phrase follows the pointer for a few seconds. Click a button for a random surprise.</li>
+          <li>▦ / ▤ open HEX colors for the background and buttons; 🌴 toggles the palms; ☾ switches the theme.</li>
+          <li>[¯◉°] saves a PNG without controls · ⭮ starts over.</li>
+        </ul>
+        <p class="help-end">└─ close with [ X ] and play ─┘</p>
+      </div>
     </div>
   </div>
 </body>
