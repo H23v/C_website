@@ -172,7 +172,7 @@ function watchProjectFrame() {
 function setProjectListOpen(open) {
   projectShell.classList.toggle('is-list-open', open);
   document.body.classList.toggle('is-project-list-open', open);
-  projectToggle.textContent = listPinned ? 'close' : 'open';
+  projectToggle.textContent = open ? 'close' : 'open';
   projectToggle.setAttribute('aria-expanded', String(open));
   projectIndex.inert = !open;
   projectIndex.setAttribute('aria-hidden', String(!open));
@@ -204,6 +204,7 @@ function updateProjectIndex() {
 function openProject(project, updateHistory = true) {
   if (!project?.localHtml || !desktopProjects.matches) return;
   currentProject = project;
+  projectShell.dataset.projectFont = project.descriptionKey === 'exon.html' ? 'exon' : 'art';
   renderProjectInfo();
   projectShell.querySelector('.project-shell__links').replaceChildren();
   projectFrame.title = project.title;
@@ -268,8 +269,9 @@ for (const project of projects) {
 }
 
 projectToggle.addEventListener('click', () => {
-  listPinned = !listPinned;
-  setProjectListOpen(listPinned);
+  const open = !projectShell.classList.contains('is-list-open');
+  listPinned = open;
+  setProjectListOpen(open);
 });
 projectShell.querySelector('.project-shell__rail').addEventListener('pointerenter', event => {
   if (event.pointerType === 'mouse') setProjectListOpen(true);

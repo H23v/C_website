@@ -48,7 +48,7 @@
     background: transparent;
     color: #b7b7b7;
     cursor: pointer;
-    font: 12px/1 Helvetica, Arial, sans-serif;
+    font: 9px/1 Helvetica, Arial, sans-serif;
     text-transform: lowercase;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
@@ -79,7 +79,7 @@
     gap: .25rem;
     align-items: baseline;
     color: #666;
-    font: 400 .67rem/1 Roboto, Arial, Helvetica, sans-serif;
+    font: 400 .62rem/1 Roboto, Arial, Helvetica, sans-serif;
   }
 
   .project-shell__language button {
@@ -104,14 +104,14 @@
     margin: 0;
     color: #707070;
     text-align: right;
-    font: 400 .86rem/1.1 "Crimson Text", Georgia, serif;
+    font: 400 .76rem/1.1 "Crimson Text", Georgia, serif;
   }
 
   .project-shell__title {
     margin: 2.8rem 0 0;
     color: #4e4d4d;
     text-align: center;
-    font: 400 1.65rem/1.05 "Crimson Text", Georgia, serif;
+    font: 400 1.38rem/1.08 "Crimson Text", Georgia, serif;
     overflow-wrap: anywhere;
   }
 
@@ -119,26 +119,30 @@
     margin: .75rem 0 0;
     color: #767676;
     text-align: center;
-    font: italic .82rem/1.15 "Crimson Text", Georgia, serif;
+    font: italic .7rem/1.18 "Crimson Text", Georgia, serif;
   }
 
   .project-shell__description {
     margin: 3.25rem 0 0;
     color: #3e3e3e;
-    font: 400 .72rem/1.5 Roboto, Arial, Helvetica, sans-serif;
+    font: 400 .68rem/1.48 "Lyon Text", "Crimson Text", Georgia, serif;
     white-space: pre-line;
+  }
+  .project-shell[data-project-font="exon"] .project-shell__description {
+    font-family: Arial, Helvetica, sans-serif;
   }
 
   .project-shell__links { display: grid; justify-items: start; gap: .55rem; margin-top: 1.25rem; }
   .project-shell__links:empty { display: none; }
   .project-shell__links a {
     color: #555;
-    font: 400 .72rem/1.4 Roboto, Arial, Helvetica, sans-serif;
+    font: 400 .68rem/1.4 "Lyon Text", "Crimson Text", Georgia, serif;
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color .3s ease;
   }
   .project-shell__links a:hover { color: #c740b8; }
+  .project-shell[data-project-font="exon"] .project-shell__links a { font-family: Arial, Helvetica, sans-serif; }
 
   .project-shell__index {
     position: absolute;
