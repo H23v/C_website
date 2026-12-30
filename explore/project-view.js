@@ -144,6 +144,23 @@ function embedCurrentProject() {
         .exon-gallery { width: 100%; }
         #exon-depth { margin-bottom: 36px; }
         .exon-footer { align-self: center; }
+        @media (max-width: 640px) {
+          .art-page .art-layout,
+          .art-page:not(.art-page--3d) .art-layout {
+            display: block;
+            min-height: 0;
+            padding: 18px 8px 36px;
+          }
+          .work-pointless .work-page { width: 100%; padding: 12px 8px 35px; }
+          .work-pointless .work-pointless__section:not(:has(.work-pointless__pdf-wrap)) {
+            display: block;
+            min-height: 0;
+            padding: 12px 0 25px;
+          }
+          .work-pointless .work-pointless__section:has(.work-pointless__pdf-wrap) { padding-top: 12px; }
+          .exon-layout { min-height: 0; width: 94%; padding: 18px 0 30px; }
+          #exon-depth { height: clamp(280px, 60svh, 460px); }
+        }
       `;
       frameDocument.head.append(style);
     }
@@ -184,6 +201,7 @@ function setProjectListOpen(open) {
   projectToggle.setAttribute('aria-expanded', String(open));
   projectIndex.inert = !open;
   projectIndex.setAttribute('aria-hidden', String(!open));
+  if (open) projectIndex.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
 }
 
 function projectUrl(project) {
@@ -210,8 +228,12 @@ function updateProjectIndex() {
 }
 
 function openProject(project, updateHistory = true) {
-  if (!project?.localHtml || !desktopProjects.matches) return;
+  if (!project?.localHtml) return;
   currentProject = project;
+  if (!desktopProjects.matches) {
+    listPinned = false;
+    setProjectListOpen(false);
+  }
   projectShell.dataset.projectFont = project.descriptionKey === 'exon.html' ? 'exon' : 'art';
   renderProjectInfo();
   projectShell.querySelector('.project-shell__links').replaceChildren();
@@ -256,7 +278,7 @@ for (const project of projects) {
       openProject(project);
     });
     project.link.addEventListener('click', event => {
-      if (!desktopProjects.matches || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openProject(project);
     });
@@ -280,6 +302,10 @@ projectToggle.addEventListener('click', () => {
   const open = !projectShell.classList.contains('is-list-open');
   listPinned = open;
   setProjectListOpen(open);
+});
+projectShell.querySelector('.project-shell__scrim').addEventListener('click', () => {
+  listPinned = false;
+  setProjectListOpen(false);
 });
 projectShell.querySelector('.project-shell__rail').addEventListener('pointerenter', event => {
   if (event.pointerType === 'mouse') setProjectListOpen(true);
@@ -316,12 +342,12 @@ window.addEventListener('popstate', () => {
   else closeProject(false);
 });
 desktopProjects.addEventListener('change', () => {
-  if (!desktopProjects.matches && currentProject) location.href = currentProject.url.href;
+  listPinned = false;
+  setProjectListOpen(false);
 });
 
 setProjectListOpen(false);
 const initialProject = findProjectInUrl();
 if (initialProject) {
-  if (desktopProjects.matches) openProject(initialProject, false);
-  else location.replace(initialProject.url.href);
+  openProject(initialProject, false);
 }

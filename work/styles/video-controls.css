@@ -37,12 +37,12 @@
 .project-video-controls svg { display: block; width: 22px; height: 22px; }
 
 .project-video-controls .project-video-volume {
-  width: 30px;
-  height: 44px;
+  width: 24px;
+  height: 33px;
   border-radius: 999px;
-  transform: rotate(-26deg);
+  transform: rotate(-28deg);
 }
-.project-video-controls .project-video-volume svg { transform: rotate(26deg); }
+.project-video-controls .project-video-volume svg { width: 16px; height: 16px; }
 
 .project-video-controls .project-video-fullscreen {
   width: 44px;
@@ -59,7 +59,8 @@
 @media (max-width: 640px) {
   .project-video-controls { left: 8px; bottom: 8px; gap: 4px; }
   .project-video-controls button { width: 31px; height: 31px; }
-  .project-video-controls .project-video-volume { width: 27px; height: 38px; }
+  .project-video-controls .project-video-volume { width: 21px; height: 29px; }
+  .project-video-controls .project-video-volume svg { width: 14px; height: 14px; }
   .project-video-controls .project-video-fullscreen { width: 39px; height: 26px; }
   .project-video-controls svg { width: 19px; height: 19px; }
 }
