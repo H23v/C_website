@@ -1,0 +1,145 @@
+.project-shell[hidden] { display: none; }
+
+@media (min-width: 641px) {
+  .work-index.is-project-open > :is(.bio-heading, .work-topics, .work-filters, .design-return, .work-layout, .work-status, .work-footer) {
+    display: none !important;
+  }
+
+  .project-shell {
+    position: fixed;
+    inset: 62px 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 48px clamp(216px, 19vw, 290px) 0px minmax(0, 1fr);
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    transition: grid-template-columns .7s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .project-shell.is-list-open {
+    grid-template-columns: 48px clamp(216px, 19vw, 290px) clamp(176px, 16vw, 238px) minmax(0, 1fr);
+  }
+
+  .project-shell__rail {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    background: #161616;
+  }
+
+  .project-shell__toggle {
+    padding: 1.1rem .4rem;
+    border: 0;
+    background: transparent;
+    color: #b7b7b7;
+    cursor: pointer;
+    font: 12px/1 Helvetica, Arial, sans-serif;
+    text-transform: lowercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    transition: color .45s ease;
+  }
+
+  .project-shell__toggle:hover,
+  .project-shell__toggle:focus-visible { color: #ffd3ff; }
+  .project-shell__toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+  .project-shell__info {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: clamp(24px, 3vw, 42px) clamp(17px, 1.8vw, 28px) 3rem;
+    background: #f6f6f6;
+    color: #3e3e3e;
+    scrollbar-width: thin;
+    scrollbar-color: #b7b7b7 transparent;
+  }
+
+  .project-shell__year {
+    margin: 0;
+    color: #707070;
+    text-align: right;
+    font: 400 14px/1.2 "Crimson Text", Georgia, serif;
+  }
+
+  .project-shell__title {
+    margin: clamp(42px, 8vh, 78px) 0 0;
+    color: #4e4d4d;
+    text-align: center;
+    font: 400 clamp(24px, 2.3vw, 34px)/1.07 "Crimson Text", Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+
+  .project-shell__meta {
+    margin: .8rem 0 0;
+    color: #767676;
+    text-align: center;
+    font: italic 14px/1.25 "Crimson Text", Georgia, serif;
+  }
+
+  .project-shell__description {
+    margin: clamp(44px, 8vh, 84px) 0 0;
+    color: #3e3e3e;
+    font: 400 13px/1.6 Roboto, Arial, Helvetica, sans-serif;
+    white-space: pre-line;
+  }
+
+  .project-shell__index {
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+    border-right: 1px solid transparent;
+    background: #f4f4f4;
+    scrollbar-width: thin;
+  }
+
+  .project-shell.is-list-open .project-shell__index {
+    padding: 12px 10px 24px;
+    border-right-color: #dedede;
+  }
+
+  .project-shell__item {
+    display: block;
+    width: 100%;
+    margin: 0 0 13px;
+    padding: 0 0 11px;
+    border: 0;
+    border-bottom: 1px solid #d5d5d5;
+    background: transparent;
+    color: #575757;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    font: 12px/1.2 Helvetica, Arial, sans-serif;
+  }
+
+  .project-shell__item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 7px;
+    object-fit: cover;
+    background: #e6e2e6;
+  }
+
+  .project-shell__item-title { display: block; }
+  .project-shell__item-year { display: block; margin-top: 3px; color: #929292; font: 11px/1.2 "Crimson Text", Georgia, serif; }
+  .project-shell__item:hover, .project-shell__item:focus-visible, .project-shell__item[aria-current="page"] { color: #c740b8; }
+  .project-shell__item:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+  .project-shell__viewer { min-width: 0; min-height: 0; overflow: hidden; background: #fff; }
+  .project-shell__frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+}
+
+@media (max-width: 640px) {
+  .project-shell { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-shell, .project-shell__toggle { transition: none; }
+}

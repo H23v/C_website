@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="../shared/navigation.css">
   <link rel="stylesheet" href="../shared/e-ink.css">
   <link rel="stylesheet" href="./work.css">
+  <link rel="stylesheet" href="./project-view.css">
   <link rel="stylesheet" href="./caricature-folder.css">
   <script src="./work.js" defer></script>
+  <script src="./project-view.js" defer></script>
   <script src="./work-card-light.js" defer></script>
   <script src="./caricature-folder.js" defer></script>
   <script src="./digital-tools-folder.js" defer></script>
@@ -33,6 +35,21 @@
     <a href="./index.html" aria-current="page"><span class="nav-label">Explore</span></a>
     <button class="persistent-freelance-toggle" type="button" data-filter="freelance" aria-pressed="false"><span class="nav-label">Design↗</span></button>
   </nav>
+  <section class="project-shell" aria-label="Opera selezionata" hidden>
+    <div class="project-shell__rail">
+      <button class="project-shell__toggle" type="button" aria-expanded="false" aria-controls="project-index">open</button>
+    </div>
+    <aside class="project-shell__info" aria-label="Informazioni sull’opera">
+      <p class="project-shell__year"></p>
+      <h2 class="project-shell__title"></h2>
+      <p class="project-shell__meta"></p>
+      <p class="project-shell__description"></p>
+    </aside>
+    <nav class="project-shell__index" id="project-index" aria-label="Tutte le opere" inert></nav>
+    <div class="project-shell__viewer">
+      <iframe class="project-shell__frame" title="Opera selezionata" allowfullscreen></iframe>
+    </div>
+  </section>
   <header class="bio-heading">
     <h1>Selected Work</h1>
   </header>
