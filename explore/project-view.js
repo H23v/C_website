@@ -12,16 +12,16 @@ const projectDescriptions = {
     en: '3D environments drawn in virtual reality using Meta Quest and Medium by Adobe.'
   },
   'love_internet_story.html': {
-    it: 'Immagini sporche, pensate e ricostruite sotto forma di brevi corti di animazione 3D — attualmente in sviluppo.\n\nSoftware: Blender, Mixamo, LumaGenie.',
-    en: 'Distorted images, conceived and reconstructed as short 3D animated films — currently in development.\n\nSoftware: Blender, Mixamo, LumaGenie.'
+    it: 'Immagini sporche, pensate e ricostruite sotto forma di brevi corti di animazione 3D — attualmente in sviluppo.',
+    en: 'Distorted images, conceived and reconstructed as short 3D animated films — currently in development.'
   },
   'cloudy-land/index.html': {
     it: 'Un sito in evoluzione costruito come ambiente digitale nuvoliforme.',
     en: 'An evolving website conceived as a cloud-like digital environment.'
   },
   'norumbra.html': {
-    it: 'Progetto audiovisivo che combina animazione 3D, motion graphics 2D e illustrazione tradizionale. Interamente sviluppato dal duo, il progetto comprende tutte le fasi della pipeline produttiva: concept development, storytelling, storyboard, art direction, modellazione 3D, texturing, illuminazione, animazione, compositing, montaggio e post-produzione.\n\nAddentrandosi nei meandri della paura antitecnologica, il progetto si articola in un viaggio immaginario attraverso i regni ultraterreni e i bassifondi ombrosi della macchina, popolati da anime dannate, creature enigmatiche e figure mitologiche.\n\nSoftware: Blender, Mixamo, After Effects, Illustrator, Polycam.',
-    en: 'An audiovisual project combining 3D animation, 2D motion graphics and traditional illustration. Developed entirely by the duo, it covers every stage of production: concept development, storytelling, storyboarding, art direction, 3D modelling, texturing, lighting, animation, compositing, editing and post-production.\n\nExploring the depths of anti-technology fear, the project takes an imaginary journey through otherworldly realms and the machine’s shadowy underworld, populated by damned souls, enigmatic creatures and mythological figures.\n\nSoftware: Blender, Mixamo, After Effects, Illustrator, Polycam.'
+    it: 'Progetto audiovisivo che combina animazione 3D, motion graphics 2D e illustrazione tradizionale. Interamente sviluppato dal duo, il progetto comprende tutte le fasi della pipeline produttiva: concept development, storytelling, storyboard, art direction, modellazione 3D, texturing, illuminazione, animazione, compositing, montaggio e post-produzione.\n\nAddentrandosi nei meandri della paura antitecnologica, il progetto si articola in un viaggio immaginario attraverso i regni ultraterreni e i bassifondi ombrosi della macchina, popolati da anime dannate, creature enigmatiche e figure mitologiche.',
+    en: 'An audiovisual project combining 3D animation, 2D motion graphics and traditional illustration. Developed entirely by the duo, it covers every stage of production: concept development, storytelling, storyboarding, art direction, 3D modelling, texturing, lighting, animation, compositing, editing and post-production.\n\nExploring the depths of anti-technology fear, the project takes an imaginary journey through otherworldly realms and the machine’s shadowy underworld, populated by damned souls, enigmatic creatures and mythological figures.'
   },
   'ubiquity.html': {
     it: 'Mostra collettiva presso Con/Temporary Art Spaces - ArtàPorter, Via Santa Teresa 10 (TO). Progetto virtuale inserito in un’installazione multimediale che combina proiezioni e oggetti fisici, fruibile tramite visore Meta Quest come esperienza immersiva ed esplorativa.',
@@ -39,6 +39,11 @@ const projectDescriptions = {
     it: 'Lo spazio limite dell’evento/mostra Backspace trova la sua sede nel Metaverso, una cornice entro cui il fruitore, divenuto utente, è chiamato a interfacciarsi con l’ambiente digitale ove la materia fisica dell’oggetto si traduce nella manifestazione dell’“iper-oggetto” (secondo la definizione di Timothy Morton). Si disegna dunque un tracciato immersivo e tridimensionale, progettato ad hoc tramite il software open source Unity e la piattaforma Spatial.io, che ne permette la fruizione in rete e l’accesso a un vasto pubblico.',
     en: 'The threshold space of the Backspace exhibition finds its place in the Metaverse. Visitors become users and interact with a digital environment where the physical matter of objects appears as a “hyperobject”, in Timothy Morton’s sense. This immersive three-dimensional route was designed with the open-source software Unity and the Spatial.io platform, making it accessible online to a wide audience.'
   }
+};
+
+const projectSoftware = {
+  'love_internet_story.html': 'Blender, Mixamo, LumaGenie',
+  'norumbra.html': 'Blender, Mixamo, After Effects, Illustrator, Polycam'
 };
 
 const mediaTranslations = {
@@ -86,6 +91,9 @@ function renderProjectInfo() {
   projectShell.querySelector('.project-shell__meta').textContent = projectMeta[project.descriptionKey]?.[projectLanguage]
     || project.media.map(value => mediaTranslations[value]?.[projectLanguage] || value).join(' · ');
   projectShell.querySelector('.project-shell__description').textContent = project.description[projectLanguage];
+  const software = projectShell.querySelector('.project-shell__software');
+  software.hidden = !projectSoftware[project.descriptionKey];
+  software.textContent = software.hidden ? '' : `(Software: ${projectSoftware[project.descriptionKey]})`;
   for (const button of projectShell.querySelectorAll('[data-project-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.projectLang === projectLanguage));
   }

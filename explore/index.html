@@ -44,16 +44,19 @@
       <nav class="project-shell__index" id="project-index" aria-label="Tutte le opere" inert></nav>
     </div>
     <aside class="project-shell__info" aria-label="Informazioni sull’opera">
-      <div class="project-shell__language" role="group" aria-label="Lingua della descrizione">
-        <button type="button" data-project-lang="en" aria-pressed="true">ENG</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-project-lang="it" aria-pressed="false">ITA</button>
+      <div class="project-shell__info-body">
+        <div class="project-shell__language" role="group" aria-label="Lingua della descrizione">
+          <button type="button" data-project-lang="en" aria-pressed="true">ENG</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-project-lang="it" aria-pressed="false">ITA</button>
+        </div>
+        <p class="project-shell__year"></p>
+        <h2 class="project-shell__title"></h2>
+        <p class="project-shell__meta"></p>
+        <p class="project-shell__description"></p>
+        <div class="project-shell__links"></div>
       </div>
-      <p class="project-shell__year"></p>
-      <h2 class="project-shell__title"></h2>
-      <p class="project-shell__meta"></p>
-      <p class="project-shell__description"></p>
-      <div class="project-shell__links"></div>
+      <p class="project-shell__software" hidden></p>
     </aside>
     <div class="project-shell__viewer">
       <iframe class="project-shell__frame" title="Opera selezionata" allowfullscreen></iframe>
