@@ -1,6 +1,17 @@
 .project-shell[hidden] { display: none; }
 
 @media (min-width: 641px) {
+  .work-index.is-project-open {
+    --project-rail-width: 48px;
+    --project-info-width: clamp(225px, 19vw, 285px);
+  }
+  .work-index.is-project-open.is-project-list-open { --project-rail-width: clamp(195px, 17vw, 250px); }
+  .work-index.is-project-open .persistent-nav {
+    left: calc(var(--project-rail-width) + var(--project-info-width) + 14px);
+    transition: left .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .work-index.is-project-open .persistent-nav::before { inset-inline: -14px; }
+
   .work-index.is-project-open > :is(.bio-heading, .work-topics, .work-filters, .design-return, .work-layout, .work-status, .work-footer) {
     display: none !important;
   }
@@ -10,25 +21,11 @@
     inset: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: 48px clamp(216px, 19vw, 290px) minmax(0, 1fr);
+    grid-template-columns: var(--project-rail-width) var(--project-info-width) minmax(0, 1fr);
     min-width: 0;
     overflow: hidden;
     background: #fff;
     transition: grid-template-columns .7s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  .project-shell::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 4;
-    height: 145px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, #ffd3ffe6 0%, #ffd3ff99 34%, #ffd3ff45 67%, transparent 100%);
-  }
-
-  .project-shell.is-list-open {
-    grid-template-columns: clamp(245px, 23vw, 330px) clamp(216px, 19vw, 290px) minmax(0, 1fr);
   }
 
   .project-shell__rail {
@@ -67,7 +64,7 @@
     z-index: 1;
     min-width: 0;
     overflow-y: auto;
-    padding: 85px .5rem 2.4rem;
+    padding: 35px .5rem 2.4rem;
     background: #f6f6f6;
     color: #3e3e3e;
     scrollbar-width: none;
@@ -76,13 +73,13 @@
 
   .project-shell__language {
     position: absolute;
-    top: 72px;
+    top: 16px;
     left: .5rem;
     display: inline-flex;
     gap: .25rem;
     align-items: baseline;
     color: #666;
-    font: 400 .72rem/1 Roboto, Arial, Helvetica, sans-serif;
+    font: 400 .67rem/1 Roboto, Arial, Helvetica, sans-serif;
   }
 
   .project-shell__language button {
@@ -107,14 +104,14 @@
     margin: 0;
     color: #707070;
     text-align: right;
-    font: 400 1rem/1.1 "Crimson Text", Georgia, serif;
+    font: 400 .86rem/1.1 "Crimson Text", Georgia, serif;
   }
 
   .project-shell__title {
-    margin: 3rem 0 0;
+    margin: 2.8rem 0 0;
     color: #4e4d4d;
     text-align: center;
-    font: 400 2rem/1.05 "Crimson Text", Georgia, serif;
+    font: 400 1.65rem/1.05 "Crimson Text", Georgia, serif;
     overflow-wrap: anywhere;
   }
 
@@ -122,22 +119,33 @@
     margin: .75rem 0 0;
     color: #767676;
     text-align: center;
-    font: italic .94rem/1.15 "Crimson Text", Georgia, serif;
+    font: italic .82rem/1.15 "Crimson Text", Georgia, serif;
   }
 
   .project-shell__description {
     margin: 3.25rem 0 0;
     color: #3e3e3e;
-    font: 400 .82rem/1.5 Roboto, Arial, Helvetica, sans-serif;
+    font: 400 .72rem/1.5 Roboto, Arial, Helvetica, sans-serif;
     white-space: pre-line;
   }
+
+  .project-shell__links { display: grid; justify-items: start; gap: .55rem; margin-top: 1.25rem; }
+  .project-shell__links:empty { display: none; }
+  .project-shell__links a {
+    color: #555;
+    font: 400 .72rem/1.4 Roboto, Arial, Helvetica, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .3s ease;
+  }
+  .project-shell__links a:hover { color: #c740b8; }
 
   .project-shell__index {
     position: absolute;
     inset: 0 0 0 48px;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 100px 12px 40px 8px;
+    padding: 70px 10px 40px 8px;
     opacity: 0;
     pointer-events: none;
     scrollbar-width: none;
@@ -151,16 +159,25 @@
     transition-delay: .2s;
   }
 
-  .project-shell__index .work-card { margin-bottom: 1.25rem; }
+  .project-shell__index .work-card { margin-bottom: 1rem; padding-left: 1.25rem; font-size: 10px; }
   .project-shell__index .work-caption { color: #c2c2c2; }
   .project-shell__index .work-date { color: #929292; }
-  .project-shell__index .work-card > a { width: 92%; }
+  .project-shell__index .work-card > a { width: 90%; }
   .project-shell__index .work-preview { background: #e8e4e8; }
   .project-shell__index .work-card > a[aria-current="page"] .work-caption { color: #ff9eff; }
   .project-shell__index .work-card:hover .work-caption,
   .project-shell__index .work-card > a:focus-visible .work-caption { color: #ffd3ff; }
 
-  .project-shell__viewer { min-width: 0; min-height: 0; overflow: hidden; background: #fff; }
+  .project-shell__viewer { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #fff; }
+  .project-shell__viewer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: 145px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #ffd3ffe6 0%, #ffd3ff99 34%, #ffd3ff45 67%, transparent 100%);
+  }
   .project-shell__frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
 }
 
@@ -170,4 +187,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-shell, .project-shell__toggle, .project-shell__index { transition: none; }
+  .work-index.is-project-open .persistent-nav { transition: none; }
 }

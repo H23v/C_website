@@ -8,36 +8,36 @@ const overviewTitle = document.title;
 // Text for the grey information panel, following the structure of the earlier artwork page.
 const projectDescriptions = {
   'vrdrawing.html': {
-    it: 'Disegni e bozzetti 3D realizzati in realtà virtuale e rielaborati come scene e immagini digitali.',
-    en: 'Drawings and 3D sketches made in virtual reality and reworked as digital scenes and images.'
+    it: 'Ambienti 3D disegnati in realtà virtuale, realizzati con Meta Quest & Medium by Adobe.',
+    en: '3D environments drawn in virtual reality using Meta Quest and Medium by Adobe.'
   },
   'love_internet_story.html': {
-    it: 'Una raccolta di immagini e brevi animazioni 3D che esplorano superfici digitali, distorsioni e mondi artificiali.',
-    en: 'A collection of images and short 3D animations exploring digital surfaces, distortions and artificial worlds.'
+    it: 'Immagini sporche, pensate e ricostruite sotto forma di brevi corti di animazione 3D — attualmente in sviluppo.\n\nSoftware: Blender, Mixamo, LumaGenie.',
+    en: 'Distorted images, conceived and reconstructed as short 3D animated films — currently in development.\n\nSoftware: Blender, Mixamo, LumaGenie.'
   },
   'cloudy-land/index.html': {
     it: 'Un sito in evoluzione costruito come ambiente digitale nuvoliforme.',
     en: 'An evolving website conceived as a cloud-like digital environment.'
   },
   'norumbra.html': {
-    it: 'Progetto audiovisivo sviluppato con HACK, tra animazione 3D, motion graphics e illustrazione tradizionale. Un viaggio immaginario nei regni ombrosi della macchina.',
-    en: 'An audiovisual project developed with HACK, combining 3D animation, motion graphics and traditional illustration. An imaginary journey through the machine’s shadowy realms.'
+    it: 'Progetto audiovisivo che combina animazione 3D, motion graphics 2D e illustrazione tradizionale. Interamente sviluppato dal duo, il progetto comprende tutte le fasi della pipeline produttiva: concept development, storytelling, storyboard, art direction, modellazione 3D, texturing, illuminazione, animazione, compositing, montaggio e post-produzione.\n\nAddentrandosi nei meandri della paura antitecnologica, il progetto si articola in un viaggio immaginario attraverso i regni ultraterreni e i bassifondi ombrosi della macchina, popolati da anime dannate, creature enigmatiche e figure mitologiche.\n\nSoftware: Blender, Mixamo, After Effects, Illustrator, Polycam.',
+    en: 'An audiovisual project combining 3D animation, 2D motion graphics and traditional illustration. Developed entirely by the duo, it covers every stage of production: concept development, storytelling, storyboarding, art direction, 3D modelling, texturing, lighting, animation, compositing, editing and post-production.\n\nExploring the depths of anti-technology fear, the project takes an imaginary journey through otherworldly realms and the machine’s shadowy underworld, populated by damned souls, enigmatic creatures and mythological figures.\n\nSoftware: Blender, Mixamo, After Effects, Illustrator, Polycam.'
   },
   'ubiquity.html': {
-    it: 'Un progetto di realtà virtuale realizzato con HACK, dedicato allo spazio digitale e agli ambienti condivisi.',
-    en: 'A virtual reality project developed with HACK, exploring digital space and shared environments.'
+    it: 'Mostra collettiva presso Con/Temporary Art Spaces - ArtàPorter, Via Santa Teresa 10 (TO). Progetto virtuale inserito in un’installazione multimediale che combina proiezioni e oggetti fisici, fruibile tramite visore Meta Quest come esperienza immersiva ed esplorativa.',
+    en: 'Group exhibition at Con/Temporary Art Spaces - ArtàPorter, Via Santa Teresa 10, Turin. A virtual project within a multimedia installation combining projections and physical objects, experienced through a Meta Quest headset as an immersive space to explore.'
   },
   'demotelimbo.html': {
-    it: 'Un mondo in realtà virtuale sviluppato con HACK e presentato nell’ambito di Demote_Limbo.',
-    en: 'A virtual reality world developed with HACK and presented as part of Demote_Limbo.'
+    it: 'Mostra personale di HACK presso Habitat Ottantatre, Via Mantovana 83e (VR). Progetto virtuale presentato all’interno della mostra personale del duo artistico, fruibile tramite tablet e affiancato alle opere fotografiche.',
+    en: 'HACK solo exhibition at Habitat Ottantatre, Via Mantovana 83e, Verona. A virtual project presented within the artistic duo’s exhibition, accessible on a tablet alongside the photographic works.'
   },
   'exon.html': {
-    it: 'Narrative design e materiali visivi promozionali per EXON | Delusion of Equilibrium.',
-    en: 'Narrative design and promotional visual materials for EXON | Delusion of Equilibrium.'
+    it: 'EXON è un gioco multigiocatore che immerge chi gioca in un culto tecno-sincretico, nel quale la tecnologia è venerata come una divinità. Il culto cerca di replicare il mondo naturale per salvarlo dall’instabilità dell’ecosistema. Scopri la verità sul culto su Roblox.',
+    en: 'EXON is a multiplayer game that immerses players in a techno-syncretic cult where technology is worshipped as a deity. The cult seeks to replicate the natural world to save it from ecosystem instability. Discover the truth behind the cult on Roblox.'
   },
   'backspace.html': {
-    it: 'Un progetto di realtà virtuale legato a BackSpace e alla narrazione dello spazio digitale.',
-    en: 'A virtual reality project about BackSpace and spatial digital storytelling.'
+    it: 'Lo spazio limite dell’evento/mostra Backspace trova la sua sede nel Metaverso, una cornice entro cui il fruitore, divenuto utente, è chiamato a interfacciarsi con l’ambiente digitale ove la materia fisica dell’oggetto si traduce nella manifestazione dell’“iper-oggetto” (secondo la definizione di Timothy Morton). Si disegna dunque un tracciato immersivo e tridimensionale, progettato ad hoc tramite il software open source Unity e la piattaforma Spatial.io, che ne permette la fruizione in rete e l’accesso a un vasto pubblico.',
+    en: 'The threshold space of the Backspace exhibition finds its place in the Metaverse. Visitors become users and interact with a digital environment where the physical matter of objects appears as a “hyperobject”, in Timothy Morton’s sense. This immersive three-dimensional route was designed with the open-source software Unity and the Spatial.io platform, making it accessible online to a wide audience.'
   }
 };
 
@@ -48,6 +48,16 @@ const mediaTranslations = {
   vr: { en: 'VR', it: 'VR' }
 };
 
+const projectMeta = {
+  'vrdrawing.html': { en: 'VR drawing · Meta Quest', it: 'Disegno VR · Meta Quest' },
+  'love_internet_story.html': { en: '3D image · animation · love internet story', it: 'Immagine 3D · animazione · love internet story' },
+  'norumbra.html': { en: 'Video work · 3D animation · Motion Graphics · HACK', it: 'Opera video · Animazione 3D · Motion Graphics · HACK' },
+  'ubiquity.html': { en: 'Virtual Reality · Spatial.io · with HACK', it: 'Realtà virtuale · Spatial.io · con HACK' },
+  'demotelimbo.html': { en: 'Virtual Reality · Spatial.io · with HACK', it: 'Realtà virtuale · Spatial.io · con HACK' },
+  'backspace.html': { en: 'Virtual Reality · Spatial.io · with HACK', it: 'Realtà virtuale · Spatial.io · con HACK' },
+  'exon.html': { en: 'Engagement / Graphics', it: 'Coinvolgimento / Grafica' }
+};
+
 const projects = [...document.querySelectorAll('.work-card > a[href]')].map(link => {
   const card = link.closest('.work-card');
   const url = new URL(link.getAttribute('href'), document.baseURI);
@@ -56,7 +66,7 @@ const projects = [...document.querySelectorAll('.work-card > a[href]')].map(link
   const year = card.querySelector('.work-date')?.textContent.trim() || '';
   const descriptionKey = url.pathname.includes('/cloudy-land/') ? 'cloudy-land/index.html' : url.pathname.split('/').pop();
   return {
-    link, card, url, localHtml, title, year,
+    link, card, url, localHtml, title, year, descriptionKey,
     media: card.dataset.media.split(' '),
     description: projectDescriptions[descriptionKey] || { en: '', it: '' }
   };
@@ -73,8 +83,8 @@ function renderProjectInfo() {
   projectShell.querySelector('.project-shell__year').textContent = project.year === 'in progress'
     ? (projectLanguage === 'it' ? 'in corso' : 'in progress') : project.year;
   projectShell.querySelector('.project-shell__title').textContent = project.title;
-  projectShell.querySelector('.project-shell__meta').textContent = project.media
-    .map(value => mediaTranslations[value]?.[projectLanguage] || value).join(' · ');
+  projectShell.querySelector('.project-shell__meta').textContent = projectMeta[project.descriptionKey]?.[projectLanguage]
+    || project.media.map(value => mediaTranslations[value]?.[projectLanguage] || value).join(' · ');
   projectShell.querySelector('.project-shell__description').textContent = project.description[projectLanguage];
   for (const button of projectShell.querySelectorAll('[data-project-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.projectLang === projectLanguage));
@@ -87,16 +97,57 @@ function embedCurrentProject() {
   try {
     const frameDocument = projectFrame.contentDocument;
     if (!frameDocument?.body || frameDocument.URL !== currentProject.url.href) return false;
+    frameDocument.body.classList.add('embedded-project');
     if (!frameDocument.querySelector('[data-project-embed-style]')) {
       const style = frameDocument.createElement('style');
       style.dataset.projectEmbedStyle = '';
       style.textContent = `
-        .detail-back, .exon-back { display: none !important; }
-        .art-page .art-heading, body.featured-project .work-pointless__hero { display: none !important; }
-        .art-page .art-layout { padding-top: clamp(20px, 3vw, 40px); }
-        body.featured-project .work-pointless__section { margin-top: 0 !important; }
+        .detail-back, .exon-back,
+        .art-page .art-heading, .art-page .art-description,
+        .work-pointless__hero, .work-pointless__intro-text,
+        .work-pointless__side-actions, .nor-description,
+        .exon-subtitle, .exon-about { display: none !important; }
+        .art-page:not(.art-page--3d) .art-layout {
+          width: min(820px, 100%);
+          min-height: 100svh;
+          display: grid;
+          align-content: center;
+          padding-block: 70px 35px;
+        }
+        .work-pointless .work-pointless__section { margin-top: 0 !important; }
+        .work-pointless .work-pointless__media-column,
+        .work-pointless .work-pointless__hero-media { margin-inline: auto; }
+        .work-pointless .work-pointless__section:not(:has(.work-pointless__pdf-wrap)) {
+          min-height: 100svh;
+          display: grid;
+          align-content: center;
+          padding-block: 70px 35px;
+        }
+        .work-pointless .work-pointless__section:has(.work-pointless__pdf-wrap) { padding-top: clamp(100px, 15vh, 150px); }
+        .exon-layout {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          width: min(94%, 940px);
+          min-height: 100svh;
+          padding-block: 85px 30px;
+        }
+        .exon-gallery { width: 100%; }
+        #exon-depth { margin-bottom: 36px; }
+        .exon-footer { align-self: center; }
       `;
       frameDocument.head.append(style);
+    }
+    const links = projectShell.querySelector('.project-shell__links');
+    links.replaceChildren();
+    for (const source of frameDocument.querySelectorAll('.work-pointless__side-actions a, .exon-play')) {
+      const link = document.createElement('a');
+      link.href = source.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = source.textContent.trim() || source.getAttribute('aria-label') || 'Open ↗';
+      links.append(link);
     }
     const backLink = frameDocument.querySelector('.detail-back, .exon-back');
     if (backLink && !backLink.dataset.parentBackBound) {
@@ -120,6 +171,7 @@ function watchProjectFrame() {
 
 function setProjectListOpen(open) {
   projectShell.classList.toggle('is-list-open', open);
+  document.body.classList.toggle('is-project-list-open', open);
   projectToggle.textContent = listPinned ? 'close' : 'open';
   projectToggle.setAttribute('aria-expanded', String(open));
   projectIndex.inert = !open;
@@ -153,6 +205,7 @@ function openProject(project, updateHistory = true) {
   if (!project?.localHtml || !desktopProjects.matches) return;
   currentProject = project;
   renderProjectInfo();
+  projectShell.querySelector('.project-shell__links').replaceChildren();
   projectFrame.title = project.title;
   if (projectFrame.src !== project.url.href) projectFrame.src = project.url.href;
   watchProjectFrame();
